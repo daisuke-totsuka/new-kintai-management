@@ -1,0 +1,212 @@
+[
+  {
+    "spec_id": "E001",
+    "spec_name": "通常勤務時間欄が入力済みである",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "通常勤務時間未設定チェック。reference/マクロソースコード.txt:308,336"
+  },
+  {
+    "spec_id": "E002",
+    "spec_name": "対象月に存在しない日付へ入力がない",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal", "boundary"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "対象月に存在しない日付の入力チェック。reference/マクロソースコード.txt:376"
+  },
+  {
+    "spec_id": "E003",
+    "spec_name": "実働時間がVBA条件の単位に合う",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal", "boundary"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "実働時間の5分単位チェック。reference/マクロソースコード.txt:388"
+  },
+  {
+    "spec_id": "E004",
+    "spec_name": "始業時刻が通常勤務時間・遅刻早退時間と整合する",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["normal", "abnormal", "boundary"],
+    "source": "docs/attendance_error_codes.md",
+    "vba_process": "始業時刻と通常勤務時間・遅刻早退時間の整合チェック。reference/マクロソースコード.txt:416,614,717,801,904,1145,1179"
+  },
+  {
+    "spec_id": "E005",
+    "spec_name": "終業時刻が通常勤務時間・遅刻早退時間と整合する",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["normal", "abnormal", "boundary"],
+    "source": "docs/attendance_error_codes.md",
+    "vba_process": "終業時刻と通常勤務時間・遅刻早退時間の整合チェック。reference/マクロソースコード.txt:429,625,730,827,915,1158,1188,1254"
+  },
+  {
+    "spec_id": "E006",
+    "spec_name": "作業内容が勤務区分別の必須条件を満たす",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "勤務区分別の作業内容必須チェック。reference/マクロソースコード.txt:408,438,450,538,738,808,834,968,1043,1090,1234,1300,1355"
+  },
+  {
+    "spec_id": "E007",
+    "spec_name": "勤務時間が勤務区分別の必須条件を満たす",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "勤務区分別の勤務時間必須チェック。reference/マクロソースコード.txt:504,513,531,606,709,793,896,975,1097"
+  },
+  {
+    "spec_id": "E008",
+    "spec_name": "勤務時間入力不可の区分に勤務時間が入力されていない",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["normal", "abnormal", "boundary", "state_transition"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "振予・欠勤・休業で始業の時セルだけを参照する勤務時間入力不可チェック。reference/マクロソースコード.txt:1049-1053,1068-1072,1370-1374",
+    "frontend_required": true,
+    "backend_required": true,
+    "note": "保存時・提出時に実施。Webは始業を単一HH:mm項目で保持するため非空を始業の時入力済みとして扱い、終業・休憩だけではE008にしない"
+  },
+  {
+    "spec_id": "E009",
+    "spec_name": "休日に勤務区分「欠勤」を指定していない",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "休日に勤務区分「欠勤」を指定した場合のチェック。reference/マクロソースコード.txt:1062"
+  },
+  {
+    "spec_id": "E010",
+    "spec_name": "休日に使用不可の勤務区分を使用していない",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "休日に使用不可の勤務区分を指定した場合のチェック。reference/マクロソースコード.txt:458,591,672,785,881,961,1036,1083,1241,1307,1363"
+  },
+  {
+    "spec_id": "E011",
+    "spec_name": "休日出勤条件を満たし、実働時間が6時間以上である",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["normal", "abnormal", "boundary"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "休日出勤の休日条件・6時間以上チェック。reference/マクロソースコード.txt:524,545"
+  },
+  {
+    "spec_id": "E012",
+    "spec_name": "VBA上の有効判定未検出のため判定条件を追加しない",
+    "category": "勤務実績入力チェック",
+    "status": "deprecated",
+    "test_required": false,
+    "required_tests": [],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "note": "Webでは廃止。完了/一部不足/未テスト判定の対象外とし、推測で必須テストを設定しない。",
+    "vba_process": "VBA一次資料上、有効なE012判定処理は未検出。コメント化されたE009等は仕様化対象外。"
+  },
+  {
+    "spec_id": "E013",
+    "spec_name": "振休対象の勤務時間が6時間以上である",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["normal", "abnormal", "boundary"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "振休対象の6時間以上チェック。reference/マクロソースコード.txt:982"
+  },
+  {
+    "spec_id": "E014",
+    "spec_name": "振休対象の勤務時間が8時間以上である",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["normal", "abnormal", "boundary"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "振休対象の8時間未満警告チェック。reference/マクロソースコード.txt:987"
+  },
+  {
+    "spec_id": "E015",
+    "spec_name": "休憩時間がExcel VBA互換の基準を満たす",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["normal", "abnormal", "boundary"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "休憩時間が基準時間に達しているかのチェック。reference/マクロソースコード.txt:478-495,564-581,644-661,757-774,853-870,934-951,1208-1225,1274-1291,1326-1343"
+  },
+  {
+    "spec_id": "E016",
+    "spec_name": "遅刻早退日に遅刻早退時間が入力されている",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "遅刻早退日の遅刻早退時間必須チェック。reference/マクロソースコード.txt:1104"
+  },
+  {
+    "spec_id": "E017",
+    "spec_name": "遅刻早退時間が30分単位である",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["normal", "abnormal", "boundary"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "遅刻早退時間の30分単位チェック、および振休休憩不足警告。reference/マクロソースコード.txt:1007-1026,1114"
+  },
+  {
+    "spec_id": "E018",
+    "spec_name": "勤務区分がExcelリストに存在する",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["normal", "abnormal"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "勤務区分がExcelリストに存在するかのチェック。reference/マクロソースコード.txt:1459"
+  },
+  {
+    "spec_id": "E019",
+    "spec_name": "対象年がVBA条件を満たす",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal", "boundary"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "対象年の数値・範囲チェック。reference/マクロソースコード.txt:23,34"
+  },
+  {
+    "spec_id": "E020",
+    "spec_name": "対象月がVBA条件を満たす",
+    "category": "勤務実績入力チェック",
+    "required_tests": ["abnormal", "boundary"],
+    "source": "docs/attendance_validation_rules.md, docs/attendance_error_codes.md",
+    "vba_process": "対象月の数値・範囲チェック。reference/マクロソースコード.txt:43,53"
+  },
+  {
+    "spec_id": "E021",
+    "spec_name": "勤務時間の集計結果を表示する",
+    "category": "勤務実績表示",
+    "required_tests": ["normal"],
+    "frontend_required": true,
+    "backend_required": true,
+    "vba_process": "勤務実績（月間）の集計欄更新。reference/マクロソースコード.txt:1499-1504",
+    "source": "reference/マクロソースコード.txt, docs/attendance_web_specification.md",
+    "note": "VBAの集計欄更新に対応する。WebではBackendが集計し、Frontendが受け取ったsummaryを表示する。"
+  },
+  {
+    "spec_id": "E022",
+    "spec_name": "深夜勤務時間を表示する",
+    "category": "勤務実績表示",
+    "required_tests": ["normal"],
+    "frontend_required": true,
+    "backend_required": true,
+    "vba_process": "深夜勤務時間算出・深夜残業判定。reference/マクロソースコード.txt:284,1466,1476,1878,2184,2190,2208",
+    "source": "reference/マクロソースコード.txt, docs/attendance_web_specification.md",
+    "note": "WebではBackendが深夜勤務時間を算出し、Frontendが日別行と集計欄へ表示する。"
+  },
+  {
+    "spec_id": "E023",
+    "spec_name": "休日区分を表示する",
+    "category": "勤務実績表示",
+    "required_tests": ["normal"],
+    "frontend_required": true,
+    "backend_required": true,
+    "vba_process": "休日区分に基づく勤務表の休日行設定。reference/マクロソースコード.txt:91,111,153,168",
+    "source": "reference/マクロソースコード.txt, docs/attendance_web_specification.md",
+    "note": "WebではBackendがholidayFlagを返し、Frontendが休日区分列と休日行スタイルとして表示する。"
+  },
+  {
+    "spec_id": "E024",
+    "spec_name": "編集再開時に編集可能状態へ戻す",
+    "category": "勤務実績状態遷移",
+    "required_tests": ["normal", "abnormal", "state_transition"],
+    "frontend_required": true,
+    "backend_required": true,
+    "vba_process": "入力エリアロック解除・入力エリアロック。reference/マクロソースコード.txt:128,185,190,1576",
+    "source": "reference/マクロソースコード.txt, docs/attendance_web_specification.md",
+    "note": "Web固有の月次ステータスに基づき、Backendのunlockでdraftへ戻し、Frontendが入力可否と保存可否を更新する。"
+  }
+]

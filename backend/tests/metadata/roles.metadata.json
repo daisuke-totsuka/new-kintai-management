@@ -130,4 +130,25 @@
     "expected": "最大桁数+1の権限名をHTTP 400で拒否する。",
     "actual": "最大桁数+1の権限名をHTTP 400で拒否する。"
   }
+,
+  {
+    "testId": "ROLE_API014",
+    "type": "Backend",
+    "screenName": "権限登録",
+    "testName": "未認証の権限登録を拒否する",
+    "nodeid": "backend/tests/test_roles.py::test_create_role_requires_authentication",
+    "input": "認証済みユーザなしでPOST /rolesを実行",
+    "expected": "HTTP 401 Unauthorizedを返す",
+    "actual": "HTTP 401 Unauthorizedを返す"
+  },
+  {
+    "testId": "ROLE_API015",
+    "type": "Backend",
+    "screenName": "権限編集",
+    "testName": "未認証の権限更新を拒否する",
+    "nodeid": "backend/tests/test_roles.py::test_update_role_requires_authentication",
+    "input": "認証済みユーザなしでPUT /roles/USERを実行",
+    "expected": "HTTP 401 Unauthorizedを返す",
+    "actual": "HTTP 401 Unauthorizedを返す"
+  }
 ]

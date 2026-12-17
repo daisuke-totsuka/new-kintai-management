@@ -100,30 +100,45 @@ class AttendanceRepository:
             return self.update_summary(header_id, data)
         return self.create_summary(data)
 
-    def find_validation_results(self, header_id):
-        return self.db.find_all(
-            table="attendance_validation_results",
-            filters={"monthly_header_id": header_id},
-        )
-
-    def replace_validation_results(self, header_id, results):
-        self.db.delete(
-            table="attendance_validation_results",
-            filters={"monthly_header_id": header_id},
-        )
-        stored = []
-        for result in results:
-            row = dict(result)
-            row["monthly_header_id"] = header_id
-            stored.append(self.db.insert(table="attendance_validation_results", data=row) or row)
-        return stored
-
     def find_work_types(self):
         rows = self.db.find_all(table="work_type_masters", filters={"is_active": True})
-        return sorted(rows, key=lambda row: str(row.get("work_type_code") or ""))
+        return sorted(rows, key=lambda row: (
+            int(row.get("sort_order") or 0),
+            str(row.get("code") or row.get("work_type_code") or ""),
+        ))
 
     def find_holidays(self):
         return self.db.find_all(table="holiday_masters")
+
+    def find_holidays_by_year(self, target_year):
+        prefix = f"{int(target_year):04d}-"
+        return [
+            row
+            for row in self.find_holidays()
+            if str(row.get("holiday_date") or row.get("date") or "").startswith(prefix)
+        ]
+
+    def find_holiday_by_date(self, holiday_date):
+        return self.db.find_one(
+            table="holiday_masters",
+            filters={"holiday_date": holiday_date},
+        )
+
+    def create_holiday(self, holiday):
+        return self.db.insert(table="holiday_masters", data=holiday)
+
+    def update_holiday_by_date(self, holiday_date, holiday):
+        return self.db.update(
+            table="holiday_masters",
+            filters={"holiday_date": holiday_date},
+            data=holiday,
+        )
+
+    def delete_holiday_by_date(self, holiday_date):
+        return self.db.delete(
+            table="holiday_masters",
+            filters={"holiday_date": holiday_date},
+        )
 
     def find_workday_overrides(self):
         return self.db.find_all(table="workday_override_masters")

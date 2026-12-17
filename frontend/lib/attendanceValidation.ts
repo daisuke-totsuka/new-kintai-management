@@ -28,11 +28,56 @@ type NormalWorkTime = {
 };
 
 function parseTimeToMinutes(value: string): number | null {
-  if (!/^\d{2}:\d{2}$/.test(value)) return null;
-  const [hour, minute] = value.split(":").map(Number);
+  const text = value.trim();
+  if (!/^\d{2}:\d{2}$/.test(text)) return null;
+  const [hour, minute] = text.split(":").map(Number);
   if (Number.isNaN(hour) || Number.isNaN(minute)) return null;
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
   return hour * 60 + minute;
+}
+
+function elapsedWorkMinutes(start: number, end: number): number {
+  const nextDay = Math.floor(end / 60) <= Math.floor(start / 60);
+  return end - start + (nextDay ? 24 * 60 : 0);
+}
+
+export type E003WorkTimeUnitResult = {
+  code: "E003" | "WARNING_15_MINUTES";
+  severity: "error" | "warning";
+  message: string;
+};
+
+export function validateE003WorkTimeUnit(
+  startTime: string,
+  endTime: string,
+  breakMinutes: string | number | null | undefined,
+): E003WorkTimeUnitResult | null {
+  const start = parseTimeToMinutes(startTime);
+  const end = parseTimeToMinutes(endTime);
+  const breakText = breakMinutes === null || breakMinutes === undefined
+    ? ""
+    : String(breakMinutes).trim();
+  if (start === null || end === null || breakText === "") return null;
+
+  const rest = Number(breakText);
+  if (!Number.isInteger(rest) || rest < 0) return null;
+  const actualWorkMinutes = elapsedWorkMinutes(start, end) - rest;
+  if (actualWorkMinutes < 0) return null;
+  if (actualWorkMinutes % 5 !== 0) {
+    return {
+      code: "E003",
+      severity: "error",
+      message: "5分単位で入力してください。",
+    };
+  }
+  if (actualWorkMinutes % 15 !== 0) {
+    return {
+      code: "WARNING_15_MINUTES",
+      severity: "warning",
+      message: "実働時間が15分単位ではありません。",
+    };
+  }
+  return null;
 }
 
 function formatMinutes(minutes: number): string {
@@ -87,6 +132,55 @@ function isFutureDate(targetYear: number, targetMonth: number, attendanceDay: nu
 function isWeekendDate(targetYear: number, targetMonth: number, attendanceDay: number): boolean {
   const day = new Date(targetYear, targetMonth - 1, attendanceDay).getDay();
   return day === 0 || day === 6;
+}
+
+export function requiredBreakMinutesByVbaRule(
+  startTime: string,
+  endTime: string,
+  normalBreakMinutes: number | null | undefined,
+): number | null {
+  const start = parseTimeToMinutes(startTime);
+  const end = parseTimeToMinutes(endTime);
+  if (start === null || end === null) return null;
+  if (
+    typeof normalBreakMinutes !== "number" ||
+    !Number.isInteger(normalBreakMinutes) ||
+    normalBreakMinutes < 0
+  ) {
+    return null;
+  }
+
+  const elapsed = elapsedWorkMinutes(start, end);
+  if (elapsed <= 360) return 0;
+
+  const elapsedMinusBaseBreak = elapsed - normalBreakMinutes;
+  if (elapsedMinusBaseBreak > 720) return normalBreakMinutes + 60;
+  if (elapsedMinusBaseBreak > 480) return normalBreakMinutes + 30;
+  return normalBreakMinutes;
+}
+
+export function hasBreakShortageByVbaRule(
+  startTime: string,
+  endTime: string,
+  breakMinutes: string | number | null | undefined,
+  normalBreakMinutes: number | null | undefined,
+): boolean {
+  if (startTime.trim() === "" || endTime.trim() === "") return false;
+
+  const required = requiredBreakMinutesByVbaRule(
+    startTime,
+    endTime,
+    normalBreakMinutes,
+  );
+  if (required === null) return false;
+  if (breakMinutes === null || breakMinutes === undefined) return true;
+
+  const text = String(breakMinutes).trim();
+  if (text === "") return true;
+
+  const actualBreak = Number(text);
+  if (!Number.isInteger(actualBreak)) return true;
+  return actualBreak < required;
 }
 
 function selectNormalWorkTime(

@@ -224,6 +224,8 @@
     "type": "Backend",
     "screenName": "通常勤務時間設定",
     "testName": "提出時に該当日の通常勤務時間設定がない場合はエラーを返す",
+    "specId": "E001",
+    "testKind": "abnormal",
     "nodeid": "backend/tests/test_attendance.py::test_submit_errors_when_normal_work_time_is_not_configured_for_day",
     "input": "19日に20～31日の設定のみ",
     "expected": "対象日に該当設定がない場合は通常勤務時間未設定エラーを返す",

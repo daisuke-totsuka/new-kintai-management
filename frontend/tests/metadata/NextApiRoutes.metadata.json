@@ -9,6 +9,15 @@
     "actual": "リクエスト本文を転送し、バックエンドステータスとクッキーを維持する。"
   },
   {
+    "testId": "NEXT_API004",
+    "type": "Frontend",
+    "screenName": "Next APIプロキシ",
+    "testName": "ログインプロキシはクッキー未発行の成功レスポンスも維持する",
+    "input": "POST /api/login, backend status=200, Set-Cookieなし",
+    "expected": "クッキー未発行でも例外にせず、バックエンドステータスとJSON本文を維持する。",
+    "actual": "クッキー未発行でも例外にせず、バックエンドステータスとJSON本文を維持する。"
+  },
+  {
     "testId": "NEXT_API002",
     "type": "Frontend",
     "screenName": "Next APIプロキシ",
@@ -18,6 +27,15 @@
     "actual": "クッキーを転送し、401のレスポンスとno-storeを維持する。"
   },
   {
+    "testId": "NEXT_API005",
+    "type": "Frontend",
+    "screenName": "Next APIプロキシ",
+    "testName": "認証確認プロキシはCookieなしと非JSON本文を維持する",
+    "input": "GET /api/me, Cookieなし, backend status=503, text/plain",
+    "expected": "空Cookieでバックエンドへ転送し、非JSON本文・status・no-storeを維持する。",
+    "actual": "空Cookieでバックエンドへ転送し、非JSON本文・status・no-storeを維持する。"
+  },
+  {
     "testId": "NEXT_API003",
     "type": "Frontend",
     "screenName": "Next APIプロキシ",
@@ -25,5 +43,14 @@
     "input": "GET /api/roles/{roleId}/menus, roleId contains space, backend status=404",
     "expected": "権限IDをURLエンコードし、404のJSONレスポンスとno-storeを維持する。",
     "actual": "権限IDをURLエンコードし、404のJSONレスポンスとno-storeを維持する。"
+  },
+  {
+    "testId": "NEXT_API006",
+    "type": "Frontend",
+    "screenName": "Next APIプロキシ",
+    "testName": "権限メニュープロキシはCookieなしと非JSON本文を維持する",
+    "input": "GET /api/roles/{roleId}/menus, Cookieなし, backend status=502, text/plain",
+    "expected": "空Cookieでバックエンドへ転送し、非JSON本文・status・no-storeを維持する。",
+    "actual": "空Cookieでバックエンドへ転送し、非JSON本文・status・no-storeを維持する。"
   }
 ]

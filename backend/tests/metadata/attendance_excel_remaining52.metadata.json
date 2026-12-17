@@ -1,0 +1,599 @@
+[
+  {
+    "testId": "E003-BE-P-024",
+    "testName": "test_excel_business[E003-BE-P-024]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E003",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E003-BE-P-024]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 126,
+    "precondition": "I列=7.5分の型変換を確認",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：空欄（通常勤務）\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：7時/7.5分（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\nVBA Modの型変換とWebの入力制限が不明。E003と断定せず原本・入力型を確認。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 提出(P)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 381–398: VBA Mod converts fractional I to integer (7.5 -> 8). Integer Web input contract stays in force; H/I source explicitly uses a stub.",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E003-BE-S-024",
+    "testName": "test_excel_business[E003-BE-S-024]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E003",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E003-BE-S-024]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 125,
+    "precondition": "I列=7.5分の型変換を確認",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：空欄（通常勤務）\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：7時/7.5分（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\nVBA Modの型変換とWebの入力制限が不明。E003と断定せず原本・入力型を確認。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 保存(S)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 381–398: VBA Mod converts fractional I to integer (7.5 -> 8). Integer Web input contract stays in force; H/I source explicitly uses a stub.",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E006-BE-P-036",
+    "testName": "test_excel_business[E006-BE-P-036]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E006",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E006-BE-P-036]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 418,
+    "precondition": "作業内容が空白文字だけ：' '",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：空欄（通常勤務）\n作業内容（K7）：' '\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文にはTrim呼出しがない。空文字と空白文字を統合するWeb仕様は未確定。独断でE006にしない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 提出(P)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 408 etc. compares K to an empty string without trimming. ASCII space, full-width space and a tab are input.",
+    "testKinds": [
+      "normal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E006-BE-P-037",
+    "testName": "test_excel_business[E006-BE-P-037]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E006",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E006-BE-P-037]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 420,
+    "precondition": "作業内容が空白文字だけ：全角スペース1文字（実際の値：『　』）",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：空欄（通常勤務）\n作業内容（K7）：全角スペース1文字（実際の値：『　』）\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文にはTrim呼出しがない。空文字と空白文字を統合するWeb仕様は未確定。独断でE006にしない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 提出(P)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 408 etc. compares K to an empty string without trimming. ASCII space, full-width space and a tab are input.",
+    "testKinds": [
+      "normal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E006-BE-P-038",
+    "testName": "test_excel_business[E006-BE-P-038]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E006",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E006-BE-P-038]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 422,
+    "precondition": "作業内容が空白文字だけ：'\\t'",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：空欄（通常勤務）\n作業内容（K7）：'\\t'\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文にはTrim呼出しがない。空文字と空白文字を統合するWeb仕様は未確定。独断でE006にしない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 提出(P)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 408 etc. compares K to an empty string without trimming. ASCII space, full-width space and a tab are input.",
+    "testKinds": [
+      "normal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E006-BE-S-036",
+    "testName": "test_excel_business[E006-BE-S-036]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E006",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E006-BE-S-036]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 417,
+    "precondition": "作業内容が空白文字だけ：' '",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：空欄（通常勤務）\n作業内容（K7）：' '\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文にはTrim呼出しがない。空文字と空白文字を統合するWeb仕様は未確定。独断でE006にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 保存(S)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 408 etc. compares K to an empty string without trimming. ASCII space, full-width space and a tab are input.",
+    "testKinds": [
+      "normal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E006-BE-S-037",
+    "testName": "test_excel_business[E006-BE-S-037]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E006",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E006-BE-S-037]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 419,
+    "precondition": "作業内容が空白文字だけ：全角スペース1文字（実際の値：『　』）",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：空欄（通常勤務）\n作業内容（K7）：全角スペース1文字（実際の値：『　』）\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文にはTrim呼出しがない。空文字と空白文字を統合するWeb仕様は未確定。独断でE006にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 保存(S)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 408 etc. compares K to an empty string without trimming. ASCII space, full-width space and a tab are input.",
+    "testKinds": [
+      "normal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E006-BE-S-038",
+    "testName": "test_excel_business[E006-BE-S-038]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E006",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E006-BE-S-038]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 421,
+    "precondition": "作業内容が空白文字だけ：'\\t'",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：空欄（通常勤務）\n作業内容（K7）：'\\t'\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文にはTrim呼出しがない。空文字と空白文字を統合するWeb仕様は未確定。独断でE006にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 保存(S)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 408 etc. compares K to an empty string without trimming. ASCII space, full-width space and a tab are input.",
+    "testKinds": [
+      "normal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-BE-P-001",
+    "testName": "test_excel_business[E009-BE-P-001]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E009-BE-P-001]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 548,
+    "precondition": "欠勤：休日フラグ=0",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 提出(P)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-BE-P-002",
+    "testName": "test_excel_business[E009-BE-P-002]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E009-BE-P-002]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 550,
+    "precondition": "欠勤：休日フラグ=1",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：1（土曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 提出(P)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-BE-P-003",
+    "testName": "test_excel_business[E009-BE-P-003]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E009-BE-P-003]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 552,
+    "precondition": "欠勤：休日フラグ=2",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：2（日曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 提出(P)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-BE-P-004",
+    "testName": "test_excel_business[E009-BE-P-004]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E009-BE-P-004]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 554,
+    "precondition": "欠勤：休日フラグ=3",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：3（祝日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 提出(P)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-BE-S-001",
+    "testName": "test_excel_business[E009-BE-S-001]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E009-BE-S-001]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 547,
+    "precondition": "欠勤：休日フラグ=0",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 保存(S)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-BE-S-002",
+    "testName": "test_excel_business[E009-BE-S-002]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E009-BE-S-002]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 549,
+    "precondition": "欠勤：休日フラグ=1",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：1（土曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 保存(S)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-BE-S-003",
+    "testName": "test_excel_business[E009-BE-S-003]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E009-BE-S-003]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 551,
+    "precondition": "欠勤：休日フラグ=2",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：2（日曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 保存(S)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-BE-S-004",
+    "testName": "test_excel_business[E009-BE-S-004]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E009-BE-S-004]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 553,
+    "precondition": "欠勤：休日フラグ=3",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：3（祝日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 保存(S)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E011-BE-P-015",
+    "testName": "test_excel_business[E011-BE-P-015]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E011",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_business[E011-BE-P-015]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 714,
+    "precondition": "休出・土曜・終業未入力",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：1（土曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：休出\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n保存：休日条件は適合し、未確定実働の6時間判定だけ行わない。提出：時間未入力を何コードで扱うかQ07。6時間未満とみなして0を捏造しない。",
+    "procedure": "1. 基準設定/休日/行データをfixtureで注入。\n2. 提出(P)のモードで対象ルールを実行。\n3. コード・警告種別・補正値を確認。\n4. 前段の別エラーによる中断を合格と数えない。\n検証範囲：対象ルール単体",
+    "verificationScope": "Web holiday rule confirmed separately from VBA lines 522–550. Apply E007 to the missing end on submission, skip E011 duration evaluation when actual is unknown.",
+    "testKinds": [
+      "abnormal",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "E016-BE-S-001",
+    "testName": "test_excel_missing_offset_draft[E016-BE-S-001]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E016",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_missing_offset_draft[E016-BE-S-001]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 927,
+    "precondition": "遅刻：Qが未入力",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：遅刻\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:30\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：None（null、未入力）\n実働テスト値（H7/I7）：07:30（スタブ・原本数式ではない）",
+    "expected": "勤務区分が遅刻/早退でQが未入力のため、保存時もE016を検出する。Q欄へ紐付けて一覧に表示し、承認後は下書き保存可能。過去の保存時E016非実行方針からの仕様変更。",
+    "procedure": "1. AttendanceValidationService.validate_saveへ入力行を渡す。\n2. E016が出ないことを明示的にアサートする。\n3. Qが入力済みならE017形式検証とは区別する。",
+    "verificationScope": "The formal modern expectation and confirmed Web save flow show E016; old procedure/state says no E016. Exercise the confirmation, cancellation and blank persistence.",
+    "testKinds": [
+      "abnormal",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "E016-BE-S-006",
+    "testName": "test_excel_missing_offset_draft[E016-BE-S-006]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E016",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_missing_offset_draft[E016-BE-S-006]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 937,
+    "precondition": "早退：Qが未入力",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：早退\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：17:30\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：None（null、未入力）\n実働テスト値（H7/I7）：07:30（スタブ・原本数式ではない）",
+    "expected": "勤務区分が遅刻/早退でQが未入力のため、保存時もE016を検出する。Q欄へ紐付けて一覧に表示し、承認後は下書き保存可能。過去の保存時E016非実行方針からの仕様変更。",
+    "procedure": "1. AttendanceValidationService.validate_saveへ入力行を渡す。\n2. E016が出ないことを明示的にアサートする。\n3. Qが入力済みならE017形式検証とは区別する。",
+    "verificationScope": "The formal modern expectation and confirmed Web save flow show E016; old procedure/state says no E016. Exercise the confirmation, cancellation and blank persistence.",
+    "testKinds": [
+      "abnormal",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-004",
+    "testName": "test_validation_service_accepts_target_year_min_max_boundaries[E019-BE-C-004]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance.py::test_validation_service_accepts_target_year_min_max_boundaries[E019-BE-C-004]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1083,
+    "precondition": "バックエンドの入力年検証：整数0（下限外）",
+    "input": "対象年（year）：0\n対象月（month）：10\n年の値：整数0（下限外）。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：0年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers. Reused ATT_SVC026 boundary assertions. The old aggregate used a valid July; official fixtures use October and separate nodes.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-005",
+    "testName": "test_validation_service_accepts_target_year_min_max_boundaries[E019-BE-C-005]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance.py::test_validation_service_accepts_target_year_min_max_boundaries[E019-BE-C-005]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1084,
+    "precondition": "バックエンドの入力年検証：整数1（下限境界）",
+    "input": "対象年（year）：1\n対象月（month）：10\n年の値：整数1（下限境界）。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：1年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers. Reused ATT_SVC026 boundary assertions. The old aggregate used a valid July; official fixtures use October and separate nodes.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-006",
+    "testName": "test_excel_year_contract[E019-BE-C-006]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_year_contract[E019-BE-C-006]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1085,
+    "precondition": "バックエンドの入力年検証：整数2（下限内）",
+    "input": "対象年（year）：2\n対象月（month）：10\n年の値：整数2（下限内）。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：2年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-007",
+    "testName": "test_excel_year_contract[E019-BE-C-007]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_year_contract[E019-BE-C-007]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1086,
+    "precondition": "バックエンドの入力年検証：整数2999（上限内）",
+    "input": "対象年（year）：2999\n対象月（month）：10\n年の値：整数2999（上限内）。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：2999年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-008",
+    "testName": "test_validation_service_accepts_target_year_min_max_boundaries[E019-BE-C-008]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance.py::test_validation_service_accepts_target_year_min_max_boundaries[E019-BE-C-008]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1087,
+    "precondition": "バックエンドの入力年検証：整数3000（上限境界）",
+    "input": "対象年（year）：3000\n対象月（month）：10\n年の値：整数3000（上限境界）。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：3000年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers. Reused ATT_SVC026 boundary assertions. The old aggregate used a valid July; official fixtures use October and separate nodes.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-009",
+    "testName": "test_validation_service_accepts_target_year_min_max_boundaries[E019-BE-C-009]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance.py::test_validation_service_accepts_target_year_min_max_boundaries[E019-BE-C-009]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1088,
+    "precondition": "バックエンドの入力年検証：整数3001（上限外）",
+    "input": "対象年（year）：3001\n対象月（month）：10\n年の値：整数3001（上限外）。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：3001年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers. Reused ATT_SVC026 boundary assertions. The old aggregate used a valid July; official fixtures use October and separate nodes.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-010",
+    "testName": "test_excel_year_contract[E019-BE-C-010]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_year_contract[E019-BE-C-010]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1089,
+    "precondition": "バックエンドの入力年検証：整数-1（下限外）",
+    "input": "対象年（year）：-1\n対象月（month）：10\n年の値：整数-1（下限外）。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：-1年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-011",
+    "testName": "test_excel_year_contract[E019-BE-C-011]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_year_contract[E019-BE-C-011]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1090,
+    "precondition": "バックエンドの入力年検証：小数1.5",
+    "input": "対象年（year）：1.5\n対象月（month）：10\n年の値：小数1.5。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：1.5年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-014",
+    "testName": "test_excel_year_contract[E019-BE-C-014]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_year_contract[E019-BE-C-014]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1093,
+    "precondition": "バックエンドの入力年検証：小数2026.5",
+    "input": "対象年（year）：2026.5\n対象月（month）：10\n年の値：小数2026.5。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：2026.5年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E019-BE-C-015",
+    "testName": "test_excel_year_contract[E019-BE-C-015]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E019",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_year_contract[E019-BE-C-015]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1094,
+    "precondition": "バックエンドの入力年検証：整数32768（上限外／VBA Integer代入範囲外）",
+    "input": "対象年（year）：32768\n対象月（month）：10\n年の値：整数32768（上限外／VBA Integer代入範囲外）。月は正常値10で固定。FEはE019専用チェックをしない。\n【マクロ比較用条件】\n対象年月：32768年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n候補範囲は1〜3000だが上下端の包含は不明。小数・数値文字列はIsNumeric後のInteger代入挙動を原本で確認。",
+    "procedure": "1. FEを通さず、年を受け取るBEの年月検証関数またはAPIへ、上記の型を保持した値を渡す。\n2. 年の型と値の妥当性をチェックし、対象のE019検証結果を確認する。\n3. 不正値を受け付けた場合に永続化へ進まないことを、必要に応じて結合テストで確認する。\n4. 別条件による先行エラーはE019の合格として扱わない。",
+    "verificationScope": "Module1 20–38 confirms inclusive bounds. Use the confirmed Web integer contract, which rejects fractional years and out-of-range integers.",
+    "testKinds": [
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E020-BE-C-012",
+    "testName": "test_excel_numeric_string_month[E020-BE-C-012]",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "specId": "E020",
+    "nodeid": "backend/tests/test_attendance_excel_remaining52.py::test_excel_numeric_string_month[E020-BE-C-012]",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1106,
+    "precondition": "BE受信月の検証：文字列 \"10\"",
+    "input": "対象年（year）：2026\n対象月（month）：'10'（文字列 \"10\"）\n画面表示月は自動設定のため操作しない。年は正常値2026を使い、月の検証だけを対象にする。\n【マクロ比較用条件】\n対象年月：2026年10月\n勤務実績日（A列）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日区分（flag）：0\n週フラグ：True\n勤務区分（J列）：空文字(\"\")\n勤務始業（C/D）：09:00\n勤務終業（E/F）：18:00\n勤務休憩（G列）：60分\n遅刻・早退時間（Q列）：未入力時間\n作業内容（K列）：開発\n実働テスト値（H/I）：08:00（元Excel数式ではない）",
+    "expected": "期待結果保留：文字列 \"10\" を数値10に変換して受理するか、整数型でないため拒否するかはAPI契約に依存。どちらも検証なしでDBへ通してはならない。",
+    "procedure": "1. フロントエンドを通さず、バックエンドの年月検証関数／月を受け取るAPIに year=2026 と上記month値を渡す。\n2. 月の型（整数かどうか）と1～12の範囲を検査する。\n3. 結果のエラー有無と、不正値で後続の保存・更新に進まないことを確認する。\n4. 別項目の先行エラーを、このE020の成功として扱わない。\n※既存の日付検証で同等の検証済みなら、それをテスト対象とする。",
+    "verificationScope": "API JSON save validates an integer targetMonth; a numeric string is rejected with E020 before writes. Query-string transport of GET is separate.",
+    "testKinds": [
+      "abnormal"
+    ]
+  }
+]

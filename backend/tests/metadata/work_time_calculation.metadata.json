@@ -1,0 +1,330 @@
+[
+  {
+    "testId": "TIME_SVC001",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "HH:mmとHH:mm:ssの時刻を分へ変換し不正値を拒否する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_parse_time_accepts_hh_mm_and_hh_mm_ss_and_rejects_invalid_values",
+    "input": "09:30, 09:30:00, None, 9:30, 24:00, 09:60",
+    "expected": "有効な時刻のみ分へ変換し、不正値はNoneを返す",
+    "actual": "有効な時刻のみ分へ変換し、不正値はNoneを返す"
+  },
+  {
+    "testId": "TIME_SVC002",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "分を一日内の時刻表記へ丸めて表示する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_format_time_wraps_minutes_within_one_day",
+    "input": "None, 0, 1455",
+    "expected": "NoneはNone、24時間超過分は翌日のHH:mmへ丸める",
+    "actual": "NoneはNone、24時間超過分は翌日のHH:mmへ丸める"
+  },
+  {
+    "testId": "TIME_SVC003",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "実働時間は日跨ぎを許容し不正値と負の実働を拒否する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_actual_work_minutes_accepts_overnight_and_rejects_invalid_or_negative_actual",
+    "input": "22:00-06:00休憩60、09:00-10:00休憩120",
+    "expected": "日跨ぎ勤務は実働を返し、不正または負の実働はNoneを返す",
+    "actual": "日跨ぎ勤務は実働を返し、不正または負の実働はNoneを返す"
+  },
+  {
+    "testId": "TIME_SVC004",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "同日勤務は有効な開始終了順序で判定する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_same_day_requires_valid_start_before_end",
+    "input": "09:00-18:00, 22:00-06:00, bad-18:00",
+    "expected": "開始が終了より前の有効時刻だけ同日勤務として扱う",
+    "actual": "開始が終了より前の有効時刻だけ同日勤務として扱う"
+  },
+  {
+    "testId": "TIME_SVC005",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "必要休憩時間は拘束時間と通常休憩をもとに段階計算する",
+    "specId": "E015",
+    "testKinds": ["normal", "boundary"],
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_required_break_minutes_uses_elapsed_and_normal_break_thresholds",
+    "input": "6時間、9時間、9時間31分、13時間1分、日跨ぎ9時間31分",
+    "expected": "6時間以下0分、8時間超30分加算、12時間超60分加算を返す",
+    "actual": "6時間以下0分、8時間超30分加算、12時間超60分加算を返す"
+  },
+  {
+    "testId": "TIME_SVC006",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "休憩不足は未入力不正値不足値を検出し十分な休憩を許容する",
+    "specId": "E015",
+    "testKinds": ["normal", "abnormal"],
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_break_shortage_detects_missing_invalid_and_short_break_values",
+    "input": "None, bad, 60, 90, 開始空",
+    "expected": "未入力、不正値、不足値はTrue、十分な休憩と時刻未入力はFalseを返す",
+    "actual": "未入力、不正値、不足値はTrue、十分な休憩と時刻未入力はFalseを返す"
+  },
+  {
+    "testId": "TIME_SVC007",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "時刻変換は一日の開始と終了境界を有効値として扱う",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_parse_time_accepts_start_and_end_of_day_boundaries",
+    "input": "00:00, 23:59",
+    "expected": "00:00は0分、23:59は1439分へ変換する",
+    "actual": "00:00は0分、23:59は1439分へ変換する"
+  },
+  {
+    "testId": "TIME_SVC008",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "時刻表示は時と分の境界を崩さずHH:mmで返す",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_format_time_preserves_hour_and_minute_boundaries",
+    "input": "60, 61, 1439, 1500",
+    "expected": "01:00、01:01、23:59、01:00を返す",
+    "actual": "01:00、01:01、23:59、01:00を返す"
+  },
+  {
+    "testId": "TIME_SVC009",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "実働時間は0分勤務と開始終了同一と終了不正境界を判定する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_actual_work_minutes_covers_zero_equal_and_invalid_end_boundaries",
+    "input": "09:00-09:01休憩1、09:00-10:00休憩60、09:00-09:00休憩0、09:00-10:00休憩61、終了bad",
+    "expected": "同じ時台と同時刻のケースは1440、休憩と拘束が等しいときは0、不正終了と過大休憩はNoneを返す",
+    "actual": "同じ時台と同時刻のケースは1440、休憩と拘束が等しいときは0、不正終了と過大休憩はNoneを返す"
+  },
+  {
+    "testId": "TIME_SVC010",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "同日判定は開始時刻と終了時刻が同一ならFalseを返す",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_same_day_rejects_equal_start_and_end",
+    "input": "09:00-09:00",
+    "expected": "開始と終了が同一の場合は同日勤務扱いにしない",
+    "actual": "開始と終了が同一の場合は同日勤務扱いにしない"
+  },
+  {
+    "testId": "TIME_SVC011",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "必要休憩時間は終了不正と通常休憩未設定を0分として扱う",
+    "specId": "E015",
+    "testKind": "abnormal",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_required_break_minutes_rejects_invalid_end_and_missing_normal_break",
+    "input": "終了bad、通常休憩None",
+    "expected": "不正終了時刻または通常休憩未設定なら0分を返す",
+    "actual": "不正終了時刻または通常休憩未設定なら0分を返す"
+  },
+  {
+    "testId": "TIME_SVC012",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "必要休憩時間は6時間直前直後と日跨ぎ6時間境界を判定する",
+    "specId": "E015",
+    "testKinds": ["normal", "boundary"],
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_required_break_minutes_covers_six_hour_boundaries",
+    "input": "09:00-14:59、09:00-15:01、22:00-04:00、22:00-04:01",
+    "expected": "6時間未満は0分、6時間超過は通常休憩、日跨ぎ6時間は0分、日跨ぎ6時間1分は通常休憩を返す",
+    "actual": "6時間未満は0分、6時間超過は通常休憩、日跨ぎ6時間は0分、日跨ぎ6時間1分は通常休憩を返す"
+  },
+  {
+    "testId": "TIME_SVC013",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "必要休憩時間は8時間超過と12時間超過の境界を判定する",
+    "specId": "E015",
+    "testKinds": ["normal", "boundary"],
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_required_break_minutes_covers_eight_and_twelve_hour_net_boundaries",
+    "input": "09:00-17:59、09:00-18:01、09:00-22:00",
+    "expected": "8時間直前は通常休憩、8時間超過は30分加算、12時間ちょうどは60分加算しない",
+    "actual": "8時間直前は通常休憩、8時間超過は30分加算、12時間ちょうどは60分加算しない"
+  },
+  {
+    "testId": "TIME_SVC015",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "必要休憩時間は開始終了同一を日跨ぎ24時間勤務として扱う",
+    "specId": "E015",
+    "testKinds": ["normal", "boundary"],
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_required_break_minutes_treats_equal_start_end_as_overnight_full_day",
+    "input": "09:00-09:00通常休憩60",
+    "expected": "開始終了同一は日跨ぎ24時間として120分を返す",
+    "actual": "開始終了同一は日跨ぎ24時間として120分を返す"
+  },
+  {
+    "testId": "TIME_SVC014",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "休憩不足は必要休憩より長い休憩を不足扱いにしない",
+    "specId": "E015",
+    "testKind": "normal",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_break_shortage_allows_break_longer_than_required",
+    "input": "09:00-18:31休憩120通常休憩60",
+    "expected": "必要休憩90分を上回る120分休憩はFalseを返す",
+    "actual": "必要休憩90分を上回る120分休憩はFalseを返す"
+  },
+  {
+    "testId": "TIME_SVC016",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は休憩帯未指定なら総休憩時間を控除しない",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_do_not_subtract_total_break_without_break_intervals",
+    "input": "21:00-06:00 break=60 breakIntervals=[]",
+    "expected": "22:00-翌5:00の420分を返す",
+    "actual": "22:00-翌5:00の420分を返す"
+  },
+  {
+    "testId": "TIME_SVC017",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は深夜帯と重なる休憩だけ控除する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_subtract_only_break_overlap_with_midnight_band",
+    "input": "21:00-06:00 breakIntervals=23:00-00:00,18:00-19:00,04:30-05:30",
+    "expected": "深夜帯内の重なりのみ控除する",
+    "actual": "深夜帯内の重なりのみ控除する"
+  },
+  {
+    "testId": "TIME_SVC018",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は複数休憩の重複を二重控除せず実働時間を上限にする",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_merges_overlapping_multiple_break_intervals_and_clamps_to_actual",
+    "input": "breakIntervals=23:00-00:00,23:30-00:30; actual=100; breakIntervals=21:00-06:00",
+    "expected": "重複休憩はマージし、深夜時間は実働時間を超えず、全深夜帯休憩でもマイナスにならない",
+    "actual": "重複休憩はマージし、深夜時間は実働時間を超えず、全深夜帯休憩でもマイナスにならない"
+  },
+  {
+    "testId": "TIME_SVC019",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は22時開始と5時終了の前後1分境界を判定する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_covers_midnight_start_and_end_boundaries",
+    "input": "21:59-22:00, 21:59-22:01, 22:00-22:01, 04:59-05:00, 04:59-05:01, 05:00-05:01",
+    "expected": "22:00以上かつ05:00未満の重複分だけ深夜時間として返す",
+    "actual": "22:00以上かつ05:00未満の重複分だけ深夜時間として返す"
+  },
+  {
+    "testId": "TIME_SVC020",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は当日未明を前日22時からの深夜帯として扱う",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_counts_early_morning_as_previous_midnight_band",
+    "input": "04:00-06:00, breakIntervals=04:30-05:30",
+    "expected": "04:00-05:00の60分を深夜時間とし、重なる休憩だけ控除する",
+    "actual": "04:00-05:00の60分を深夜時間とし、重なる休憩だけ控除する"
+  },
+  {
+    "testId": "TIME_SVC021",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は深夜帯外休憩と部分重複休憩を正しく控除する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_break_overlap_edges_do_not_over_or_under_subtract",
+    "input": "21:00-22:00休憩, 05:00-06:00休憩, 21:30-22:30休憩",
+    "expected": "深夜帯外休憩は控除せず、21:30-22:30休憩は22:00-22:30だけ控除する",
+    "actual": "深夜帯外休憩は控除せず、21:30-22:30休憩は22:00-22:30だけ控除する"
+  },
+  {
+    "testId": "TIME_SVC022",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は無効入力と実働時間上限下限を安全に扱う",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_handles_invalid_inputs_and_actual_work_bounds",
+    "input": "bad-06:00, 21:00-bad, 22:00-22:00, actual=bad, actual=-1",
+    "expected": "不正時刻は0、開始終了同一は24時間勤務、実働不正は計算値維持、負の実働上限は0を返す",
+    "actual": "不正時刻は0、開始終了同一は24時間勤務、実働不正は計算値維持、負の実働上限は0を返す"
+  },
+  {
+    "testId": "TIME_SVC023",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は不正休憩とゼロ長休憩を無視して有効休憩だけ控除する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_skips_invalid_and_zero_length_break_intervals",
+    "input": "文字列休憩, bad時刻休憩, 23:00-23:00, 23:00-00:00",
+    "expected": "不正休憩とゼロ長休憩は控除せず、23:00-00:00の60分だけ控除する",
+    "actual": "不正休憩とゼロ長休憩は控除せず、23:00-00:00の60分だけ控除する"
+  },
+  {
+    "testId": "TIME_SVC024",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は日跨ぎ勤務が5時前に終わる境界を判定する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_counts_overnight_shift_ending_before_five_am",
+    "input": "22:00-04:59, 22:00-05:00, 22:00-05:01",
+    "expected": "05:00未満までの深夜重複分を分単位で返し、05:00以降は増えない",
+    "actual": "05:00未満までの深夜重複分を分単位で返し、05:00以降は増えない"
+  },
+  {
+    "testId": "TIME_SVC025",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は勤務開始前から続く休憩の当日未明重複分を控除する",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_subtracts_break_crossing_shift_start_from_previous_day",
+    "input": "勤務00:00-04:00、休憩23:30-00:30",
+    "expected": "前日から続く休憩の00:00-00:30だけを深夜時間から控除する",
+    "actual": "前日から続く休憩の00:00-00:30だけを深夜時間から控除する"
+  },
+  {
+    "testId": "TIME_SVC026",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は深夜帯に接していない深夜帯外休憩で増加しない",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_does_not_increase_for_non_adjacent_non_midnight_breaks",
+    "input": "21:00-21:30休憩, 05:30-06:00休憩",
+    "expected": "深夜帯と重ならない休憩は控除せず、深夜時間を増やさない",
+    "actual": "深夜帯と重ならない休憩は控除せず、深夜時間を増やさない"
+  },
+  {
+    "testId": "TIME_SVC027",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は離れた休憩の後に重なる休憩を二重控除しない",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_merges_later_overlapping_breaks_after_separate_break",
+    "input": "23:00-23:30, 01:00-01:30, 01:15-02:00",
+    "expected": "離れた休憩を分け、後続の重複休憩は統合して90分だけ控除する",
+    "actual": "離れた休憩を分け、後続の重複休憩は統合して90分だけ控除する"
+  },
+  {
+    "testId": "TIME_SVC028",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は離れた休憩の後に包含される休憩で控除範囲を縮めない",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_keeps_contained_later_break_from_shrinking_merge",
+    "input": "23:00-23:30, 01:00-02:00, 01:15-01:30",
+    "expected": "包含される休憩を追加しても統合済みの01:00-02:00を維持する",
+    "actual": "包含される休憩を追加しても統合済みの01:00-02:00を維持する"
+  },
+  {
+    "testId": "TIME_SVC029",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "深夜時間は接している休憩を連続した控除として扱う",
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_midnight_minutes_treats_touching_breaks_as_continuous_deduction",
+    "input": "23:00-00:00, 00:00-01:00",
+    "expected": "接している2つの休憩を23:00-01:00相当として120分控除する",
+    "actual": "接している2つの休憩を23:00-01:00相当として120分控除する"
+  },
+  {
+    "testId": "TIME_SVC030",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "VBA休憩時間判定の6時間、8時間、12時間境界と基本休憩45分を検証する",
+    "specId": "E015",
+    "testKinds": ["normal", "boundary"],
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_required_break_minutes_covers_vba_exact_boundaries_and_custom_normal_break",
+    "input": "09:00-15:00/15:01/18:00/18:01/22:00/22:01, normalBreak=60; 09:00-17:45/17:46, normalBreak=45",
+    "expected": "6時間以下は0分、6時間超は基本休憩、基本休憩控除後8時間超は+30分、12時間超は+60分",
+    "actual": "6時間以下は0分、6時間超は基本休憩、基本休憩控除後8時間超は+30分、12時間超は+60分"
+  },
+  {
+    "testId": "TIME_SVC031",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "VBA休憩時間判定の日付またぎ境界を検証する",
+    "specId": "E015",
+    "testKinds": ["normal", "boundary"],
+    "nodeid": "backend/tests/test_work_time_calculation_service.py::test_required_break_minutes_covers_vba_overnight_boundaries",
+    "input": "22:00-04:00/04:01/07:00/07:01/11:00/11:01, normalBreak=60",
+    "expected": "日付またぎでも6時間、基本休憩控除後8時間、12時間の境界で必要休憩を算出する",
+    "actual": "日付またぎでも6時間、基本休憩控除後8時間、12時間の境界で必要休憩を算出する"
+  }
+]

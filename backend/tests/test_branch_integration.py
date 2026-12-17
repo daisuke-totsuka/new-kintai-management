@@ -1,117 +1,28 @@
-from datetime import datetime, timedelta, timezone
+import os
 from pathlib import Path
 
-import jwt
 import pytest
 from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
-from app import app
-from common.auth import SECRET_KEY
-from repositories.branch_repository import BranchRepository
+from live_db_fixture import insert_test_branch, live_admin, live_branch
 
 
-def _numeric_branch_code(value):
-    text = str(value or "").strip().upper()
-    if text.startswith("B"):
-        text = text[1:]
-    if text.isdigit():
-        return int(text)
-    return 0
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.skipif(
+        os.getenv("RUN_BACKEND_INTEGRATION_TESTS") != "1",
+        reason="RUN_BACKEND_INTEGRATION_TESTS=1 と専用Supabaseの明示指定が必要です。",
+    ),
+]
 
 
-def _find_available_branch_code(rows):
-    used_codes = {
-        f"{_numeric_branch_code(row.get('branch_code')):03d}"
-        for row in rows
-        if _numeric_branch_code(row.get("branch_code"))
-    }
+def test_branch_search_integration(json_metadata, live_branch):
+    repo, client, operator_employee_id, branch_code, prefix = live_branch
+    branch_name = f"{prefix}_Search"
 
-    for number in range(900, 1000):
-        branch_code = f"{number:03d}"
-        if branch_code not in used_codes:
-            return branch_code
-
-    pytest.skip("結合テスト用に利用できるbranch_code(900-999)がありません")
-
-
-def _operator_user(repo, fallback_employee_id):
-    users = repo.db.find_all(table="users")
-    for row in users:
-        employee_id = row.get("employee_id")
-        if employee_id:
-            return str(employee_id), row.get("email") or "branch_operator@example.com"
-
-    return fallback_employee_id, "branch_operator@example.com"
-
-
-def _manager_employee_id(repo):
-    users = repo.db.find_all(table="users")
-    for row in users:
-        employee_id = row.get("employee_id")
-        if employee_id:
-            return str(employee_id)
-
-    pytest.skip("結合テスト用に利用できるusers.employee_idがありません")
-
-
-def _access_token(email, employee_id):
-    assert SECRET_KEY, "SECRET_KEY is required for integration tests"
-
-    token = jwt.encode(
-        {
-            "email": email,
-            "employee_id": employee_id,
-            "exp": datetime.now(timezone.utc) + timedelta(hours=1),
-        },
-        SECRET_KEY,
-        algorithm="HS256",
-    )
-
-    if isinstance(token, bytes):
-        return token.decode("utf-8")
-    return token
-
-
-def _client(repo, branch_code):
-    operator_employee_id, operator_email = _operator_user(repo, branch_code)
-
-    app.config["TESTING"] = True
-    client = app.test_client()
-    client.set_cookie(
-        "access_token",
-        _access_token(operator_email, operator_employee_id),
-    )
-
-    return client, operator_employee_id
-
-
-def _test_branch_name(label):
-    timestamp = datetime.now().strftime("%Y%m%d%H%M%S%f")
-    return f"IT Branch {label} {timestamp}"
-
-
-def _insert_branch(repo, branch_code, branch_name, operator_employee_id):
-    now = datetime.now(timezone.utc).isoformat()
-    return repo.create({
-        "branch_code": branch_code,
-        "branch_name": branch_name,
-        "is_active": True,
-        "created_by": operator_employee_id,
-        "created_at": now,
-        "updated_by": operator_employee_id,
-        "updated_at": now,
-    })
-
-
-def test_branch_search_integration(json_metadata):
-    repo = BranchRepository()
-    branch_code = _find_available_branch_code(repo.find_all())
-    client, operator_employee_id = _client(repo, branch_code)
-    branch_name = _test_branch_name("Search")
-
-    _insert_branch(repo, branch_code, branch_name, operator_employee_id)
+    insert_test_branch(repo, branch_code, branch_name, operator_employee_id)
     json_metadata["input_employee_id"] = branch_code
     json_metadata["input_email"] = branch_name
 
@@ -124,11 +35,9 @@ def test_branch_search_integration(json_metadata):
     assert body["branch"]["branch_name"] == branch_name
 
 
-def test_branch_create_integration(json_metadata):
-    repo = BranchRepository()
-    branch_code = _find_available_branch_code(repo.find_all())
-    client, operator_employee_id = _client(repo, branch_code)
-    branch_name = _test_branch_name("Create")
+def test_branch_create_integration(json_metadata, live_branch):
+    repo, client, operator_employee_id, branch_code, prefix = live_branch
+    branch_name = f"{prefix}_Create"
 
     json_metadata["input_employee_id"] = branch_code
     json_metadata["input_email"] = branch_name
@@ -157,12 +66,10 @@ def test_branch_create_integration(json_metadata):
     assert created["updated_by"] == operator_employee_id
 
 
-def test_branch_manager_create_integration(json_metadata):
-    repo = BranchRepository()
-    branch_code = _find_available_branch_code(repo.find_all())
-    manager_employee_id = _manager_employee_id(repo)
-    client, operator_employee_id = _client(repo, branch_code)
-    branch_name = _test_branch_name("Manager")
+def test_branch_manager_create_integration(json_metadata, live_branch):
+    repo, client, operator_employee_id, branch_code, prefix = live_branch
+    manager_employee_id = operator_employee_id
+    branch_name = f"{prefix}_Manager"
 
     json_metadata["input_employee_id"] = manager_employee_id
     json_metadata["input_email"] = branch_name
@@ -189,14 +96,12 @@ def test_branch_manager_create_integration(json_metadata):
     assert created["manager_employee_id"] == manager_employee_id
 
 
-def test_branch_update_integration(json_metadata):
-    repo = BranchRepository()
-    branch_code = _find_available_branch_code(repo.find_all())
-    client, operator_employee_id = _client(repo, branch_code)
-    before_name = _test_branch_name("UpdateBefore")
-    after_name = _test_branch_name("UpdateAfter")
+def test_branch_update_integration(json_metadata, live_branch):
+    repo, client, operator_employee_id, branch_code, prefix = live_branch
+    before_name = f"{prefix}_UpdateBefore"
+    after_name = f"{prefix}_UpdateAfter"
 
-    _insert_branch(repo, branch_code, before_name, operator_employee_id)
+    insert_test_branch(repo, branch_code, before_name, operator_employee_id)
     json_metadata["input_employee_id"] = branch_code
     json_metadata["input_email"] = after_name
 
@@ -220,13 +125,11 @@ def test_branch_update_integration(json_metadata):
     assert updated["updated_by"] == operator_employee_id
 
 
-def test_branch_delete_integration(json_metadata):
-    repo = BranchRepository()
-    branch_code = _find_available_branch_code(repo.find_all())
-    client, operator_employee_id = _client(repo, branch_code)
-    branch_name = _test_branch_name("Delete")
+def test_branch_delete_integration(json_metadata, live_branch):
+    repo, client, operator_employee_id, branch_code, prefix = live_branch
+    branch_name = f"{prefix}_Delete"
 
-    _insert_branch(repo, branch_code, branch_name, operator_employee_id)
+    insert_test_branch(repo, branch_code, branch_name, operator_employee_id)
     json_metadata["input_employee_id"] = branch_code
     json_metadata["input_email"] = branch_name
 

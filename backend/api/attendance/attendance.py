@@ -201,6 +201,33 @@ def list_holidays():
         return jsonify({"error": str(error)}), 400
 
 
+@attendance_bp.route("/api/attendance/holiday-settings", methods=["GET"])
+def list_holiday_settings():
+    if not _require_user():
+        return jsonify({"error": "Unauthorized"}), 401
+    body, status = _service().list_holiday_settings(request.args.get("targetYear"))
+    return jsonify(body), status
+
+
+@attendance_bp.route("/api/attendance/holiday-settings", methods=["PUT"])
+def save_holiday_setting():
+    if not _require_user():
+        return jsonify({"error": "Unauthorized"}), 401
+    data = request.get_json(silent=True)
+    if data is None:
+        return jsonify({"error": "Invalid JSON"}), 400
+    body, status = _service().save_holiday_setting(data)
+    return jsonify(body), status
+
+
+@attendance_bp.route("/api/attendance/holiday-settings/<holiday_date>", methods=["DELETE"])
+def delete_holiday_setting(holiday_date):
+    if not _require_user():
+        return jsonify({"error": "Unauthorized"}), 401
+    body, status = _service().delete_holiday_setting(holiday_date)
+    return jsonify(body), status
+
+
 @attendance_bp.route("/api/attendance/normal-work-time", methods=["GET"])
 def get_normal_work_time():
     current, auth_error = _current_user()

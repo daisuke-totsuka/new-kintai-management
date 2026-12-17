@@ -53,4 +53,15 @@
     "expected": "API取得メニューのmenu_pathが現在パスに一致する場合active表示にする",
     "actual": "API取得メニューのmenu_pathが現在パスに一致する場合active表示にする"
   }
+,
+  {
+    "testId": "SIDENAV_UI007",
+    "type": "Frontend",
+    "screenName": "サイドナビ",
+    "testName": "USERロールでは管理メニューを表示しない",
+    "nodeid": "frontend/tests/components/admin/SideNavRoleMenus.test.tsx::USERロールでは管理メニューを表示しない",
+    "input": "role_id=USER, /api/roles/USER/menusの取得結果",
+    "expected": "ユーザ向けメニューを表示し、管理メニュー名を表示しない",
+    "actual": "ユーザ向けメニューを表示し、管理メニュー名を表示しない"
+  }
 ]

@@ -227,6 +227,12 @@ def _client(monkeypatch):
     return app.test_client(), role_repo, menu_repo
 
 
+def _unauthenticated_client(monkeypatch):
+    monkeypatch.setattr(role_api, "get_current_user", lambda: None)
+    app.config["TESTING"] = True
+    return app.test_client()
+
+
 def _role_by_id(roles, role_id):
     return next(role for role in roles if role["role_id"] == role_id)
 
@@ -335,6 +341,42 @@ def test_unknown_role_menus_returns_404(monkeypatch):
 
     assert response.status_code == 404
     assert response.get_json()["error"] == "Role not found"
+
+
+def test_create_role_requires_authentication(monkeypatch):
+    client = _unauthenticated_client(monkeypatch)
+
+    response = client.post(
+        "/roles",
+        json={
+            "role_id": "STORE_MANAGER",
+            "role_name": "Store Manager",
+            "description": "Store manager role",
+            "is_active": True,
+            "menu_ids": ["ATTENDANCE"],
+        },
+    )
+
+    assert response.status_code == 401
+    assert response.get_json()["error"] == "Unauthorized"
+
+
+def test_update_role_requires_authentication(monkeypatch):
+    client = _unauthenticated_client(monkeypatch)
+
+    response = client.put(
+        "/roles/USER",
+        json={
+            "role_id": "USER",
+            "role_name": "User",
+            "description": "Updated role",
+            "is_active": True,
+            "menu_ids": ["EXPENSE"],
+        },
+    )
+
+    assert response.status_code == 401
+    assert response.get_json()["error"] == "Unauthorized"
 
 
 def test_role_can_be_created_with_menu_maps(monkeypatch):

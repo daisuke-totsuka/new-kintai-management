@@ -113,6 +113,12 @@ def _client(monkeypatch):
     return app.test_client(), repo
 
 
+def _unauthenticated_client(monkeypatch):
+    monkeypatch.setattr(branch_api, "get_current_user", lambda: None)
+    app.config["TESTING"] = True
+    return app.test_client()
+
+
 def test_search_users(monkeypatch):
     user_repo = FakeUserRepository()
     monkeypatch.setattr(new_user, "UserRepository", lambda: user_repo)
@@ -182,6 +188,22 @@ def test_search_active_branches(monkeypatch):
     assert body["branches"][0]["is_active"] is True
 
 
+def test_create_branch_requires_authentication(monkeypatch):
+    client = _unauthenticated_client(monkeypatch)
+
+    response = client.post(
+        "/branches",
+        json={
+            "branch_code": "002",
+            "branch_name": "Osaka Branch",
+            "is_active": True,
+        },
+    )
+
+    assert response.status_code == 401
+    assert response.get_json()["error"] == "Unauthorized"
+
+
 def test_create_branch(monkeypatch):
     client, repo = _client(monkeypatch)
 
@@ -224,6 +246,22 @@ def test_create_branch_with_manager_employee_id(monkeypatch):
     assert repo.find_by_branch_code("002")["manager_employee_id"] == "0000000001"
 
 
+def test_update_branch_requires_authentication(monkeypatch):
+    client = _unauthenticated_client(monkeypatch)
+
+    response = client.put(
+        "/branches/001",
+        json={
+            "branch_code": "001",
+            "branch_name": "Tokyo Main Branch",
+            "is_active": True,
+        },
+    )
+
+    assert response.status_code == 401
+    assert response.get_json()["error"] == "Unauthorized"
+
+
 def test_update_branch(monkeypatch):
     client, repo = _client(monkeypatch)
 
@@ -242,6 +280,15 @@ def test_update_branch(monkeypatch):
     assert body["branch"]["branch_name"] == "Tokyo Main Branch"
     assert body["branch"]["updated_by"] == "EMP001"
     assert repo.find_by_branch_code("001")["branch_name"] == "Tokyo Main Branch"
+
+
+def test_delete_branch_requires_authentication(monkeypatch):
+    client = _unauthenticated_client(monkeypatch)
+
+    response = client.delete("/branches/001")
+
+    assert response.status_code == 401
+    assert response.get_json()["error"] == "Unauthorized"
 
 
 def test_delete_branch(monkeypatch):

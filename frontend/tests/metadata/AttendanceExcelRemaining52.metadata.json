@@ -1,0 +1,388 @@
+[
+  {
+    "testId": "E003-IT-P-002",
+    "testName": "52件 Excel E003-IT-P-002",
+    "type": "Frontend",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "specId": "E003",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::52件 Excel E003-IT-P-002",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 30,
+    "precondition": "☆は5分単位の注意であり停止エラーでない",
+    "input": "前提：明記のない項目は正常値を使用\n勤務区分：ｼﾌﾄ\n09:00–17:05\n休憩60\n作業内容：開発\n候補実働7:05",
+    "expected": "☆注意、他エラーなしなら提出",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→提出(P)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "verificationScope": "Module1 381–398: VBA Mod converts fractional I to integer (7.5 -> 8). Integer Web input contract stays in force; H/I source explicitly uses a stub.",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E003-IT-S-002",
+    "testName": "52件 Excel E003-IT-S-002",
+    "type": "Frontend",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "specId": "E003",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::52件 Excel E003-IT-S-002",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 29,
+    "precondition": "☆は5分単位の注意であり停止エラーでない",
+    "input": "前提：明記のない項目は正常値を使用\n勤務区分：ｼﾌﾄ\n09:00–17:05\n休憩60\n作業内容：開発\n候補実働7:05",
+    "expected": "☆注意を表示。E003停止エラーではない。☆を新確認ダイアログの対象に含めるかは区別して確認（保留）。",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→保存(S)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "verificationScope": "Module1 381–398: VBA Mod converts fractional I to integer (7.5 -> 8). Integer Web input contract stays in force; H/I source explicitly uses a stub.",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E007-IT-P-001",
+    "testName": "52件 Excel E007-IT-P-001",
+    "type": "Frontend",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "specId": "E007",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::52件 Excel E007-IT-P-001",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 34,
+    "precondition": "始業だけ入力した途中状態",
+    "input": "前提：明記のない項目は正常値を使用\n平日・通常\n始業09:00\n終業空欄\n休憩60\n作業内容：開発\n基準正常",
+    "expected": "必須/整合エラー。コード優先は保留",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→提出(P)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "verificationScope": "Existing empty-day integration differs because start is entered. Web submission requires a complete normal work record; fixing priority is outside this case.",
+    "testKinds": [
+      "abnormal",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "E009-FE-P-001",
+    "testName": "52件 Excel E009-FE-P-001",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel E009-FE-P-001",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 334,
+    "precondition": "欠勤：休日フラグ=0",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 提出(P)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-FE-P-002",
+    "testName": "52件 Excel E009-FE-P-002",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel E009-FE-P-002",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 336,
+    "precondition": "欠勤：休日フラグ=1",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：1（土曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 提出(P)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-FE-P-003",
+    "testName": "52件 Excel E009-FE-P-003",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel E009-FE-P-003",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 338,
+    "precondition": "欠勤：休日フラグ=2",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：2（日曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 提出(P)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-FE-P-004",
+    "testName": "52件 Excel E009-FE-P-004",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel E009-FE-P-004",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 340,
+    "precondition": "欠勤：休日フラグ=3",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：3（祝日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 提出(P)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-FE-S-001",
+    "testName": "52件 Excel E009-FE-S-001",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel E009-FE-S-001",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 333,
+    "precondition": "欠勤：休日フラグ=0",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 保存(S)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-FE-S-002",
+    "testName": "52件 Excel E009-FE-S-002",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel E009-FE-S-002",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 335,
+    "precondition": "欠勤：休日フラグ=1",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：1（土曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 保存(S)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-FE-S-003",
+    "testName": "52件 Excel E009-FE-S-003",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel E009-FE-S-003",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 337,
+    "precondition": "欠勤：休日フラグ=2",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：2（日曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 保存(S)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E009-FE-S-004",
+    "testName": "52件 Excel E009-FE-S-004",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "E009",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel E009-FE-S-004",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 339,
+    "precondition": "欠勤：休日フラグ=3",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：3（祝日）\n週フラグ（テスト用）：True\n勤務区分（J7）：欠勤\n作業内容（K7）：空文字(\"\")\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n原文表記をそのまま等号として読むと条件は成立しない。ただし不等号消失の可能性があるため「E009なし」を正式期待値にしない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 保存(S)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "verificationScope": "Module1 1060–1071: flag 1..3 rejected, flag 0 allowed. FE uses calendar attributes and API mock; BE injects the specified flag.",
+    "testKinds": [
+      "normal",
+      "abnormal",
+      "boundary"
+    ]
+  },
+  {
+    "testId": "E011-FE-P-015",
+    "testName": "52件 Excel E011-FE-P-015",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "E011",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel E011-FE-P-015",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 448,
+    "precondition": "休出・土曜・終業未入力",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：1（土曜日）\n週フラグ（テスト用）：True\n勤務区分（J7）：休出\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n保存：休日条件は適合し、未確定実働の6時間判定だけ行わない。提出：時間未入力を何コードで扱うかQ07。6時間未満とみなして0を捏造しない。",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 提出(P)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "verificationScope": "Web holiday rule confirmed separately from VBA lines 522–550. Apply E007 to the missing end on submission, skip E011 duration evaluation when actual is unknown.",
+    "testKinds": [
+      "abnormal",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "E016-IT-S-001",
+    "testName": "52件 Excel E016-IT-S-001",
+    "type": "Frontend",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "specId": "E016",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::52件 Excel E016-IT-S-001",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 45,
+    "precondition": "遅刻時間をあとで補完",
+    "input": "前提：明記のない項目は正常値を使用\n平日・遅刻\n始業09:30\n終業18:00\n休憩60\n作業内容：開発\nQ空欄",
+    "expected": "E016の該当する入力エラー/警告を一覧表示。キャンセルなら保存せず、「一時保存する」を選んだ場合のみ下書き保存する（保存可能な値型を前提）。",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→保存(S)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "verificationScope": "The formal modern expectation and confirmed Web save flow show E016; old procedure/state says no E016. Exercise the confirmation, cancellation and blank persistence.",
+    "testKinds": [
+      "abnormal",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "E016-IT-S-002",
+    "testName": "52件 Excel E016-IT-S-002",
+    "type": "Frontend",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "specId": "E016",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::52件 Excel E016-IT-S-002",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 47,
+    "precondition": "早退時間をあとで補完",
+    "input": "前提：明記のない項目は正常値を使用\n2026-10-01（平日）：\n勤務区分=早退\n始業09:00\n終業17:30\n休憩60\n作業内容：開発\nQ=None（未入力）\n他行正常fixture",
+    "expected": "Q未入力によりE016を保存時にも警告一覧に含める。承認後は下書き保存、キャンセル時は未保存。",
+    "procedure": "画面で早退の日のQだけ未入力にして操作。保存(S)の場合はAPI保存＋再読込、提出(P)の場合は保存成功後の提出APIエラー＋画面表示・提出状態非更新を確認。",
+    "verificationScope": "The formal modern expectation and confirmed Web save flow show E016; old procedure/state says no E016. Exercise the confirmation, cancellation and blank persistence.",
+    "testKinds": [
+      "abnormal",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "E017-IT-S-002",
+    "testName": "52件 Excel E017-IT-S-002",
+    "type": "Frontend",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "specId": "E017",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::52件 Excel E017-IT-S-002",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 51,
+    "precondition": "振休休憩不足の警告種別",
+    "input": "前提：明記のない項目は正常値を使用\n勤務区分：振休\n09:00–18:00\n休憩55\n作業内容：振替\n基準休憩60",
+    "expected": "E014の該当する入力エラー/警告を一覧表示。キャンセルなら保存せず、「一時保存する」を選んだ場合のみ下書き保存する（保存可能な値型を前提）。",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→保存(S)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "verificationScope": "The specified 09:00–18:00 with 55-minute break gives 485 minutes. VBA/confirmed Web exclude E014; E017 is the break warning.",
+    "testKinds": [
+      "boundary",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "W01-IT-P-002",
+    "testName": "52件 Excel W01-IT-P-002",
+    "type": "Frontend",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "specId": "W01",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::52件 Excel W01-IT-P-002",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 58,
+    "precondition": "入力済みの禁止値があれば月次保存停止",
+    "input": "前提：明記のない項目は正常値を使用\n1日=正常勤務\n2日=欠勤＋始業9\n3日=空欄の途中状態",
+    "expected": "該当エラーで拒否",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→提出(P)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "verificationScope": "User confirmed hour=9 with minute absent. Partial time is not a storable value and save and submit must preserve the whole month.",
+    "testKinds": [
+      "abnormal",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "W01-IT-S-002",
+    "testName": "52件 Excel W01-IT-S-002",
+    "type": "Frontend",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "specId": "W01",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::52件 Excel W01-IT-S-002",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 57,
+    "precondition": "入力済みの禁止値があれば月次保存停止",
+    "input": "前提：明記のない項目は正常値を使用\n1日=正常勤務\n2日=欠勤＋始業9\n3日=空欄の途中状態",
+    "expected": "W01の該当する入力エラー/警告を一覧表示。キャンセルなら保存せず、「一時保存する」を選んだ場合のみ下書き保存する（保存可能な値型を前提）。",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→保存(S)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "verificationScope": "User confirmed hour=9 with minute absent. Partial time is not a storable value and save and submit must preserve the whole month.",
+    "testKinds": [
+      "abnormal",
+      "state_transition"
+    ]
+  },
+  {
+    "testId": "X12-FE-001",
+    "testName": "52件 Excel X12-FE-001",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "X12",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel X12-FE-001",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 55,
+    "precondition": "深夜結果の表示",
+    "input": "check_midnight_shiftの返却値=\"6\"\n当該行R/Sは空",
+    "expected": "R=○、S=\"6\"、月の深夜フラグ=1。これは表示の単体テストで計算の正しさを保証しない。",
+    "procedure": null,
+    "verificationScope": "Module1 1476–1481: show a marker, duration and monthly midnight flag. Web duration is shown in hours:minutes and the month flag contributes to completion.",
+    "testKinds": [
+      "normal"
+    ]
+  },
+  {
+    "testId": "X22-FE-001",
+    "testName": "52件 Excel X22-FE-001",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "specId": "X22",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelPage.test.tsx::52件 Excel X22-FE-001",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 68,
+    "precondition": "リスト外入力と再設定",
+    "input": "勤務区分候補13件\nJ7を選択\n入力規則を削除済み\nset_unlockを実行",
+    "expected": "J7:J37へリストを復元する設計。実際の候補セルX44:X56は原本Excelで確認。",
+    "procedure": null,
+    "verificationScope": "Module1 1847–1851 restores 13 choices. Web rendering restores selectable options after unlock.",
+    "testKinds": [
+      "state_transition"
+    ]
+  }
+]

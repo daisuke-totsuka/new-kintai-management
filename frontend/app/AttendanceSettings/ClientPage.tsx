@@ -11,6 +11,12 @@ type YearSettings = {
   vacationDates: Set<string>; // "YYYY-MM-DD"
 };
 
+type HolidaySetting = {
+  holidayDate: string;
+  holidayName?: string;
+  holidayFlag?: number;
+};
+
 const MONTHS: { m: MonthIndex; label: string }[] = [
   { m: 1, label: "1月" },
   { m: 2, label: "2月" },
@@ -142,8 +148,13 @@ export default function ClientPage({ user }: { user?: any } = {}) {
   const [saved, setSaved] = useState<YearSettings>(() =>
     createDefaultSettings(currentYear),
   );
+  const [savedHolidayNames, setSavedHolidayNames] = useState<Record<string, string>>({});
 
   const [calendarMonth, setCalendarMonth] = useState<number>(7); // default July
+
+  useEffect(() => {
+    void loadYearSettings(currentYear);
+  }, [currentYear]);
 
   const calendarCells = useMemo(
     () => buildCalendarGrid(draft.year, calendarMonth, draft.vacationDates),
@@ -171,13 +182,49 @@ export default function ClientPage({ user }: { user?: any } = {}) {
     return false;
   }, [draft, saved]);
 
-  function changeYear(nextYear: number) {
-    // In production, load yearly data from API.
-    // Here we reset to a new default when year changes.
+  async function loadYearSettings(nextYear: number) {
     const next = createDefaultSettings(nextYear);
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/attendance/holiday-settings?targetYear=${nextYear}`,
+        { credentials: "include" },
+      );
+      if (response.ok) {
+        const body = await response.json();
+        const holidays: HolidaySetting[] = Array.isArray(body?.holidays)
+          ? body.holidays
+          : [];
+        const holidayDates = new Set(
+          holidays
+            .map((holiday) => holiday.holidayDate)
+            .filter((holidayDate): holidayDate is string => Boolean(holidayDate)),
+        );
+        const holidayNames = holidays.reduce(
+          (acc, holiday) => {
+            if (holiday.holidayDate) {
+              acc[holiday.holidayDate] = holiday.holidayName || "ユーザー設定休日";
+            }
+            return acc;
+          },
+          {} as Record<string, string>,
+        );
+        next.vacationDates = holidayDates;
+        setSavedHolidayNames(holidayNames);
+      }
+    } catch {
+      setSavedHolidayNames({});
+    }
     setDraft(next);
-    setSaved(next);
+    setSaved({
+      year: next.year,
+      gasolineByMonth: { ...next.gasolineByMonth },
+      vacationDates: new Set(next.vacationDates),
+    });
     setCalendarMonth(7);
+  }
+
+  function changeYear(nextYear: number) {
+    void loadYearSettings(nextYear);
   }
 
   function updateGasoline(month: MonthIndex, valueStr: string) {
@@ -211,14 +258,36 @@ export default function ClientPage({ user }: { user?: any } = {}) {
     });
   }
 
+  async function saveHolidaySettings() {
+    const draftDates = new Set(draft.vacationDates);
+    const savedDates = new Set(saved.vacationDates);
+    const additions = Array.from(draftDates).filter((dateKey) => !savedDates.has(dateKey));
+    const deletions = Array.from(savedDates).filter((dateKey) => !draftDates.has(dateKey));
+
+    await Promise.all([
+      ...additions.map((dateKey) =>
+        fetch(`${API_BASE_URL}/api/attendance/holiday-settings`, {
+          method: "PUT",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            holidayDate: dateKey,
+            holidayName: savedHolidayNames[dateKey] || "ユーザー設定休日",
+            holidayFlag: 2,
+          }),
+        }),
+      ),
+      ...deletions.map((dateKey) =>
+        fetch(`${API_BASE_URL}/api/attendance/holiday-settings/${dateKey}`, {
+          method: "DELETE",
+          credentials: "include",
+        }),
+      ),
+    ]);
+  }
+
   async function onSave() {
-    // Replace with API save (fetch/axios)
-    const payload = {
-      year: draft.year,
-      gasolineByMonth: draft.gasolineByMonth,
-      vacationDates: Array.from(draft.vacationDates).sort(),
-    };
-    console.log("SAVE payload:", payload);
+    await saveHolidaySettings();
 
     setSaved({
       year: draft.year,

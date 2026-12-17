@@ -4,13 +4,15 @@ const path = require("path");
 
 const rootDir = path.resolve(__dirname, "..");
 const backendDir = path.join(rootDir, "backend");
-const resultPath = path.join(backendDir, "test-results", "result.json");
+const resultPath = path.join(rootDir, "test-results", "backend", "unit", "result.json");
+const outputFile = path.relative(backendDir, resultPath).replace(/\\/g, "/");
 
+fs.mkdirSync(path.dirname(resultPath), { recursive: true });
 fs.rmSync(resultPath, { force: true });
 
 const testResult = spawnSync(
   "python",
-  ["-m", "pytest", "--json-report", "--json-report-file=test-results/result.json"],
+  ["-m", "pytest", "--json-report", `--json-report-file=${outputFile}`],
   {
     cwd: backendDir,
     stdio: "inherit",

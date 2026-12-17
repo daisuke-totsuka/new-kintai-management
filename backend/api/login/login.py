@@ -6,7 +6,7 @@ from flask_cors import CORS
 
 import jwt
 import datetime
-from flask import make_response
+from flask import current_app, make_response
 
 from common.auth import SECRET_KEY
 
@@ -21,8 +21,6 @@ IS_PROD = os.getenv("IS_PROD", "false").lower() == "true"
 
 @login_bp.route("/login", methods=["POST"])
 def login():
-    print("logi nAPI called")
- 
     try:
        
        data = request.get_json()
@@ -78,6 +76,6 @@ def login():
        #     "email"  : user.email
        #})
     
-    except Exception as e:
-        print("ERROR:", e)   # ←これ重要
+    except Exception:
+        current_app.logger.error("Login processing failed")
         return jsonify({"error": "Server error"}), 500

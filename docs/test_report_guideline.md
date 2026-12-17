@@ -6,8 +6,8 @@
 
 ## Excel出力ルール
 
-- Frontendは `frontend/test-results/` に出力する。
-- Backendは `backend/test-results/` に出力する。
+- Frontendは `test-results/frontend/unit/` に出力する。
+- Backendは `test-results/backend/unit/` に出力する。
 - Excelファイル名は `{screenName}_{yyyyMMdd_HHmmss}.xlsx` とする。
 - `screenName` はmetadataの値をそのまま使用するため、正式日本語名で記述する。
 - Excelの1ファイルは1つの `screenName` に対応する。
@@ -73,10 +73,10 @@ metadataはExcelレポートの正本情報である。テスト実装を追加�
 
 | 種別 | 保存場所 |
 |---|---|
-| Frontend結果JSON | `frontend/test-results/result.json` |
-| Frontend Excel | `frontend/test-results/*.xlsx` |
-| Backend結果JSON | `backend/test-results/result.json` |
-| Backend Excel | `backend/test-results/*.xlsx` |
+| Frontend結果JSON | `test-results/frontend/unit/result.json` |
+| Frontend Excel | `test-results/frontend/unit/excel/*.xlsx` |
+| Backend結果JSON | `test-results/backend/unit/result.json` |
+| Backend Excel | `test-results/backend/unit/excel/*.xlsx` |
 | 全体実行 | `scripts/run-test-report-all.js` |
 
 ## 運用方法

@@ -1,0 +1,12 @@
+[run]
+branch = True
+source =
+    backend
+omit =
+    backend/tests/*
+    backend/scripts/*
+
+[report]
+show_missing = True
+skip_empty = True
+

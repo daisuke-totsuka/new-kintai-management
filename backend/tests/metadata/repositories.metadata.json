@@ -1,0 +1,52 @@
+[
+  {
+    "testId": "BR_REPO001",
+    "type": "Backend",
+    "screenName": "支店管理",
+    "testName": "支店コード採番は不正形式を無視し3桁連番を返す",
+    "nodeid": "backend/tests/test_repositories.py::test_branch_repository_next_code_ignores_invalid_codes_and_keeps_three_digits",
+    "input": "branch_code=001,B009,b010,XYZ,None",
+    "expected": "有効な数値形式だけを採番対象にし、次コード011を返す。",
+    "actual": "有効な数値形式だけを採番対象にし、次コード011を返す。"
+  },
+  {
+    "testId": "BR_REPO002",
+    "type": "Backend",
+    "screenName": "支店管理",
+    "testName": "支店コード採番は999到達時に登録不可として拒否する",
+    "nodeid": "backend/tests/test_repositories.py::test_branch_repository_next_code_rejects_exhausted_code_space",
+    "input": "branch_code=999",
+    "expected": "採番上限到達時はValueErrorを返し、重複コードを生成しない。",
+    "actual": "採番上限到達時はValueErrorを返し、重複コードを生成しない。"
+  },
+  {
+    "testId": "ROLE_REPO001",
+    "type": "Backend",
+    "screenName": "権限管理",
+    "testName": "権限メニュー置換は旧割当削除後に監査列付きで新割当を保存する",
+    "nodeid": "backend/tests/test_repositories.py::test_role_repository_replace_menu_maps_deletes_old_maps_and_inserts_audit_rows",
+    "input": "role_id=ADMIN, menu_ids=ATTENDANCE,ROLE_MANAGEMENT, operator=EMP001",
+    "expected": "旧role_menu_mapsを削除し、created_by/updated_by付きで新しいメニュー割当を保存する。",
+    "actual": "旧role_menu_mapsを削除し、created_by/updated_by付きで新しいメニュー割当を保存する。"
+  },
+  {
+    "testId": "ROLE_REPO002",
+    "type": "Backend",
+    "screenName": "権限管理",
+    "testName": "権限メニュー置換は空メニューなら旧割当削除のみ行う",
+    "nodeid": "backend/tests/test_repositories.py::test_role_repository_replace_menu_maps_with_empty_menu_ids_only_deletes_old_maps",
+    "input": "role_id=USER, menu_ids=[]",
+    "expected": "旧role_menu_mapsを削除し、空配列を返して不要なinsertを実行しない。",
+    "actual": "旧role_menu_mapsを削除し、空配列を返して不要なinsertを実行しない。"
+  },
+  {
+    "testId": "ATT_REPO001",
+    "type": "Backend",
+    "screenName": "勤務実績",
+    "testName": "勤怠サマリー置換は月次ヘッダIDを付与して作成または更新する",
+    "nodeid": "backend/tests/test_repositories.py::test_attendance_repository_replace_summary_creates_or_updates_with_header_id",
+    "input": "monthly_header_id=HDR001/HDR002, work_minutes",
+    "expected": "既存サマリーは更新し、未作成サマリーはmonthly_header_id付きで作成する。",
+    "actual": "既存サマリーは更新し、未作成サマリーはmonthly_header_id付きで作成する。"
+  }
+]

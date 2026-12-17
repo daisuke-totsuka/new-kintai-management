@@ -11,8 +11,6 @@ export default function Page() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    console.log("ログイン情報:", { email, password });
-
     // ここでAPI接続
     // await fetch("/api/login", { ... })
     try {

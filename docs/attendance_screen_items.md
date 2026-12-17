@@ -39,11 +39,11 @@ DB項目はWeb設計上の論理名であり、Excelから直接取得できな�
 |出勤日|attendance_daily_records.work_date|date|対象年月の日付|不可|必須|対象月の日数のみ生成。E002はBackend防御|勤務実績（月間）!A7:A37|
 |曜日|attendance_daily_records.day_of_week|文字列|カレンダーから算出|不可|必須|休日フラグと整合|勤務実績（月間）!B7:B37|
 |休日区分|attendance_daily_records.holiday_flag|0/1/2/3/4|HolidayCalendarService算出|不可|必須|set_calendar相当|データ!G2:G32|
-|始業|attendance_daily_records.start_time|HH:mm|空|draftのみ可|勤務区分別|入力時形式、保存時形式、提出時E004/E007|勤務実績（月間）!C7:D37|
+|始業|attendance_daily_records.start_time|HH:mm|空|draftのみ可|勤務区分別|入力時形式・E008補助、保存時形式・E008、提出時E004/E007/E008|勤務実績（月間）!C7:D37。Webは時・分を単一項目で保持|
 |終業|attendance_daily_records.end_time|HH:mm|空|draftのみ可|勤務区分別|入力時形式、保存時形式、提出時E005/E007|勤務実績（月間）!E7:F37|
 |休憩|attendance_daily_records.break_minutes|分、0以上整数|空|draftのみ可|勤務時間入力時|入力時形式、保存時形式、提出時E015|勤務実績（月間）!G7:G37|
 |実働|attendance_daily_records.actual_minutes|分|Backend算出|不可|勤務時間入力時|E003。5分単位エラー、15分単位警告|勤務実績（月間）!H7:I37|
-|勤務区分|attendance_daily_records.work_type_code|選択値。ブランクは通常勤務|ブランク|draftのみ可|勤務区分別。土日祝日は勤務時間だけ入力されていてもブランク可|非ブランク時はE018、E010、区分別チェック|勤務実績（月間）!J7:J37、X44:X56|
+|勤務区分|attendance_daily_records.work_type_code|選択値。ブランクは通常勤務|ブランク|draftのみ可|勤務区分別。土日祝日は勤務時間だけ入力されていてもブランク可|非ブランク時はE018、E010、区分別チェック。振予・欠勤・休業は入力時・保存時・提出時E008|勤務実績（月間）!J7:J37、X44:X56|
 |作業内容|attendance_daily_records.work_content|テキスト1項目|空|draftのみ可|勤務区分別|E006。最大文字数はDB設計依存のため推測|勤務実績（月間）!K7:P37|
 |遅刻早退時間|attendance_daily_records.late_early_hours|0.5単位の小数時間|空|draftのみ可|遅刻/早退時|E016、E017、E004、E005|勤務実績（月間）!Q7:Q37|
 |深夜勤務時間|attendance_daily_records.midnight_minutes|分|Backend算出|不可|該当時自動|check_midnight_shift相当|勤務実績（月間）!R7:S37|

@@ -4,7 +4,7 @@
 
 本資料はExcel VBA `Module1` の処理とWeb機能の対応を整理する。Excel VBAの業務判定はBackendへ集約し、Frontendは入力支援、画面表示、セル強調、印刷表示を担当する。
 
-本更新は設計書のみであり、実装、DB変更、API変更は行わない。
+E008は `check_input` の始業「時」セル判定を共通化し、Webの保存時・提出時の両方で実施する。
 
 ## 対応表
 
@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 |`set_calendar`|土日、祝日、振替休日、休日出勤日を設定し、入力範囲を解除|勤務実績画面、休日設定画面|GET `/api/attendance/holidays`、GET `/api/attendance/monthly`|HolidayCalendarService|対象月の日数、休日色、休日表示|休日フラグ0-4を算出|なし|なし|休日判定を再実施|対象月の日数のみ表示|Excel完全踏襲。ただし入力範囲解除はWeb状態制御へ改善|
 |`set_unlock`|入力範囲の再編集ロック解除|勤務実績画面|POST `/api/attendance/monthly/unlock`|AttendanceMonthlyService、AttendanceAuthorizationService|編集再開ボタン、入力活性制御|状態と権限を確認してdraftへ戻す|なし|なし|なし|状態に応じてボタン表示|改善|
-|`check_input`|入力チェック、勤務区分別判定、休憩判定、集計、完了表示|勤務実績画面|POST `/api/attendance/monthly/validate`、POST `/api/attendance/monthly/submit`|AttendanceValidationService、WorkTimeCalculationService、AttendanceAggregationService|入力支援、エラー一覧、セル強調|E001-E020、集計、完了/完了*/警告の正本。ただしE012はVBA上の有効判定未検出|一部補助|形式防御のみ|VBA有効判定を実施。E012は推測実装しない|検証結果表示|Excel完全踏襲。MsgBoxは一覧表示へ改善|
+|`check_input`|入力チェック、勤務区分別判定、休憩判定、集計、完了表示|勤務実績画面|POST `/api/attendance/monthly`、POST `/api/attendance/monthly/validate`、POST `/api/attendance/monthly/submit`|AttendanceValidationService、WorkTimeCalculationService、AttendanceAggregationService|入力支援、E008保存前判定、エラー一覧、セル強調|E001-E020、集計、完了/完了*/警告の正本。ただしE012はVBA上の有効判定未検出|一部補助|形式防御とE008|VBA有効判定を実施。E012は推測実装しない|検証結果表示|E008は保存・提出共通。MsgBoxは一覧表示へ改善|
 |`print_monthly`|月報印刷。A40が空の場合のみ印刷|勤務実績画面|APIなし。必要に応じてGET `/api/attendance/monthly`|AttendancePrintPolicyService|ブラウザ印刷、印刷ボタン|printableを算出|なし|なし|なし|printableに応じて表示|改善|
 |`print_total_only`|合計のみ印刷。一時コピー領域を使用|勤務実績画面|APIなし。必要に応じてGET `/api/attendance/monthly`|AttendancePrintPolicyService|合計印刷用レイアウト|printableを算出|なし|なし|なし|printableに応じて表示|改善。Excelの一時コピーは不要|
 |`print_weekly1-6`|週報印刷。現ブックに対象シート未検出|対象外|なし|なし|なし|なし|なし|なし|なし|なし|不要|

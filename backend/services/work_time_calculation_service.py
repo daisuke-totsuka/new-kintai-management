@@ -23,10 +23,19 @@ class WorkTimeCalculationService:
         minutes = minutes % (24 * 60)
         return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
-    def actual_work_minutes(self, start_time, end_time, break_minutes):
+    def elapsed_minutes(self, start_time, end_time):
         start = self.parse_time(start_time)
         end = self.parse_time(end_time)
-        if start is None or end is None or break_minutes is None:
+        if start is None or end is None:
+            return None
+        # The H/I sheet formulas and E015 compare the hour cells.
+        if end // 60 <= start // 60:
+            end += 24 * 60
+        return end - start
+
+    def actual_work_minutes(self, start_time, end_time, break_minutes):
+        elapsed = self.elapsed_minutes(start_time, end_time)
+        if elapsed is None:
             return None
 
         try:
@@ -34,10 +43,7 @@ class WorkTimeCalculationService:
         except (TypeError, ValueError):
             return None
 
-        if end <= start:
-            end += 24 * 60
-
-        actual = end - start - rest
+        actual = elapsed - rest
         if actual < 0:
             return None
         return actual
@@ -48,23 +54,27 @@ class WorkTimeCalculationService:
         return start is not None and end is not None and start < end
 
     def required_break_minutes(self, start_time, end_time, normal_break_minutes):
-        start = self.parse_time(start_time)
-        end = self.parse_time(end_time)
-        if start is None or end is None or normal_break_minutes is None:
-            return 0
+        stages = self.required_break_stages(start_time, end_time, normal_break_minutes)
+        return stages[-1] if stages else 0
 
-        if end <= start:
-            end += 24 * 60
+    def required_break_stages(self, start_time, end_time, normal_break_minutes):
+        """Return the applicable base and extended break checks in VBA order."""
+        elapsed = self.elapsed_minutes(start_time, end_time)
+        if elapsed is None:
+            return ()
 
-        elapsed = end - start
-        base = int(normal_break_minutes)
+        try:
+            base = int(normal_break_minutes)
+        except (TypeError, ValueError):
+            return ()
+
         if elapsed <= 360:
-            return 0
+            return ()
         if elapsed - base > 720:
-            return base + 60
+            return (base, base + 60)
         if elapsed - base > 480:
-            return base + 30
-        return base
+            return (base, base + 30)
+        return (base,)
 
     def has_break_shortage(self, start_time, end_time, break_minutes, normal_break_minutes):
         if start_time in (None, "") or end_time in (None, ""):

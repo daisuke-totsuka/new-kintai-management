@@ -69,4 +69,35 @@
     "expected": "Repositoryをモック化してis_active=falseの論理削除ができる",
     "actual": "Repositoryをモック化してis_active=falseの論理削除ができる"
   }
+,
+  {
+    "testId": "BR_API008",
+    "type": "Backend",
+    "screenName": "支店管理",
+    "testName": "未認証の支店登録を拒否する",
+    "nodeid": "backend/tests/test_branch.py::test_create_branch_requires_authentication",
+    "input": "認証済みユーザなしでPOST /branchesを実行",
+    "expected": "HTTP 401 Unauthorizedを返す",
+    "actual": "HTTP 401 Unauthorizedを返す"
+  },
+  {
+    "testId": "BR_API009",
+    "type": "Backend",
+    "screenName": "支店管理",
+    "testName": "未認証の支店更新を拒否する",
+    "nodeid": "backend/tests/test_branch.py::test_update_branch_requires_authentication",
+    "input": "認証済みユーザなしでPUT /branches/001を実行",
+    "expected": "HTTP 401 Unauthorizedを返す",
+    "actual": "HTTP 401 Unauthorizedを返す"
+  },
+  {
+    "testId": "BR_API010",
+    "type": "Backend",
+    "screenName": "支店管理",
+    "testName": "未認証の支店削除を拒否する",
+    "nodeid": "backend/tests/test_branch.py::test_delete_branch_requires_authentication",
+    "input": "認証済みユーザなしでDELETE /branches/001を実行",
+    "expected": "HTTP 401 Unauthorizedを返す",
+    "actual": "HTTP 401 Unauthorizedを返す"
+  }
 ]

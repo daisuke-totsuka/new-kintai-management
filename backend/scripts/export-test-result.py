@@ -9,11 +9,10 @@ from openpyxl import Workbook
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PROJECT_DIR = BACKEND_DIR.parent
 RESULT_PATHS = [
-    BACKEND_DIR / "test-results" / "result.json",
-    PROJECT_DIR / "test-results" / "result.json",
+    PROJECT_DIR / "test-results" / "backend" / "unit" / "result.json",
 ]
 METADATA_DIR = BACKEND_DIR / "tests" / "metadata"
-OUTPUT_DIR = BACKEND_DIR / "test-results"
+OUTPUT_DIR = PROJECT_DIR / "test-results" / "backend" / "unit" / "excel"
 SHEET_NAME = "TestResult"
 
 APPROVED_SCREEN_NAMES = [
@@ -102,6 +101,11 @@ def validate_metadata(metadata):
         format_metadata_item(item)
         for item in metadata
         if not item.get("testId")
+        and not (
+            item.get("screenName") == "勤務実績"
+            and item.get("excelTestIdPending") is True
+            and item.get("nodeid")
+        )
     ]
     invalid_screen_name = [
         format_invalid_screen_name_item(item)
@@ -298,7 +302,8 @@ def build_rows_by_screen(result_json, metadata):
         if meta.get("testName"):
             matched.add(meta.get("testName"))
 
-        passed = test.get("outcome") == "passed"
+        outcome = test.get("outcome")
+        passed = outcome == "passed"
         expected = meta.get("expected", "")
         actual = (meta.get("actual") or expected) if passed else get_failure_message(test)
         screen_name = meta.get("screenName") or "TestResult"
@@ -311,7 +316,7 @@ def build_rows_by_screen(result_json, metadata):
             runtime_input(test) or meta.get("input", ""),
             expected,
             actual,
-            "OK" if passed else "NG",
+            {"passed": "OK", "skipped": "SKIP"}.get(outcome, "NG"),
             execution_time,
         ])
 

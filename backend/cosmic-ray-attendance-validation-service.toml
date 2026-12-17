@@ -1,0 +1,17 @@
+[cosmic-ray]
+module-path = "backend/services/attendance_validation_service.py"
+timeout = 60.0
+test-command = "python -m pytest backend/tests/test_attendance.py"
+excluded-modules = [
+  "backend/tests/**",
+  "test-results/**",
+  "backend/test-results/**",
+  "backend/coverage/**",
+  "backend/**/__pycache__/**",
+  "**/.pytest_cache/**",
+  "backend/.cosmic-ray/**",
+  "backend/_tmp*.py",
+]
+
+[cosmic-ray.distributor]
+name = "local"

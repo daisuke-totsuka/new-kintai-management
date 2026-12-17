@@ -1,0 +1,93 @@
+[
+  {
+    "testId": "E017-BE-S-025",
+    "type": "Backend",
+    "testLayer": "BE",
+    "specId": "E017",
+    "screenName": "勤務実績",
+    "testName": "test_e017_confirmed_format_and_signed_offset[E017-BE-S-025]",
+    "nodeid": "backend/tests/test_attendance_priority_decisions.py::test_e017_confirmed_format_and_signed_offset[E017-BE-S-025]",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：遅刻\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：-0.5時間（分なら-30）\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n0.5刻みだけでは負数を禁止できない。非負制約・採用エラー番号を独断でE017へ追加しない。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1014,
+    "confirmedSupplement": "-30分は単位判定を通過。E004を検出し、保存は確認後のみ下書き、提出は停止。",
+    "verificationScope": "Flask test client・テスト用リポジトリ"
+  },
+  {
+    "testId": "E017-BE-P-025",
+    "type": "Backend",
+    "testLayer": "BE",
+    "specId": "E017",
+    "screenName": "勤務実績",
+    "testName": "test_e017_confirmed_format_and_signed_offset[E017-BE-P-025]",
+    "nodeid": "backend/tests/test_attendance_priority_decisions.py::test_e017_confirmed_format_and_signed_offset[E017-BE-P-025]",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：遅刻\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：-0.5時間（分なら-30）\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n0.5刻みだけでは負数を禁止できない。非負制約・採用エラー番号を独断でE017へ追加しない。",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1015,
+    "confirmedSupplement": "-30分は単位判定を通過。E004を検出し、保存は確認後のみ下書き、提出は停止。",
+    "verificationScope": "Flask test client・テスト用リポジトリ"
+  },
+  {
+    "testId": "E017-BE-S-026",
+    "type": "Backend",
+    "testLayer": "BE",
+    "specId": "E017",
+    "screenName": "勤務実績",
+    "testName": "test_e017_confirmed_format_and_signed_offset[E017-BE-S-026]",
+    "nodeid": "backend/tests/test_attendance_priority_decisions.py::test_e017_confirmed_format_and_signed_offset[E017-BE-S-026]",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：遅刻\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：abc時間\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n数値化不能時にE017を返す契約は原文にない。型エラー・入力制限を別途確認。\n【新保存手順】判定保留は維持。違反と確定した場合は保存時に全件一覧・確認付き下書き保存とする。他画面には適用せず、元VBAの比較式を断定しない。",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1016,
+    "confirmedSupplement": "abcは形式エラーとなり、保存・提出ともにHTTP 400。",
+    "verificationScope": "Flask test client・テスト用リポジトリ"
+  },
+  {
+    "testId": "E017-BE-P-026",
+    "type": "Backend",
+    "testLayer": "BE",
+    "specId": "E017",
+    "screenName": "勤務実績",
+    "testName": "test_e017_confirmed_format_and_signed_offset[E017-BE-P-026]",
+    "nodeid": "backend/tests/test_attendance_priority_decisions.py::test_e017_confirmed_format_and_signed_offset[E017-BE-P-026]",
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：遅刻\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：abc時間\n実働テスト値（H7/I7）：08:00（スタブ・原本数式ではない）",
+    "expected": "期待結果は保留。原本・契約の確認後に固定する。仮の期待値でPASSにしない。\n数値化不能時にE017を返す契約は原文にない。型エラー・入力制限を別途確認。",
+    "excelSheet": "04_BEテスト",
+    "excelRow": 1017,
+    "confirmedSupplement": "abcは形式エラーとなり、保存・提出ともにHTTP 400。",
+    "verificationScope": "Flask test client・テスト用リポジトリ"
+  },
+  {
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_x15_threshold_short_month_midnight_and_warning",
+    "nodeid": "backend/tests/test_attendance_priority_decisions.py::test_x15_threshold_short_month_midnight_and_warning",
+    "specId": "X15"
+  },
+  {
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_submit_warning_approval_respects_current_version_and_blocking_errors",
+    "nodeid": "backend/tests/test_attendance_priority_decisions.py::test_submit_warning_approval_respects_current_version_and_blocking_errors",
+    "specId": "E014"
+  },
+  {
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_monthly_format_rejects_nontext_work_fields",
+    "nodeid": "backend/tests/test_attendance_priority_decisions.py::test_monthly_format_rejects_nontext_work_fields"
+  },
+  {
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_negative_early_leave_offset_affects_end_time",
+    "nodeid": "backend/tests/test_attendance_priority_decisions.py::test_negative_early_leave_offset_affects_end_time",
+    "specId": "E017"
+  }
+]

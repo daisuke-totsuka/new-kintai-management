@@ -28,6 +28,12 @@ coverage
 
 # nyc test coverage
 .nyc_output
+.coverage
+**/.coverage
+
+# Test and mutation temporary directories
+frontend/.stryker-tmp/
+**/.stryker-tmp/
 
 # Grunt intermediate storage (https://gruntjs.com/creating-plugins#storing-task-files)
 .grunt
@@ -145,3 +151,14 @@ vite.config.ts.timestamp-*
 backend/test-results/
 frontend/test-results/
 docs/*.xlsm
+
+# Test generated artifacts
+test-results/
+frontend/reports/
+backend/.cosmic-ray/
+
+# Local DB migration history
+local_db_migrations/
+
+# Codex local logs
+docs/codex_logs/

@@ -1,0 +1,225 @@
+[
+  {
+    "testId": "E013-FE-S-004",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E013-FE-S-004",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelConformance.test.tsx::勤務実績 Excel照合 E013-FE-S-004",
+    "specId": "E013",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ],
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：振休\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "E013判定対象外（入力不足）。比較記号はVBA原本で確認済みだが、必要な入力値が欠けているためE013単独のエラー有無は判定しない。保存時は該当する未入力エラーを警告一覧に表示し、確認後に一時保存可能（DB保存可能な値型の場合）。\n【VBA原本根拠】原本の「H列 < 6」自体は確定済み。必要な実働時間が未算出のため比較対象がない。実働の「時」は単体スタブ（原本実働計算式の実行確認は別）。",
+    "precondition": "振休の実働未確定",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 保存(S)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 459,
+    "verificationScope": "jsdomの実画面でExcel指定の実働未算出を使用し、Flaskの実ルートとテスト用保存先へ送信。対象ルール単体。"
+  },
+  {
+    "testId": "E013-FE-P-004",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E013-FE-P-004",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelConformance.test.tsx::勤務実績 Excel照合 E013-FE-P-004",
+    "specId": "E013",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ],
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：振休\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "E013判定対象外（入力不足）。比較記号はVBA原本で確認済みだが、必要な入力値が欠けているためE013単独のエラー有無は判定しない。提出時は必要な未入力を該当チェックで扱う。提出処理全体の結果は他仕様・APIに依存。\n【VBA原本根拠】原本の「H列 < 6」自体は確定済み。必要な実働時間が未算出のため比較対象がない。実働の「時」は単体スタブ（原本実働計算式の実行確認は別）。",
+    "precondition": "振休の実働未確定",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 提出(P)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 460,
+    "verificationScope": "jsdomの実画面でExcel指定の実働未算出を使用し、Flaskの実ルートとテスト用保存先へ送信。対象ルール単体。"
+  },
+  {
+    "testId": "E015-FE-S-093",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E015-FE-S-093",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelConformance.test.tsx::勤務実績 Excel照合 E015-FE-S-093",
+    "specId": "E015",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ],
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：ｼﾌﾄ\n作業内容（K7）：開発\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "E015判定対象外（入力不足）。比較記号はVBA原本で確認済みだが、必要な入力値が欠けているためE015単独のエラー有無は判定しない。保存時は該当する未入力エラーを警告一覧に表示し、確認後に一時保存可能（DB保存可能な値型の場合）。\n【VBA原本根拠】始業時刻が未入力。拘束時間または入力休憩を確定できない。算出不可能な入力はE015を推測で発生させない。",
+    "precondition": "保存途中：始業未入力",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 保存(S)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 493,
+    "verificationScope": "jsdomの実画面でExcel指定の実働未算出を使用し、Flaskの実ルートとテスト用保存先へ送信。対象ルール単体。"
+  },
+  {
+    "testId": "E015-FE-P-093",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E015-FE-P-093",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelConformance.test.tsx::勤務実績 Excel照合 E015-FE-P-093",
+    "specId": "E015",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ],
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：ｼﾌﾄ\n作業内容（K7）：開発\n勤務始業（C7/D7）：未入力（時・分とも）\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "E015判定対象外（入力不足）。比較記号はVBA原本で確認済みだが、必要な入力値が欠けているためE015単独のエラー有無は判定しない。提出時は必要な未入力を該当チェックで扱う。提出処理全体の結果は他仕様・APIに依存。\n【VBA原本根拠】始業時刻が未入力。拘束時間または入力休憩を確定できない。算出不可能な入力はE015を推測で発生させない。",
+    "precondition": "保存途中：始業未入力",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 提出(P)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 494,
+    "verificationScope": "jsdomの実画面でExcel指定の実働未算出を使用し、Flaskの実ルートとテスト用保存先へ送信。対象ルール単体。"
+  },
+  {
+    "testId": "E015-FE-S-094",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E015-FE-S-094",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelConformance.test.tsx::勤務実績 Excel照合 E015-FE-S-094",
+    "specId": "E015",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ],
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：ｼﾌﾄ\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "E015判定対象外（入力不足）。比較記号はVBA原本で確認済みだが、必要な入力値が欠けているためE015単独のエラー有無は判定しない。保存時は該当する未入力エラーを警告一覧に表示し、確認後に一時保存可能（DB保存可能な値型の場合）。\n【VBA原本根拠】終業時刻が未入力。拘束時間または入力休憩を確定できない。算出不可能な入力はE015を推測で発生させない。",
+    "precondition": "保存途中：終業未入力",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 保存(S)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 495,
+    "verificationScope": "jsdomの実画面でExcel指定の実働未算出を使用し、Flaskの実ルートとテスト用保存先へ送信。対象ルール単体。"
+  },
+  {
+    "testId": "E015-FE-P-094",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E015-FE-P-094",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelConformance.test.tsx::勤務実績 Excel照合 E015-FE-P-094",
+    "specId": "E015",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ],
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：ｼﾌﾄ\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：未入力（時・分とも）\n勤務休憩（G7）：60分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "E015判定対象外（入力不足）。比較記号はVBA原本で確認済みだが、必要な入力値が欠けているためE015単独のエラー有無は判定しない。提出時は必要な未入力を該当チェックで扱う。提出処理全体の結果は他仕様・APIに依存。\n【VBA原本根拠】終業時刻が未入力。拘束時間または入力休憩を確定できない。算出不可能な入力はE015を推測で発生させない。",
+    "precondition": "保存途中：終業未入力",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 提出(P)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 496,
+    "verificationScope": "jsdomの実画面でExcel指定の実働未算出を使用し、Flaskの実ルートとテスト用保存先へ送信。対象ルール単体。"
+  },
+  {
+    "testId": "E015-FE-S-095",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E015-FE-S-095",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelConformance.test.tsx::勤務実績 Excel照合 E015-FE-S-095",
+    "specId": "E015",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ],
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：ｼﾌﾄ\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "E015判定対象外（入力不足）。比較記号はVBA原本で確認済みだが、必要な入力値が欠けているためE015単独のエラー有無は判定しない。保存時は該当する未入力エラーを警告一覧に表示し、確認後に一時保存可能（DB保存可能な値型の場合）。\n【VBA原本根拠】入力休憩時間が未入力。拘束時間または入力休憩を確定できない。算出不可能な入力はE015を推測で発生させない。",
+    "precondition": "保存途中：入力休憩未入力",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 保存(S)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 497,
+    "verificationScope": "jsdomの実画面でExcel指定の実働未算出を使用し、Flaskの実ルートとテスト用保存先へ送信。対象ルール単体。"
+  },
+  {
+    "testId": "E015-FE-P-095",
+    "type": "Frontend",
+    "testLayer": "FE",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E015-FE-P-095",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelConformance.test.tsx::勤務実績 Excel照合 E015-FE-P-095",
+    "specId": "E015",
+    "testKinds": [
+      "abnormal",
+      "boundary"
+    ],
+    "input": "対象年月：2026年10月\n勤務実績日（A7）：2026-10-01\n基準①・始業（C43/D43）：09:00\n基準①・終業（E43/F43）：18:00\n基準①・休憩（G43）：60分\n基準①・設定日（A43）：未入力\n基準②・設定日（A44）：未入力\n基準②・始業（C44/D44）：未入力（時・分とも）\n基準②・終業（E44/F44）：未入力（時・分とも）\n基準②・休憩（G44）：未入力分\n休日判定フラグ（「データ」シートG列）：0（平日）\n週フラグ（テスト用）：True\n勤務区分（J7）：ｼﾌﾄ\n作業内容（K7）：開発\n勤務始業（C7/D7）：09:00\n勤務終業（E7/F7）：18:00\n勤務休憩（G7）：未入力分\n遅刻・早退時間（Q7）：未入力時間\n実働テスト値（H7/I7）：未入力（時・分とも）（スタブ・原本数式ではない）",
+    "expected": "E015判定対象外（入力不足）。比較記号はVBA原本で確認済みだが、必要な入力値が欠けているためE015単独のエラー有無は判定しない。提出時は必要な未入力を該当チェックで扱う。提出処理全体の結果は他仕様・APIに依存。\n【VBA原本根拠】入力休憩時間が未入力。拘束時間または入力休憩を確定できない。算出不可能な入力はE015を推測で発生させない。",
+    "precondition": "保存途中：入力休憩未入力",
+    "procedure": "1. 基準設定取得・休日属性・APIをテスト用に用意。\n2. 入力値を判定関数/画面へ設定。\n3. 提出(P)を実行。\n4. 対象エラー、対象項目、送信可否を確認。\n検証範囲：対象ルール単体",
+    "excelSheet": "03_FEテスト",
+    "excelRow": 498,
+    "verificationScope": "jsdomの実画面でExcel指定の実働未算出を使用し、Flaskの実ルートとテスト用保存先へ送信。対象ルール単体。"
+  },
+  {
+    "testId": "E003-IT-S-001",
+    "type": "Integration",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E003-IT-S-001",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::勤務実績 Excel照合 E003-IT-S-001",
+    "specId": "E003",
+    "testKinds": [
+      "abnormal",
+      "boundary",
+      "state_transition"
+    ],
+    "input": "前提：明記のない項目は正常値を使用\n勤務区分：ｼﾌﾄ\n09:00–17:01\n休憩60\n作業内容：開発\n基準09:00–18:00/60\n算出候補実働7:01",
+    "expected": "E003の該当する入力エラー/警告を一覧表示。キャンセルなら保存せず、「一時保存する」を選んだ場合のみ下書き保存する（保存可能な値型を前提）。\n画面→API→永続化を確認。H/Iの実計算が元Excel数式未確認のため結合期待値は原本照合待ち。\n新仕様：画面の全件一覧・確認/取消・保存後の下書き状態を検証する。DB登録不能な値は許可しない。",
+    "precondition": "5分違反を保存でも拒否",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→保存(S)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 27,
+    "verificationScope": "jsdomの実画面、Flaskの実ルート、テスト用保存先を使用。原本の入力値で実働計算・保存／提出と再取得を確認。"
+  },
+  {
+    "testId": "E003-IT-P-001",
+    "type": "Integration",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E003-IT-P-001",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::勤務実績 Excel照合 E003-IT-P-001",
+    "specId": "E003",
+    "testKinds": [
+      "abnormal",
+      "boundary",
+      "state_transition"
+    ],
+    "input": "前提：明記のない項目は正常値を使用\n勤務区分：ｼﾌﾄ\n09:00–17:01\n休憩60\n作業内容：開発\n基準09:00–18:00/60\n算出候補実働7:01",
+    "expected": "E003で拒否\n画面→API→永続化を確認。H/Iの実計算が元Excel数式未確認のため結合期待値は原本照合待ち。",
+    "precondition": "5分違反を保存でも拒否",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→提出(P)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 28,
+    "verificationScope": "jsdomの実画面、Flaskの実ルート、テスト用保存先を使用。原本の入力値で実働計算・保存／提出と再取得を確認。"
+  },
+  {
+    "testId": "E007-IT-S-001",
+    "type": "Integration",
+    "testLayer": "IT",
+    "screenName": "勤務実績",
+    "testName": "勤務実績 Excel照合 E007-IT-S-001",
+    "nodeid": "frontend/tests/components/attendance/AttendanceExcelIntegration.test.tsx::勤務実績 Excel照合 E007-IT-S-001",
+    "specId": "E007",
+    "testKinds": [
+      "abnormal",
+      "boundary",
+      "state_transition"
+    ],
+    "input": "前提：明記のない項目は正常値を使用\n平日・通常\n始業09:00\n終業空欄\n休憩60\n作業内容：開発\n基準正常",
+    "expected": "E007の該当する入力エラー/警告を一覧表示。キャンセルなら保存せず、「一時保存する」を選んだ場合のみ下書き保存する（保存可能な値型を前提）。\n未入力終業から仮の0時や実働を算出して保存を止めない。提出成功にはしない。\n新仕様：画面の全件一覧・確認/取消・保存後の下書き状態を検証する。DB登録不能な値は許可しない。",
+    "precondition": "始業だけ入力した途中状態",
+    "procedure": "正常な月fixtureを用意し対象値だけ変更→保存(S)→画面/API/再読込または状態を確認。API直送ケースは画面検査を迂回。",
+    "excelSheet": "05_結合テスト",
+    "excelRow": 33,
+    "verificationScope": "jsdomの実画面、Flaskの実ルート、テスト用保存先を使用。原本の入力値で実働計算・保存／提出と再取得を確認。"
+  }
+]

@@ -1,0 +1,794 @@
+[
+  {
+    "testId": "X04-BE-001",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_elapsed[X04-BE-001]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_elapsed[X04-BE-001]",
+    "input": "始業09:00\n終業18:00\n入力休憩0\n基準休憩60",
+    "expected": "候補=540分。時だけの比較式が欠落しているため原本で決定。",
+    "specId": "X04",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 10,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "09:00–18:00の拘束時間",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X04-BE-002",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_elapsed[X04-BE-002]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_elapsed[X04-BE-002]",
+    "input": "始業22:00\n終業05:00\n入力休憩0\n基準休憩60",
+    "expected": "候補=420分。時だけの比較式が欠落しているため原本で決定。",
+    "specId": "X04",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 11,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "22:00–05:00の拘束時間",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X04-BE-003",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_elapsed[X04-BE-003]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_elapsed[X04-BE-003]",
+    "input": "始業09:00\n終業09:30\n入力休憩0\n基準休憩60",
+    "expected": "候補=30分または1470分。時だけの比較式が欠落しているため原本で決定。",
+    "specId": "X04",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 12,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "09:00–09:30の拘束時間",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X04-BE-004",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_elapsed[X04-BE-004]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_elapsed[X04-BE-004]",
+    "input": "始業09:30\n終業09:00\n入力休憩0\n基準休憩60",
+    "expected": "候補=1410分または負の30分。時だけの比較式が欠落しているため原本で決定。",
+    "specId": "X04",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 13,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "09:30–09:00の拘束時間",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X04-BE-005",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_elapsed[X04-BE-005]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_elapsed[X04-BE-005]",
+    "input": "始業09:00\n終業09:00\n入力休憩0\n基準休憩60",
+    "expected": "候補=0分または1440分。時だけの比較式が欠落しているため原本で決定。",
+    "specId": "X04",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 14,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "09:00–09:00の拘束時間",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X05-BE-001",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_week_holiday_flag[X05-BE-001]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_week_holiday_flag[X05-BE-001]",
+    "input": "初期True→土曜flag1/始業空欄→日曜flag2の処理→翌日",
+    "expected": "土曜後False、日曜の正常処理後True。Web E011へこの制約を再導入しない。",
+    "specId": "X05",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 15,
+    "testKinds": [
+      "state_transition"
+    ],
+    "precondition": "週フラグの推移",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X05-BE-002",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_week_holiday_flag[X05-BE-002]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_week_holiday_flag[X05-BE-002]",
+    "input": "前月末の週フラグFalseを仮に保持\n新しい月のcheck_input開始",
+    "expected": "原文の開始処理ではTrueに初期化する。前月を跨ぐ業務仕様と同一視しない。",
+    "specId": "X05",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 16,
+    "testKinds": [
+      "state_transition"
+    ],
+    "precondition": "月初と前月の影響",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X06-BE-001",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_normalization[X06-BE-001]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_normalization[X06-BE-001]",
+    "input": "始業00:00\n終業05:00\nR=0\n基準09:00–18:00/60",
+    "expected": "換算前後の分値を記録する。00:00開始は24時化する記述あり。04:00開始を一般的な深夜計算で勝手に24時化しない。9時境界は原本照合待ち。",
+    "specId": "X06",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 17,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "時刻換算 00:00–05:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X06-BE-002",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_normalization[X06-BE-002]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_normalization[X06-BE-002]",
+    "input": "始業04:00\n終業06:00\nR=0\n基準09:00–18:00/60",
+    "expected": "換算前後の分値を記録する。00:00開始は24時化する記述あり。04:00開始を一般的な深夜計算で勝手に24時化しない。9時境界は原本照合待ち。",
+    "specId": "X06",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 18,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "時刻換算 04:00–06:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X06-BE-003",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_normalization[X06-BE-003]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_normalization[X06-BE-003]",
+    "input": "始業22:00\n終業05:00\nR=0\n基準09:00–18:00/60",
+    "expected": "換算前後の分値を記録する。00:00開始は24時化する記述あり。04:00開始を一般的な深夜計算で勝手に24時化しない。9時境界は原本照合待ち。",
+    "specId": "X06",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 19,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "時刻換算 22:00–05:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X06-BE-004",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_normalization[X06-BE-004]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_normalization[X06-BE-004]",
+    "input": "始業22:00\n終業09:00\nR=0\n基準09:00–18:00/60",
+    "expected": "換算前後の分値を記録する。00:00開始は24時化する記述あり。04:00開始を一般的な深夜計算で勝手に24時化しない。9時境界は原本照合待ち。",
+    "specId": "X06",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 20,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "時刻換算 22:00–09:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X06-BE-005",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_normalization[X06-BE-005]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_normalization[X06-BE-005]",
+    "input": "始業22:00\n終業09:01\nR=0\n基準09:00–18:00/60",
+    "expected": "換算前後の分値を記録する。00:00開始は24時化する記述あり。04:00開始を一般的な深夜計算で勝手に24時化しない。9時境界は原本照合待ち。",
+    "specId": "X06",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 21,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "時刻換算 22:00–09:01",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X07-BE-001",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_placement[X07-BE-001]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_placement[X07-BE-001]",
+    "input": "基準①日=None,09:00–18:00/45分\n基準②日=None,10:00–19:00/90分\n当日=2026-10-01\n始業=09:00\n終業=翌05:00\n入力休憩120",
+    "expected": "どの枝を通り、休憩開始1/2/3と長さを使うか原本照合。2段目シフト枝でも開始算出に基準①休憩が現れる点、その他枝は第1長60固定を保持して記録。",
+    "specId": "X07",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 22,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩パターン：日=1、始業=09:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X07-BE-002",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_placement[X07-BE-002]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_placement[X07-BE-002]",
+    "input": "基準①日=None,09:00–18:00/45分\n基準②日=None,10:00–19:00/90分\n当日=2026-10-01\n始業=10:00\n終業=翌05:00\n入力休憩120",
+    "expected": "どの枝を通り、休憩開始1/2/3と長さを使うか原本照合。2段目シフト枝でも開始算出に基準①休憩が現れる点、その他枝は第1長60固定を保持して記録。",
+    "specId": "X07",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 23,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩パターン：日=1、始業=10:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X07-BE-003",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_placement[X07-BE-003]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_placement[X07-BE-003]",
+    "input": "基準①・設定日：1日\n基準①・始業～終業：09:00-18:00\n基準①・休憩：45分\n基準②・設定日：16日\n基準②・始業～終業：10:00-19:00\n基準②・休憩：90分\n当日=2026-10-01\n始業=09:00\n終業=翌05:00\n入力休憩120",
+    "expected": "どの枝を通り、休憩開始1/2/3と長さを使うか原本照合。2段目シフト枝でも開始算出に基準①休憩が現れる点、その他枝は第1長60固定を保持して記録。",
+    "specId": "X07",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 24,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩パターン：日=1、始業=09:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X07-BE-004",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_placement[X07-BE-004]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_placement[X07-BE-004]",
+    "input": "基準①・設定日：1日\n基準①・始業～終業：09:00-18:00\n基準①・休憩：45分\n基準②・設定日：16日\n基準②・始業～終業：10:00-19:00\n基準②・休憩：90分\n当日=2026-10-16\n始業=10:00\n終業=翌05:00\n入力休憩120",
+    "expected": "どの枝を通り、休憩開始1/2/3と長さを使うか原本照合。2段目シフト枝でも開始算出に基準①休憩が現れる点、その他枝は第1長60固定を保持して記録。",
+    "specId": "X07",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 25,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩パターン：日=16、始業=10:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X07-BE-005",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_placement[X07-BE-005]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_placement[X07-BE-005]",
+    "input": "基準①・設定日：1日\n基準①・始業～終業：09:00-18:00\n基準①・休憩：45分\n基準②・設定日：16日\n基準②・始業～終業：10:00-19:00\n基準②・休憩：90分\n当日=2026-10-16\n始業=11:00\n終業=翌05:00\n入力休憩120",
+    "expected": "どの枝を通り、休憩開始1/2/3と長さを使うか原本照合。2段目シフト枝でも開始算出に基準①休憩が現れる点、その他枝は第1長60固定を保持して記録。",
+    "specId": "X07",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 26,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩パターン：日=16、始業=11:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X07-BE-006",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_placement[X07-BE-006]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_placement[X07-BE-006]",
+    "input": "基準①・設定日：1日\n基準①・始業～終業：09:00-18:00\n基準①・休憩：45分\n基準②・設定日：16日\n基準②・始業～終業：10:00-19:00\n基準②・休憩：90分\n当日=2026-10-17\n始業=10:00\n終業=翌05:00\n入力休憩120",
+    "expected": "どの枝を通り、休憩開始1/2/3と長さを使うか原本照合。2段目シフト枝でも開始算出に基準①休憩が現れる点、その他枝は第1長60固定を保持して記録。",
+    "specId": "X07",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 27,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩パターン：日=17、始業=10:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X08-BE-001",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_band[X08-BE-001]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_band[X08-BE-001]",
+    "input": "始業21:00\n終業06:00\nR=0\n実働は各時刻差を注入",
+    "expected": "コメントからの候補区間=22:00–翌05:00。比較記号の確認前に一般的な深夜区間関数で置換しない。",
+    "specId": "X08",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 28,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜区間 21:00–06:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X08-BE-002",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_band[X08-BE-002]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_band[X08-BE-002]",
+    "input": "始業21:00\n終業23:00\nR=0\n実働は各時刻差を注入",
+    "expected": "コメントからの候補区間=22:00–23:00。比較記号の確認前に一般的な深夜区間関数で置換しない。",
+    "specId": "X08",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 29,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜区間 21:00–23:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X08-BE-003",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_band[X08-BE-003]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_band[X08-BE-003]",
+    "input": "始業23:00\n終業06:00\nR=0\n実働は各時刻差を注入",
+    "expected": "コメントからの候補区間=23:00–翌05:00。比較記号の確認前に一般的な深夜区間関数で置換しない。",
+    "specId": "X08",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 30,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜区間 23:00–06:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X08-BE-004",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_band[X08-BE-004]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_band[X08-BE-004]",
+    "input": "始業23:00\n終業04:00\nR=0\n実働は各時刻差を注入",
+    "expected": "コメントからの候補区間=23:00–翌04:00。比較記号の確認前に一般的な深夜区間関数で置換しない。",
+    "specId": "X08",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 31,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜区間 23:00–04:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X08-BE-005",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_band[X08-BE-005]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_band[X08-BE-005]",
+    "input": "始業21:00\n終業22:00\nR=0\n実働は各時刻差を注入",
+    "expected": "コメントからの候補区間=長さ0。比較記号の確認前に一般的な深夜区間関数で置換しない。",
+    "specId": "X08",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 32,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜区間 21:00–22:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X08-BE-006",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_band[X08-BE-006]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_band[X08-BE-006]",
+    "input": "始業05:00\n終業06:00\nR=0\n実働は各時刻差を注入",
+    "expected": "コメントからの候補区間=原文の時刻換算を確認。比較記号の確認前に一般的な深夜区間関数で置換しない。",
+    "specId": "X08",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 33,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜区間 05:00–06:00",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X09-BE-001",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_allocation[X09-BE-001]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_allocation[X09-BE-001]",
+    "input": "基準休憩60\n入力休憩R=0分\n第2/第3基準は各30",
+    "expected": ">=による配分だった場合の候補=0/0/0。現テキストの=を>=と無断で復元しない。",
+    "specId": "X09",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 34,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "休憩配分R=0",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X09-BE-002",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_allocation[X09-BE-002]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_allocation[X09-BE-002]",
+    "input": "基準休憩60\n入力休憩R=30分\n第2/第3基準は各30",
+    "expected": ">=による配分だった場合の候補=30/0/0。現テキストの=を>=と無断で復元しない。",
+    "specId": "X09",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 35,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "休憩配分R=30",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X09-BE-003",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_allocation[X09-BE-003]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_allocation[X09-BE-003]",
+    "input": "基準休憩60\n入力休憩R=60分\n第2/第3基準は各30",
+    "expected": ">=による配分だった場合の候補=60/0/0。現テキストの=を>=と無断で復元しない。",
+    "specId": "X09",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 36,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "休憩配分R=60",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X09-BE-004",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_allocation[X09-BE-004]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_allocation[X09-BE-004]",
+    "input": "基準休憩60\n入力休憩R=75分\n第2/第3基準は各30",
+    "expected": ">=による配分だった場合の候補=60/15/0。現テキストの=を>=と無断で復元しない。",
+    "specId": "X09",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 37,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "休憩配分R=75",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X09-BE-005",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_allocation[X09-BE-005]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_allocation[X09-BE-005]",
+    "input": "基準休憩60\n入力休憩R=90分\n第2/第3基準は各30",
+    "expected": ">=による配分だった場合の候補=60/30/0。現テキストの=を>=と無断で復元しない。",
+    "specId": "X09",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 38,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "休憩配分R=90",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X09-BE-006",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_allocation[X09-BE-006]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_allocation[X09-BE-006]",
+    "input": "基準休憩60\n入力休憩R=105分\n第2/第3基準は各30",
+    "expected": ">=による配分だった場合の候補=60/30/15。現テキストの=を>=と無断で復元しない。",
+    "specId": "X09",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 39,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "休憩配分R=105",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X09-BE-007",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_allocation[X09-BE-007]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_allocation[X09-BE-007]",
+    "input": "基準休憩60\n入力休憩R=120分\n第2/第3基準は各30",
+    "expected": ">=による配分だった場合の候補=60/30/30。現テキストの=を>=と無断で復元しない。",
+    "specId": "X09",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 40,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "休憩配分R=120",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X09-BE-008",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_break_allocation[X09-BE-008]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_break_allocation[X09-BE-008]",
+    "input": "基準休憩60\n入力休憩R=150分\n第2/第3基準は各30",
+    "expected": ">=による配分だった場合の候補=3枠の残り30分の扱いも確認。現テキストの=を>=と無断で復元しない。",
+    "specId": "X09",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 41,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "休憩配分R=150",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X10-BE-001",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_break_deduction[X10-BE-001]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_break_deduction[X10-BE-001]",
+    "input": "深夜開始1320\n深夜終了1740\n休憩開始1380\n休憩終了1410（単位すべて分）",
+    "expected": "30分候補：内包。比較式の方向と分岐順を原本で確定する。",
+    "specId": "X10",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 42,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩重複：1380–1410",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X10-BE-002",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_break_deduction[X10-BE-002]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_break_deduction[X10-BE-002]",
+    "input": "深夜開始1320\n深夜終了1740\n休憩開始1305\n休憩終了1335（単位すべて分）",
+    "expected": "15分候補：開始を跨ぐ。比較式の方向と分岐順を原本で確定する。",
+    "specId": "X10",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 43,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩重複：1305–1335",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X10-BE-003",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_break_deduction[X10-BE-003]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_break_deduction[X10-BE-003]",
+    "input": "深夜開始1320\n深夜終了1740\n休憩開始1725\n休憩終了1755（単位すべて分）",
+    "expected": "15分候補：終了を跨ぐ。比較式の方向と分岐順を原本で確定する。",
+    "specId": "X10",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 44,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩重複：1725–1755",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X10-BE-004",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_break_deduction[X10-BE-004]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_break_deduction[X10-BE-004]",
+    "input": "深夜開始1320\n深夜終了1740\n休憩開始1200\n休憩終了1260（単位すべて分）",
+    "expected": "0分候補：前方。比較式の方向と分岐順を原本で確定する。",
+    "specId": "X10",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 45,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩重複：1200–1260",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X10-BE-005",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_break_deduction[X10-BE-005]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_break_deduction[X10-BE-005]",
+    "input": "深夜開始1320\n深夜終了1740\n休憩開始1800\n休憩終了1830（単位すべて分）",
+    "expected": "0分候補：後方。比較式の方向と分岐順を原本で確定する。",
+    "specId": "X10",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 46,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩重複：1800–1830",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X10-BE-006",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_break_deduction[X10-BE-006]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_break_deduction[X10-BE-006]",
+    "input": "深夜開始1320\n深夜終了1740\n休憩開始1290\n休憩終了1320（単位すべて分）",
+    "expected": "0分候補：開始に接する。比較式の方向と分岐順を原本で確定する。",
+    "specId": "X10",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 47,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩重複：1290–1320",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X10-BE-007",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_break_deduction[X10-BE-007]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_break_deduction[X10-BE-007]",
+    "input": "深夜開始1320\n深夜終了1740\n休憩開始1740\n休憩終了1770（単位すべて分）",
+    "expected": "0分候補：終了に接する。比較式の方向と分岐順を原本で確定する。",
+    "specId": "X10",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 48,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩重複：1740–1770",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X10-BE-008",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_break_deduction[X10-BE-008]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_break_deduction[X10-BE-008]",
+    "input": "深夜開始1320\n深夜終了1740\n休憩開始1320\n休憩終了1740（単位すべて分）",
+    "expected": "420分候補：完全一致。比較式の方向と分岐順を原本で確定する。",
+    "specId": "X10",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 49,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩重複：1320–1740",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X10-BE-009",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_break_deduction[X10-BE-009]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_break_deduction[X10-BE-009]",
+    "input": "深夜開始1320\n深夜終了1740\n休憩開始1260\n休憩終了1800（単位すべて分）",
+    "expected": "全体を覆う。一般的な重複420分と原文分岐の出力が一致するか保留。比較式の方向と分岐順を原本で確定する。",
+    "specId": "X10",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 50,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜休憩重複：1260–1800",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X11-BE-001",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_hours_return[X11-BE-001]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_hours_return[X11-BE-001]",
+    "input": "計算された深夜360分\n実働300分",
+    "expected": "min(深夜,実働)の候補だが比較記号とコメントの大小関係が不明。返却が時間文字列になることも併せて確認。",
+    "specId": "X11",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 52,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜分360と実働300の比較",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X11-BE-002",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_hours_return[X11-BE-002]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_hours_return[X11-BE-002]",
+    "input": "計算された深夜360分\n実働360分",
+    "expected": "min(深夜,実働)の候補だが比較記号とコメントの大小関係が不明。返却が時間文字列になることも併せて確認。",
+    "specId": "X11",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 53,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜分360と実働360の比較",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  },
+  {
+    "testId": "X11-BE-003",
+    "type": "Backend",
+    "testLayer": "BE",
+    "screenName": "勤務実績",
+    "testName": "test_midnight_hours_return[X11-BE-003]",
+    "nodeid": "backend/tests/test_attendance_excel_x04_x11.py::test_midnight_hours_return[X11-BE-003]",
+    "input": "計算された深夜360分\n実働420分",
+    "expected": "min(深夜,実働)の候補だが比較記号とコメントの大小関係が不明。返却が時間文字列になることも併せて確認。",
+    "specId": "X11",
+    "excelSheet": "07_番号外テスト",
+    "excelRow": 54,
+    "testKinds": [
+      "boundary"
+    ],
+    "precondition": "深夜分360と実働420の比較",
+    "verificationScope": "pytest / Module1 / VBA confirmed result"
+  }
+]

@@ -1,0 +1,2736 @@
+{
+  "E001-FE-S-001": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": ":00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-S-001",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-P-001": {
+    "mode": "settings_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": ":00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-P-001",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-S-002": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-S-002",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-P-002": {
+    "mode": "settings_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-P-002",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-S-003": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": ":00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-S-003",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-P-003": {
+    "mode": "settings_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": ":00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-P-003",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-S-004": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-S-004",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-P-004": {
+    "mode": "settings_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-P-004",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-S-011": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": ":00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-S-011",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-P-011": {
+    "mode": "settings_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": ":00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-P-011",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-S-012": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-S-012",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-P-012": {
+    "mode": "settings_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-P-012",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-S-013": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": ":00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-S-013",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-P-013": {
+    "mode": "settings_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": ":00",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-P-013",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-S-014": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-S-014",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-P-014": {
+    "mode": "settings_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:",
+        "break_minutes": 60
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-P-014",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-S-022": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": null,
+        "effective_to_day": null,
+        "start_time": "10:",
+        "end_time": null,
+        "break_minutes": null
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-S-022",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E001-FE-P-022": {
+    "mode": "settings_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": null,
+        "effective_to_day": null,
+        "start_time": "10:",
+        "end_time": null,
+        "break_minutes": null
+      }
+    ],
+    "title": "勤務実績 Excel照合 E001-FE-P-022",
+    "layer": "FE",
+    "spec": "E001"
+  },
+  "E002-FE-S-001": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-S-001",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-P-001": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-P-001",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-S-002": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": ":00",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-S-002",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-P-002": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": ":00",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-P-002",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-S-003": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "18:",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-S-003",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-P-003": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "18:",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-P-003",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-S-004": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": ":00",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-S-004",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-P-004": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": ":00",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-P-004",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-S-005": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "0",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-S-005",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-P-005": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "0",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-P-005",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-S-006": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-S-006",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-P-006": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-P-006",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-S-007": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-S-007",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-P-007": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-P-007",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-S-008": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "0",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-S-008",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-P-008": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "0",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [
+      [
+        "E002",
+        "error",
+        "attendanceDay",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E002-FE-P-008",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-S-009": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E002-FE-S-009",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E002-FE-P-009": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "date_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null,
+        "workDate": "2026-02-30"
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E002-FE-P-009",
+    "layer": "FE",
+    "spec": "E002"
+  },
+  "E008-FE-S-004": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": ":30",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "振予",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 1,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-S-004",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-P-004": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": ":30",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "振予",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 1,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-P-004",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-S-005": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "18:",
+        "breakMinutes": "",
+        "workTypeCode": "振予",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 1,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-S-005",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-P-005": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "18:",
+        "breakMinutes": "",
+        "workTypeCode": "振予",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 1,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-P-005",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-S-006": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": ":30",
+        "breakMinutes": "",
+        "workTypeCode": "振予",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 1,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-S-006",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-P-006": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": ":30",
+        "breakMinutes": "",
+        "workTypeCode": "振予",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 1,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-P-006",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-S-012": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": ":30",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-S-012",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-P-012": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": ":30",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-P-012",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-S-013": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "18:",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-S-013",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-P-013": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "18:",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-P-013",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-S-014": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": ":30",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-S-014",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-P-014": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": ":30",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "振替予定",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-P-014",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-S-020": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": ":30",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "休業",
+        "workDescription": "休業理由",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-S-020",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-P-020": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": ":30",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "休業",
+        "workDescription": "休業理由",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-P-020",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-S-021": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "18:",
+        "breakMinutes": "",
+        "workTypeCode": "休業",
+        "workDescription": "休業理由",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-S-021",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-P-021": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "18:",
+        "breakMinutes": "",
+        "workTypeCode": "休業",
+        "workDescription": "休業理由",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-P-021",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-S-022": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": ":30",
+        "breakMinutes": "",
+        "workTypeCode": "休業",
+        "workDescription": "休業理由",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-S-022",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E008-FE-P-022": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "empty",
+    "mode": "partial_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": ":30",
+        "breakMinutes": "",
+        "workTypeCode": "休業",
+        "workDescription": "休業理由",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E008-FE-P-022",
+    "layer": "FE",
+    "spec": "E008"
+  },
+  "E018-FE-S-002": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "　　",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E018-FE-S-002",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-P-002": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "　　",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [],
+    "title": "勤務実績 Excel照合 E018-FE-P-002",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-S-016": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "不明",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-S-016",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-P-016": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "不明",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-P-016",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-S-017": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "出勤",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-S-017",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-P-017": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "出勤",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-P-017",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-S-018": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "有給",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-S-018",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-P-018": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "有給",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-P-018",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-S-019": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "シフト",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-S-019",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-P-019": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "シフト",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-P-019",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-S-020": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": " 休出",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-S-020",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-P-020": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": " 休出",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-P-020",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-S-021": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_save",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "\\t",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-S-021",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E018-FE-P-021": {
+    "year": 2026,
+    "month": 10,
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "seed": "normal",
+    "mode": "work_type_submit",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "\\t",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": 480
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-FE-P-021",
+    "layer": "FE",
+    "spec": "E018"
+  },
+  "E008-IT-P-001": {
+    "mode": "conformance_partial_submit",
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E008",
+        "error",
+        "startTime",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E008-IT-P-001",
+    "layer": "IT",
+    "spec": "E008"
+  },
+  "E018-IT-S-001": {
+    "mode": "save_confirm",
+    "directType": true,
+    "seed": "normal",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "不明",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E018",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "title": "勤務実績 Excel照合 E018-IT-S-001",
+    "layer": "IT",
+    "spec": "E018"
+  },
+  "WSV-FE-S-016": {
+    "mode": "settings_save",
+    "seed": "empty",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E001",
+        "error",
+        "normalWorkTime",
+        null
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": null,
+        "break_minutes": null
+      }
+    ],
+    "title": "勤務実績 Excel照合 WSV-FE-S-016",
+    "layer": "FE",
+    "spec": "E001"
+  }
+}

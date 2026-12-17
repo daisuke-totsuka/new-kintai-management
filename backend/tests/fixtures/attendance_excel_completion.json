@@ -1,0 +1,142 @@
+{
+  "E017-BE-P-033": {
+    "mode": "warning_stages",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "振休",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:05",
+      "break_minutes": "30",
+      "late_early_minutes": null
+    },
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ],
+    "actual": 515,
+    "targets": [
+      [
+        "E017",
+        "warning",
+        "break_minutes"
+      ],
+      [
+        "E017",
+        "warning",
+        "break_minutes"
+      ]
+    ],
+    "spec": "E017"
+  },
+  "X02-BE-001": {
+    "mode": "setting_switch",
+    "day": 15,
+    "expected": [
+      540,
+      1080,
+      60
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "10:00",
+        "end_time": "19:00",
+        "break_minutes": 45
+      }
+    ],
+    "spec": "X02"
+  },
+  "X02-BE-002": {
+    "mode": "setting_switch",
+    "day": 16,
+    "expected": [
+      600,
+      1140,
+      45
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "10:00",
+        "end_time": "19:00",
+        "break_minutes": 45
+      }
+    ],
+    "spec": "X02"
+  },
+  "X02-BE-003": {
+    "mode": "setting_switch",
+    "day": 17,
+    "expected": [
+      600,
+      1140,
+      45
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "10:00",
+        "end_time": "19:00",
+        "break_minutes": 45
+      }
+    ],
+    "spec": "X02"
+  },
+  "X10-BE-010": {
+    "mode": "midnight_overlap",
+    "night": [
+      1320,
+      1320
+    ],
+    "break_interval": [
+      1300,
+      1400
+    ],
+    "expected": 0,
+    "spec": "X10"
+  },
+  "W01-BE-001": {
+    "mode": "zero_and_missing",
+    "sent_variants": [
+      null,
+      "",
+      0,
+      "0"
+    ],
+    "spec": "W01"
+  }
+}

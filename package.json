@@ -3,6 +3,19 @@
   "scripts": {
     "test:report:frontend": "npm --prefix frontend run test:report",
     "test:report:backend": "node scripts/run-test-report-backend.js",
-    "test:report:all": "node scripts/run-test-report-all.js"
+    "test:report:backend:integration": "node scripts/run-test-report-backend-integration.js",
+    "test:report:base": "node scripts/run-test-report-base.js",
+    "test:report:integration": "npm run test:report:backend:integration",
+    "test:report:all": "node scripts/run-test-report-all.js",
+    "test:report:full": "node scripts/run-test-report-full.js",
+    "test:artifacts": "python scripts/generate-test-artifacts.py",
+    "test:coverage:frontend": "npm --prefix frontend run test:coverage",
+    "test:coverage:backend": "python -m pytest --cov=backend --cov-branch --cov-config=.coveragerc --cov-report=term-missing --cov-report=json:test-results/backend/coverage/raw/coverage.json --cov-report=html:test-results/backend/coverage/raw/html",
+    "test:coverage:all": "npm run test:coverage:frontend && npm run test:coverage:backend",
+    "test:mutation:frontend": "node scripts/run-mutation-frontend.js",
+    "test:mutation:backend": "python scripts/run-mutation-backend.py",
+    "test:mutation:freshness": "node scripts/check-mutation-freshness.js",
+    "test:mutation:freshness:unit": "node scripts/tests/mutation-freshness.test.js",
+    "test:spec-report": "python scripts/generate-spec-test-report.py"
   }
 }

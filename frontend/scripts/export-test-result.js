@@ -1,9 +1,11 @@
 const fs = require("fs");
 const path = require("path");
 
-const resultPath = path.join(__dirname, "..", "test-results", "result.json");
-const metadataDir = path.join(__dirname, "..", "tests", "metadata");
-const outputDir = path.join(__dirname, "..", "test-results");
+const frontendDir = path.join(__dirname, "..");
+const projectRoot = path.resolve(frontendDir, "..");
+const resultPath = path.join(projectRoot, "test-results", "frontend", "unit", "result.json");
+const metadataDir = path.join(frontendDir, "tests", "metadata");
+const outputDir = path.join(projectRoot, "test-results", "frontend", "unit", "excel");
 
 const APPROVED_SCREEN_NAMES = [
   "勤務実績",
@@ -280,7 +282,7 @@ function main() {
 
 function formatTestItem(file, test) {
   const fileName = file.name
-    ? path.relative(path.join(__dirname, ".."), file.name).replace(/\\/g, "/")
+    ? path.relative(frontendDir, file.name).replace(/\\/g, "/")
     : "(unknown file)";
   return `${fileName}: ${test.title}`;
 }

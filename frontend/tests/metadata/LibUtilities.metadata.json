@@ -1,0 +1,245 @@
+[
+  {
+    "testId": "LIB_ATT001",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "平日の通常勤務時間差異を開始終了休憩ごとに検出する",
+    "input": "targetYear=2026, targetMonth=7, attendanceDay=14, start=09:30, end=17:30, break=45",
+    "expected": "通常勤務時間と異なる開始、終了、休憩時間を差異として返す",
+    "actual": "通常勤務時間と異なる開始、終了、休憩時間を差異として返す"
+  },
+  {
+    "testId": "LIB_ATT002",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "未来日休日勤務区分あり不完全入力は差異チェックから除外する",
+    "input": "未来日、土曜日、勤務区分あり、不完全/不正な時刻",
+    "expected": "業務上チェック対象外または形式不正の行は差異エラーを返さない",
+    "actual": "業務上チェック対象外または形式不正の行は差異エラーを返さない"
+  },
+  {
+    "testId": "LIB_ATT003",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "適用日以前以後の通常勤務時間設定を選択する",
+    "input": "until.applyDay=15, from.applyDay=16",
+    "expected": "15日以前は変更前、16日以後は変更後の通常勤務時間で差異判定する",
+    "actual": "15日以前は変更前、16日以後は変更後の通常勤務時間で差異判定する"
+  },
+  {
+    "testId": "LIB_ATT004",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "平日の通常勤務時間と一致する行は差異を返さない",
+    "input": "平日、通常勤務時間09:30-17:45、休憩45分と一致",
+    "expected": "通常勤務時間設定と一致する場合は差異エラーを返さない",
+    "actual": "通常勤務時間設定と一致する場合は差異エラーを返さない"
+  },
+  {
+    "testId": "LIB_ATT005",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "不正な時刻形式と範囲外時刻は差異チェックから除外する",
+    "input": "009:30, 09:30.5, 24:00, 18:60",
+    "expected": "形式不正または範囲外の時刻は差異判定せずエラーを返さない",
+    "actual": "形式不正または範囲外の時刻は差異判定せずエラーを返さない"
+  },
+  {
+    "testId": "LIB_ATT006",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "23時台と59分の境界時刻も通常勤務時間と比較する",
+    "input": "通常勤務時間23:00-23:58、実績23:00-23:59",
+    "expected": "23時台と59分の有効な時刻を除外せず、終業時刻差異を返す",
+    "actual": "23時台と59分の有効な時刻を除外せず、終業時刻差異を返す"
+  },
+  {
+    "testId": "LIB_ATT012",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "0時台の境界時刻も通常勤務時間と比較する",
+    "input": "通常勤務時間00:00-00:30、実績00:00-00:31",
+    "expected": "0時台の有効な時刻を除外せず、終業時刻差異を返す",
+    "actual": "0時台の有効な時刻を除外せず、終業時刻差異を返す"
+  },
+  {
+    "testId": "LIB_ATT007",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "未来日の平日と日曜日は除外し本日は差異チェックする",
+    "input": "未来日の平日、日曜日、本日",
+    "expected": "未来日と休日は除外し、本日は通常勤務時間差異を返す",
+    "actual": "未来日と休日は除外し、本日は通常勤務時間差異を返す"
+  },
+  {
+    "testId": "LIB_ATT008",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "通常勤務時間設定の必須数値が欠ける場合は差異チェックから除外する",
+    "input": "startHour/startMinute/endHour/endMinute/breakMinutes欠落、非整数",
+    "expected": "通常勤務時間設定が不完全な場合は差異判定せずエラーを返さない",
+    "actual": "通常勤務時間設定が不完全な場合は差異判定せずエラーを返さない"
+  },
+  {
+    "testId": "LIB_ATT009",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "適用日未設定と適用日間の空白期間は変更前の通常勤務時間で判定する",
+    "input": "from.applyDay未設定、until=10/from=20の15日",
+    "expected": "適用日未設定または適用日間の空白期間は変更前の通常勤務時間で差異判定する",
+    "actual": "適用日未設定または適用日間の空白期間は変更前の通常勤務時間で差異判定する"
+  },
+  {
+    "testId": "LIB_ATT013",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "月末適用日と範囲外勤怠日は通常勤務時間選択を誤らない",
+    "input": "until.applyDay=30, from.applyDay=31, attendanceDay=31/32",
+    "expected": "31日は変更後、範囲外日は変更前の通常勤務時間で差異判定する",
+    "actual": "31日は変更後、範囲外日は変更前の通常勤務時間で差異判定する"
+  },
+  {
+    "testId": "LIB_ATT014",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "変更前適用日未設定と重複適用日は変更前の通常勤務時間を優先する",
+    "input": "until.applyDay未設定、until=15/from=10の15日",
+    "expected": "変更前適用日が未設定または適用日が重複する場合は変更前の通常勤務時間で差異判定する",
+    "actual": "変更前適用日が未設定または適用日が重複する場合は変更前の通常勤務時間で差異判定する"
+  },
+  {
+    "testId": "LIB_ATT010",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "勤務区分と時刻入力の前後空白を正規化し空欄は除外する",
+    "input": "勤務区分が空白のみ、時刻の前後空白、休憩/終業の空欄",
+    "expected": "前後空白は正規化して差異判定し、空欄は差異判定から除外する",
+    "actual": "前後空白は正規化して差異判定し、空欄は差異判定から除外する"
+  },
+  {
+    "testId": "LIB_ATT011",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "休憩時間と勤務時間の境界値を検証する",
+    "input": "休憩-1分、勤務時間超過休憩、0分勤務、勤務時間=休憩",
+    "expected": "不正な休憩・勤務時間は除外し、境界上の有効な勤務時間は差異判定する",
+    "actual": "不正な休憩・勤務時間は除外し、境界上の有効な勤務時間は差異判定する"
+  },
+  {
+    "testId": "LIB_AUTH001",
+    "type": "Frontend",
+    "screenName": "ログイン",
+    "testName": "Cookieを認証確認APIへ転送してユーザーを返す",
+    "input": "access_token=token-1, role=ADMIN",
+    "expected": "Cookieヘッダーを/auth/meへ転送し、認証済みユーザーを返す",
+    "actual": "Cookieヘッダーを/auth/meへ転送し、認証済みユーザーを返す"
+  },
+  {
+    "testId": "LIB_AUTH002",
+    "type": "Frontend",
+    "screenName": "ログイン",
+    "testName": "認証失敗時は本文をログに残してログイン画面へリダイレクトする",
+    "input": "GET /auth/me status=401",
+    "expected": "認証失敗をログに記録し、ログイン画面へリダイレクトする",
+    "actual": "認証失敗をログに記録し、ログイン画面へリダイレクトする"
+  },
+  {
+    "testId": "LIB_NWT001",
+    "type": "Frontend",
+    "screenName": "通常勤務時間設定",
+    "testName": "初期値として変更前後の通常勤務時間を作成する",
+    "input": "createDefaultNormalWorkTimeSettings()",
+    "expected": "変更前9:00-18:00、変更後10:00-19:00、休憩60分の初期値を返す",
+    "actual": "変更前9:00-18:00、変更後10:00-19:00、休憩60分の初期値を返す"
+  },
+  {
+    "testId": "LIB_NWT002",
+    "type": "Frontend",
+    "screenName": "通常勤務時間設定",
+    "testName": "複製した通常勤務時間設定は元データと独立して更新できる",
+    "input": "cloneNormalWorkTimeSettings(defaultSettings)",
+    "expected": "複製後のネストした設定を変更しても元データは変わらない",
+    "actual": "複製後のネストした設定を変更しても元データは変わらない"
+  },
+  {
+    "testId": "LIB_NWT003",
+    "type": "Frontend",
+    "screenName": "通常勤務時間設定",
+    "testName": "複製した通常勤務時間設定は変更前後の値を保持する",
+    "input": "cloneNormalWorkTimeSettings(defaultSettings)",
+    "expected": "複製直後に変更前と変更後の通常勤務時間設定値をすべて保持し、ネストした設定は別オブジェクトになる",
+    "actual": "複製直後に変更前と変更後の通常勤務時間設定値をすべて保持し、ネストした設定は別オブジェクトになる"
+  },
+  {
+    "testId": "LIB_ATT015",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "VBA休憩不足判定は6時間、通常休憩控除後8時間・12時間の境界を検証する",
+    "specId": "E015",
+    "testKinds": ["normal", "boundary"],
+    "nodeid": "frontend/tests/lib/attendanceValidation.test.ts::勤怠通常勤務時間差異チェック > VBA休憩不足判定は6時間、通常休憩控除後8時間・12時間の境界を検証する",
+    "input": "09:00-15:00/15:01/18:00/18:01/22:00/22:01, normalBreak=60; normalBreak=45; 日またぎ; 同じ時台の09:00-09:30",
+    "expected": "FrontendのVBA休憩不足判定がBackendと同じ必要休憩を返す",
+    "actual": "FrontendのVBA休憩不足判定がBackendと同じ必要休憩を返す"
+  },
+  {
+    "testId": "LIB_ATT016",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "VBA休憩不足判定は必要休憩ちょうどを正常、1分不足をE015相当とする",
+    "specId": "E015",
+    "testKinds": ["normal", "abnormal", "boundary"],
+    "nodeid": "frontend/tests/lib/attendanceValidation.test.ts::勤怠通常勤務時間差異チェック > VBA休憩不足判定は必要休憩ちょうどを正常、1分不足をE015相当とする",
+    "input": "18:01 break=89/90, 22:01 break=119/120, normalBreak=45 break=74/75",
+    "expected": "必要休憩ちょうどは正常、1分不足は休憩不足とする",
+    "actual": "必要休憩ちょうどは正常、1分不足は休憩不足とする"
+  },
+  {
+    "testId": "LIB_ATT017",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "E003は休憩控除後の実働を5分エラーと15分警告に分ける",
+    "specId": "E003",
+    "testKinds": ["normal", "abnormal", "boundary"],
+    "nodeid": "frontend/tests/lib/attendanceValidation.test.ts::勤怠通常勤務時間差異チェック > E003は休憩控除後の実働を5分エラーと15分警告に分ける",
+    "input": "start=09:00, break=60, end=17:00/17:05/17:10/17:15/17:07/17:13",
+    "expected": "15分単位は正常、5分単位だけならWARNING_15_MINUTES、5分単位外はE003",
+    "actual": "15分単位は正常、5分単位だけならWARNING_15_MINUTES、5分単位外はE003"
+  },
+  {
+    "testId": "LIB_ATT018",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "E003は始業・終業・休憩のいずれかが未入力なら判定を保留する",
+    "specId": "E003",
+    "testKinds": ["normal", "boundary"],
+    "nodeid": "frontend/tests/lib/attendanceValidation.test.ts::勤怠通常勤務時間差異チェック > E003は始業・終業・休憩のいずれかが未入力なら判定を保留する",
+    "input": "始業のみ、終業のみ、始業終業とも空欄、休憩空欄",
+    "expected": "E003判定結果を返さない",
+    "actual": "E003判定結果を返さない"
+  },
+  {
+    "testId": "LIB_ATT019",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "E003の返却内容と計算境界を固定する",
+    "specId": "E003",
+    "testKinds": ["normal", "abnormal", "boundary"],
+    "nodeid": "frontend/tests/lib/attendanceValidation.test.ts::勤怠通常勤務時間差異チェック > E003の返却内容と計算境界を固定する",
+    "input": "E003/警告の全返却値、休憩0、休憩61、日またぎ、同時刻、同じ時台の09:00-09:30、09:59-10:00で休憩2の負実働",
+    "expected": "コード・severity・文言と実働計算境界が仕様どおりになる",
+    "actual": "コード・severity・文言と実働計算境界が仕様どおりになる"
+  },
+  {
+    "testId": "LIB_ATT020",
+    "type": "Frontend",
+    "screenName": "勤務実績",
+    "testName": "E003は休憩時間の未入力・不正値を判定保留にする",
+    "specId": "E003",
+    "testKinds": ["abnormal", "boundary"],
+    "nodeid": "frontend/tests/lib/attendanceValidation.test.ts::勤怠通常勤務時間差異チェック > E003は休憩時間の未入力・不正値を判定保留にする",
+    "input": "休憩=null/undefined/空/空白/60.5/-1/invalid",
+    "expected": "E003判定を保留してnullを返す",
+    "actual": "E003判定を保留してnullを返す"
+  }
+]

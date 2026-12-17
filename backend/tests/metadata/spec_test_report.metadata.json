@@ -1,0 +1,158 @@
+[
+  {
+    "testId": "REPORT_SPEC001",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "仕様に必要なテストが全てPASSなら完了と判定する",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_marks_complete_when_required_tests_pass",
+    "input": "仕様あり、正常系・異常系テストあり、全PASS",
+    "expected": "総合判定が完了になる",
+    "actual": "総合判定が完了になる"
+  },
+  {
+    "testId": "REPORT_SPEC002",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "必要なテスト種別が不足していれば一部不足と判定する",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_marks_partial_when_required_kind_is_missing",
+    "input": "仕様あり、正常系あり、異常系なし",
+    "expected": "総合判定が一部不足になり不足内容を出力する",
+    "actual": "総合判定が一部不足になり不足内容を出力する"
+  },
+  {
+    "testId": "REPORT_SPEC003",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "仕様に対応するテストがなければ未テストと判定する",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_marks_untested_when_no_test_exists",
+    "input": "仕様あり、テストなし",
+    "expected": "総合判定が未テストになる",
+    "actual": "総合判定が未テストになる"
+  },
+  {
+    "testId": "REPORT_SPEC004",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "FAILが存在すれば一部不足としてFAIL件数を表示する",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_marks_partial_when_fail_exists",
+    "input": "仕様あり、必要テストあり、FAILあり",
+    "expected": "総合判定が一部不足になりFAIL件数が1になる",
+    "actual": "総合判定が一部不足になりFAIL件数が1になる"
+  },
+  {
+    "testId": "REPORT_SPEC005",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "SKIPが存在すれば一部不足としてSKIP件数を表示する",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_marks_partial_when_skip_exists",
+    "input": "仕様あり、必要テストあり、SKIPあり",
+    "expected": "総合判定が一部不足になりSKIP件数が1になる",
+    "actual": "総合判定が一部不足になりSKIP件数が1になる"
+  },
+  {
+    "testId": "REPORT_SPEC006",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "仕様マスタにない仕様IDのテストを仕様未登録として報告する",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_reports_unregistered_spec_test",
+    "input": "仕様マスタにATT-006のみ、テストはATT-099",
+    "expected": "仕様未登録テスト件数が1になる",
+    "actual": "仕様未登録テスト件数が1になる"
+  },
+  {
+    "testId": "REPORT_SPEC007",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "廃止仕様を有効仕様の判定件数から除外する",
+    "specScope": "out_of_scope",
+    "outOfScopeReason": "仕様レポート生成ロジックの自己テストでありE001-E020対象外",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_excludes_deprecated_spec_from_active_verdict_counts",
+    "input": "status=deprecated, test_required=falseの仕様",
+    "expected": "廃止仕様として表示し、完了/一部不足/未テストに含めない",
+    "actual": "廃止仕様として表示し、完了/一部不足/未テストに含めない"
+  },
+  {
+    "testId": "REPORT_SPEC008",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "仕様IDなしの対象外テストを仕様管理対象外として分類する",
+    "specScope": "out_of_scope",
+    "outOfScopeReason": "仕様レポート生成ロジックの自己テストでありE001-E020対象外",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_classifies_out_of_scope_test_without_spec_id",
+    "input": "specScope=out_of_scopeのテスト",
+    "expected": "仕様ID未割当ではなく仕様管理対象外に分類する",
+    "actual": "仕様ID未割当ではなく仕様管理対象外に分類する"
+  },
+  {
+    "testId": "REPORT_SPEC009",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "候補仕様IDがあっても正式割当前は仕様ID未割当に残す",
+    "specScope": "out_of_scope",
+    "outOfScopeReason": "仕様レポート生成ロジックの自己テストでありE001-E020対象外",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_keeps_candidate_spec_test_unassigned_until_formally_linked",
+    "input": "ATT_UI018の候補仕様ID分類",
+    "expected": "候補仕様IDE004/E005を出力し、正式割当としては集計しない",
+    "actual": "候補仕様IDE004/E005を出力し、正式割当としては集計しない"
+  },
+  {
+    "testId": "REPORT_SPEC010",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "正式に仕様IDがあるテストを割当済みとして集計する",
+    "specScope": "out_of_scope",
+    "outOfScopeReason": "仕様レポート生成ロジックの自己テストでありE001-E020対象外",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_counts_formally_assigned_spec_test",
+    "input": "specIdsにE003を持つテスト",
+    "expected": "仕様ID割当済みテスト件数が1になる",
+    "actual": "仕様ID割当済みテスト件数が1になる"
+  },
+  {
+    "testId": "REPORT_SPEC011",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "今回正式割当した勤怠仕様テストを仕様ID別に集計する",
+    "specScope": "out_of_scope",
+    "outOfScopeReason": "仕様レポート生成ロジックの自己テストでありE001-E020対象外",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_counts_new_formal_attendance_spec_assignments",
+    "input": "ATT_UI027/E018、ATT_UI017/E017、NWT_SVC002/E001、ATT_SVC004/E017",
+    "expected": "4件が仕様ID別テスト詳細へ正式割当として出力され、未割当にならない",
+    "actual": "4件が仕様ID別テスト詳細へ正式割当として出力され、未割当にならない"
+  },
+  {
+    "testId": "REPORT_SPEC012",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "不足仕様追加テストを仕様ID別に集計する",
+    "specScope": "out_of_scope",
+    "outOfScopeReason": "Spec report generator self-test, outside attendance E001-E020 behavior specs",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_counts_remaining_attendance_gap_tests",
+    "input": "E003/E013/E014/E019 required kinds with ATT_SVC007 and ATT_SVC023-026",
+    "expected": "All four specs are complete and no missing kind gaps remain",
+    "actual": "All four specs are complete and no missing kind gaps remain"
+  },
+  {
+    "testId": "REPORT_SPEC013",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "VBA対応処理とFrontend Backend担当別の仕様対応表を出力する",
+    "specScope": "out_of_scope",
+    "outOfScopeReason": "仕様レポート生成ロジックの自己テストであり勤怠仕様の対象外",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_outputs_vba_traceability_by_frontend_backend_target",
+    "input": "vba_process、frontend_required、backend_requiredを持つ仕様",
+    "expected": "仕様別対応表にVBA対応処理、FrontendテストID/結果、Backend対象外、状態を出力する",
+    "actual": "仕様別対応表にVBA対応処理、FrontendテストID/結果、Backend対象外、状態を出力する"
+  },
+  {
+    "testId": "REPORT_SPEC014",
+    "type": "Backend",
+    "screenName": "Excelレポート",
+    "testName": "仕様管理対象外metadataの文中仕様IDを正式割当として抽出しない",
+    "specScope": "out_of_scope",
+    "outOfScopeReason": "仕様レポート生成ロジックの自己テストであり勤怠仕様の対象外",
+    "nodeid": "backend/tests/test_spec_test_report.py::test_spec_report_does_not_extract_spec_id_from_out_of_scope_metadata_text",
+    "input": "specScope=out_of_scope、testName/inputにE001を含む",
+    "expected": "文中のE001を正式仕様IDとして集計せず、仕様管理対象外に分類する",
+    "actual": "文中のE001を正式仕様IDとして集計せず、仕様管理対象外に分類する"
+  }
+]

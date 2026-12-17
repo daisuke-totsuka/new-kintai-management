@@ -79,4 +79,35 @@
     "expected": "USERのログインレスポンスにrole_idを含める",
     "actual": "USERのログインレスポンスにrole_idを含める"
   }
+,
+  {
+    "testId": "AUTH009",
+    "type": "Backend",
+    "screenName": "ログイン",
+    "testName": "アクセストークンCookieなしの認証確認は401を返す",
+    "nodeid": "backend/tests/test_auth_me.py::test_auth_me_returns_401_without_cookie",
+    "input": "access_token Cookieなし",
+    "expected": "HTTP 401とauthenticated=falseを返す",
+    "actual": "HTTP 401とauthenticated=falseを返す"
+  },
+  {
+    "testId": "AUTH010",
+    "type": "Backend",
+    "screenName": "ログイン",
+    "testName": "不正JWTの認証確認は401を返す",
+    "nodeid": "backend/tests/test_auth_me.py::test_auth_me_returns_401_for_invalid_jwt",
+    "input": "access_token=not-a-jwt",
+    "expected": "HTTP 401とauthenticated=falseを返す",
+    "actual": "HTTP 401とauthenticated=falseを返す"
+  },
+  {
+    "testId": "AUTH011",
+    "type": "Backend",
+    "screenName": "ログイン",
+    "testName": "期限切れJWTの認証確認は401を返す",
+    "nodeid": "backend/tests/test_auth_me.py::test_auth_me_returns_401_for_expired_jwt",
+    "input": "期限切れJWTのaccess_token",
+    "expected": "HTTP 401とauthenticated=falseを返す",
+    "actual": "HTTP 401とauthenticated=falseを返す"
+  }
 ]

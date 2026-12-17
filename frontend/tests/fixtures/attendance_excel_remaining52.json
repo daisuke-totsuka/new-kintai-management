@@ -1,0 +1,662 @@
+{
+  "E009-FE-P-001": {
+    "title": "52件 Excel E009-FE-P-001",
+    "layer": "FE",
+    "spec": "E009",
+    "mode": "matrix_submit",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E009-FE-P-002": {
+    "title": "52件 Excel E009-FE-P-002",
+    "layer": "FE",
+    "spec": "E009",
+    "mode": "matrix_submit",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 1,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [
+      [
+        "E009",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E009-FE-P-003": {
+    "title": "52件 Excel E009-FE-P-003",
+    "layer": "FE",
+    "spec": "E009",
+    "mode": "matrix_submit",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 2,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [
+      [
+        "E009",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E009-FE-P-004": {
+    "title": "52件 Excel E009-FE-P-004",
+    "layer": "FE",
+    "spec": "E009",
+    "mode": "matrix_submit",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 3,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [
+      [
+        "E009",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E009-FE-S-001": {
+    "title": "52件 Excel E009-FE-S-001",
+    "layer": "FE",
+    "spec": "E009",
+    "mode": "matrix_save",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 0,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E009-FE-S-002": {
+    "title": "52件 Excel E009-FE-S-002",
+    "layer": "FE",
+    "spec": "E009",
+    "mode": "matrix_save",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 1,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [
+      [
+        "E009",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E009-FE-S-003": {
+    "title": "52件 Excel E009-FE-S-003",
+    "layer": "FE",
+    "spec": "E009",
+    "mode": "matrix_save",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 2,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [
+      [
+        "E009",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E009-FE-S-004": {
+    "title": "52件 Excel E009-FE-S-004",
+    "layer": "FE",
+    "spec": "E009",
+    "mode": "matrix_save",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 3,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [
+      [
+        "E009",
+        "error",
+        "workTypeCode",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E011-FE-P-015": {
+    "title": "52件 Excel E011-FE-P-015",
+    "layer": "FE",
+    "spec": "E011",
+    "mode": "matrix_submit",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "",
+        "breakMinutes": "60",
+        "workTypeCode": "休出",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "holidayFlag": 1,
+        "weekHolidayFlag": true,
+        "actualWorkMinutes": null
+      }
+    ],
+    "targets": [
+      [
+        "E007",
+        "error",
+        "endTime",
+        1
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E003-IT-S-002": {
+    "title": "52件 Excel E003-IT-S-002",
+    "layer": "IT",
+    "spec": "E003",
+    "mode": "remaining_warning_save",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "17:05",
+        "breakMinutes": "60",
+        "workTypeCode": "ｼﾌﾄ",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "WARNING_15_MINUTES",
+        "warning",
+        "actualWorkMinutes",
+        1
+      ]
+    ],
+    "seed": "normal",
+    "expectedActualWorkMinutes": 425
+  },
+  "W01-IT-S-002": {
+    "title": "52件 Excel W01-IT-S-002",
+    "layer": "IT",
+    "spec": "W01",
+    "mode": "remaining_partial_save",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発・更新予定",
+        "lateEarlyMinutes": ""
+      },
+      {
+        "attendanceDay": 2,
+        "startTime": "09:",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": ""
+      },
+      {
+        "attendanceDay": 3,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E008",
+        "error",
+        "startTime",
+        2
+      ],
+      [
+        "FORMAT_TIME",
+        "error",
+        "startTime",
+        2
+      ]
+    ],
+    "seed": "normal"
+  },
+  "E003-IT-P-002": {
+    "title": "52件 Excel E003-IT-P-002",
+    "layer": "IT",
+    "spec": "E003",
+    "mode": "remaining_warning_submit",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "17:05",
+        "breakMinutes": "60",
+        "workTypeCode": "ｼﾌﾄ",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "WARNING_15_MINUTES",
+        "warning",
+        "actualWorkMinutes",
+        1
+      ]
+    ],
+    "seed": "normal",
+    "expectedActualWorkMinutes": 425
+  },
+  "W01-IT-P-002": {
+    "title": "52件 Excel W01-IT-P-002",
+    "layer": "IT",
+    "spec": "W01",
+    "mode": "remaining_partial_submit",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発・更新予定",
+        "lateEarlyMinutes": ""
+      },
+      {
+        "attendanceDay": 2,
+        "startTime": "09:",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "欠勤",
+        "workDescription": "",
+        "lateEarlyMinutes": ""
+      },
+      {
+        "attendanceDay": 3,
+        "startTime": "",
+        "endTime": "",
+        "breakMinutes": "",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E008",
+        "error",
+        "startTime",
+        2
+      ],
+      [
+        "FORMAT_TIME",
+        "error",
+        "startTime",
+        2
+      ]
+    ],
+    "seed": "normal"
+  },
+  "E007-IT-P-001": {
+    "title": "52件 Excel E007-IT-P-001",
+    "layer": "IT",
+    "spec": "E007",
+    "mode": "reject_submit",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E007",
+        "error",
+        "endTime",
+        1
+      ]
+    ],
+    "seed": "normal",
+    "expectedActualWorkMinutes": null
+  },
+  "E016-IT-S-001": {
+    "title": "52件 Excel E016-IT-S-001",
+    "layer": "IT",
+    "spec": "E016",
+    "mode": "remaining_draft_reload",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:30",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "遅刻",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E016",
+        "error",
+        "lateEarlyMinutes",
+        1
+      ]
+    ],
+    "seed": "normal"
+  },
+  "E016-IT-S-002": {
+    "title": "52件 Excel E016-IT-S-002",
+    "layer": "IT",
+    "spec": "E016",
+    "mode": "remaining_draft_reload",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "17:30",
+        "breakMinutes": "60",
+        "workTypeCode": "早退",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E016",
+        "error",
+        "lateEarlyMinutes",
+        1
+      ]
+    ],
+    "seed": "normal"
+  },
+  "E017-IT-S-002": {
+    "title": "52件 Excel E017-IT-S-002",
+    "layer": "IT",
+    "spec": "E017",
+    "mode": "remaining_draft_reload",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "55",
+        "workTypeCode": "振休",
+        "workDescription": "振替",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "WARNING_15_MINUTES",
+        "warning",
+        "actualWorkMinutes",
+        1
+      ],
+      [
+        "E017",
+        "warning",
+        "breakMinutes",
+        1
+      ]
+    ],
+    "seed": "normal"
+  },
+  "X12-FE-001": {
+    "title": "52件 Excel X12-FE-001",
+    "layer": "FE",
+    "spec": "X12",
+    "mode": "remaining_midnight_display",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "midnightMinutes": 360
+      }
+    ],
+    "targets": [],
+    "completionLabel": "完了*"
+  },
+  "X22-FE-001": {
+    "title": "52件 Excel X22-FE-001",
+    "layer": "FE",
+    "spec": "X22",
+    "mode": "remaining_work_types_reopen",
+    "year": 2026,
+    "month": 10,
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": []
+  }
+}

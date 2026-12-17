@@ -1,0 +1,160 @@
+{
+  "E017-FE-P-033": {
+    "year": 2026,
+    "month": 10,
+    "title": "勤務実績 Excel照合 E017-FE-P-033",
+    "layer": "FE",
+    "spec": "E017",
+    "mode": "warning_presentation",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:05",
+        "breakMinutes": "30",
+        "workTypeCode": "振休",
+        "workDescription": "開発",
+        "lateEarlyMinutes": "",
+        "actualWorkMinutes": 515,
+        "holidayFlag": 0,
+        "weekHolidayFlag": true
+      }
+    ],
+    "targets": [
+      [
+        "E017",
+        "warning",
+        "breakMinutes",
+        1
+      ],
+      [
+        "E017",
+        "warning",
+        "breakMinutes",
+        1
+      ]
+    ]
+  },
+  "E017-IT-P-002": {
+    "year": 2026,
+    "month": 10,
+    "title": "勤務実績 Excel照合 E017-IT-P-002",
+    "layer": "IT",
+    "spec": "E017",
+    "mode": "submit_warning_confirmation",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "55",
+        "workTypeCode": "振休",
+        "workDescription": "振替",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E017",
+        "warning",
+        "breakMinutes",
+        1
+      ]
+    ],
+    "seed": "approved"
+  },
+  "WSV-IT-S-003": {
+    "year": 2026,
+    "month": 10,
+    "title": "勤務実績 Excel照合 WSV-IT-S-003",
+    "layer": "IT",
+    "spec": "WSV",
+    "mode": "save_then_submit_warning",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "17:30",
+        "breakMinutes": "60",
+        "workTypeCode": "振休",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [
+      [
+        "E014",
+        "warning",
+        "actualWorkMinutes",
+        1
+      ]
+    ],
+    "seed": "normal"
+  },
+  "X15-FE-001": {
+    "year": 2026,
+    "month": 10,
+    "title": "勤務実績 Excel照合 X15-FE-001",
+    "layer": "FE",
+    "spec": "X15",
+    "mode": "completion_label",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [],
+    "completionLabel": "完了",
+    "completionTotalMinutes": 12295
+  },
+  "X15-FE-002": {
+    "year": 2026,
+    "month": 10,
+    "title": "勤務実績 Excel照合 X15-FE-002",
+    "layer": "FE",
+    "spec": "X15",
+    "mode": "completion_label",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [],
+    "completionLabel": "完了",
+    "completionTotalMinutes": 12300
+  },
+  "X15-FE-003": {
+    "year": 2026,
+    "month": 10,
+    "title": "勤務実績 Excel照合 X15-FE-003",
+    "layer": "FE",
+    "spec": "X15",
+    "mode": "completion_label",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ],
+    "targets": [],
+    "completionLabel": "完了*",
+    "completionTotalMinutes": 12305
+  }
+}

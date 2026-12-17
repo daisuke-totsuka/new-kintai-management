@@ -4,7 +4,12 @@ from uuid import uuid4
 from repositories.attendance_repository import AttendanceRepository
 from repositories.user_repository import UserRepository
 from services.attendance_aggregation_service import AttendanceAggregationService
-from services.attendance_validation_service import AttendanceValidationService, normalize_input_row
+from services.attendance_validation_service import (
+    AttendanceValidationService,
+    is_partial_time,
+    normalize_input_row,
+    valid_attendance_date,
+)
 from services.holiday_service import HolidayCalendarService
 from services.midnight_work_service import MidnightWorkService
 from services.work_time_calculation_service import WorkTimeCalculationService
@@ -17,6 +22,7 @@ FIELD_RESPONSE_NAMES = {
     "start_time": "startTime",
     "end_time": "endTime",
     "break_minutes": "breakMinutes",
+    "break_intervals": "breakIntervals",
     "actual_work_minutes": "actualWorkMinutes",
     "work_type_code": "workTypeCode",
     "work_description": "workDescription",
@@ -26,7 +32,6 @@ FIELD_RESPONSE_NAMES = {
     "normal_work_time": "normalWorkTime",
 }
 
-FIELD_STORAGE_NAMES = {value: key for key, value in FIELD_RESPONSE_NAMES.items()}
 MAX_AUDIT_ID_LENGTH = 20
 SYSTEM_OPERATOR_ID = "SYSTEM"
 NORMAL_WORK_TIME_OVERLAP_MESSAGE = "通常勤務時間の適用期間が既存の設定と重複しています。期間を確認してください。"
@@ -50,14 +55,13 @@ class AttendanceMonthlyService:
         normal_work_time = self._normal_work_time(user_id)
         rows = self._rows_for_response(header, target_year, target_month)
         summary = self._summary(header, rows)
-        validation_results = self._validation_results(header)
         return {
             "success": True,
             "header": self._header_for_response(user_id, target_year, target_month, header),
             "normalWorkTime": [self._normal_for_response(item) for item in normal_work_time],
             "rows": [self._row_for_response(row) for row in rows],
             "summary": summary,
-            "validationResults": [self._validation_for_response(item) for item in validation_results],
+            "validationResults": [],
         }
 
     def save_monthly(self, data):
@@ -65,15 +69,33 @@ class AttendanceMonthlyService:
         changed_rows = data.get("changedRows")
         if changed_rows is None:
             return {"error": "changedRows is required"}, 400
-        if not isinstance(changed_rows, list):
+        if not isinstance(changed_rows, list) or any(not isinstance(row, dict) for row in changed_rows):
             return {"error": "changedRows is invalid"}, 400
 
         work_type_codes = self._active_work_type_codes()
-        save_errors = self.validation.validate_save(raw_target_year, raw_target_month, changed_rows, work_type_codes)
-        if save_errors:
-            errors = [self._validation_for_response(item) for item in save_errors]
+        save_format_errors = self.validation.validate_save(
+            raw_target_year,
+            raw_target_month,
+            changed_rows,
+            work_type_codes,
+            enforce_date_binding=True,
+        )
+        if save_format_errors:
+            split_starts = [row for row in changed_rows if is_partial_time(normalize_input_row(row)["start_time"])]
+            save_format_errors = self.validation.validate_e008(split_starts) + save_format_errors
+            errors = [self._validation_for_response(item) for item in save_format_errors]
             return {"success": False, "errors": errors, "validationResults": errors}, 400
         target_year, target_month = self.holidays.validate_year_month(raw_target_year, raw_target_month)
+        valid_days = {
+            item["attendance_day"]
+            for item in self.holidays.days_for_month(target_year, target_month)
+        }
+        changed_rows = [
+            raw
+            for raw in changed_rows
+            if normalize_input_row(raw).get("attendance_day") in valid_days
+            and valid_attendance_date(raw, target_year, target_month, bound=True)
+        ]
 
         header = self.repo.find_header(user_id, target_year, target_month)
         conflict = self._conflict_response(header, data.get("baseUpdatedAt"), changed_rows, user_id, target_year, target_month)
@@ -83,21 +105,56 @@ class AttendanceMonthlyService:
         if header and header.get("status") != "draft":
             return {"error": "この状態では保存できません。"}, 409
 
+        validation_rows = {
+            row["attendance_day"]: row for row in self._rows_for_response(header, target_year, target_month)
+        }
+        changed_days = {}
+        for raw in changed_rows:
+            row = normalize_input_row(raw)
+            day = row["attendance_day"]
+            row["holiday_flag"] = validation_rows[day]["holiday_flag"]
+            row["day_of_week"] = validation_rows[day]["day_of_week"]
+            row["week_holiday_flag"] = None
+            validation_rows[day] = row
+            changed_days[day] = None
+
+        business_results, calculated_rows = self.validation.validate_save_business(
+            validation_rows.values(),
+            self._normal_work_time(user_id),
+            work_type_codes,
+            check_days=changed_days,
+        )
+        calculated_by_day = {row["attendance_day"]: row for row in calculated_rows}
+        validation_results = [
+            self._validation_for_response(item)
+            for item in business_results
+        ]
+        if validation_results and data.get("confirmBusinessErrors") is not True:
+            return {
+                "success": False,
+                "confirmationRequired": True,
+                "errors": [
+                    item
+                    for item in validation_results
+                    if item.get("severity") == "error"
+                ],
+                "validationResults": validation_results,
+            }, 409
+
         if not header:
             header = self.repo.create_header(self._new_header(user_id, target_year, target_month, operator_id))
 
         header_id = header["id"]
         now = self._now()
-        for raw in changed_rows:
-            row = normalize_input_row(raw)
-            row["holiday_flag"] = self._holiday_flag(target_year, target_month, row["attendance_day"])
-            row["day_of_week"] = self._day_of_week(target_year, target_month, row["attendance_day"])
+        for day in changed_days:
+            row = validation_rows[day]
 
             if self._is_delete_row(row):
                 self.repo.delete_daily_record(header_id, row["attendance_day"])
                 continue
 
             current = self.repo.find_daily_record(header_id, row["attendance_day"])
+            row = calculated_by_day[day]
             if current:
                 record = self._record_for_storage(header_id, row, now, operator_id, create=False)
                 self.repo.update_daily_record(current["id"], record)
@@ -113,7 +170,13 @@ class AttendanceMonthlyService:
         rows = self._rows_for_response(updated_header, target_year, target_month)
         summary = self.aggregation.aggregate(rows)
         self.repo.replace_summary(header_id, summary)
-        return self.get_monthly(user_id, target_year, target_month), 200
+        body = self.get_monthly(user_id, target_year, target_month)
+        if validation_results:
+            body["validationResults"] = _dedupe_validation_results([
+                *body.get("validationResults", []),
+                *validation_results,
+            ])
+        return body, 200
 
     def validate_monthly(self, data):
         body, status = self._run_validation(data, mutate_status=True, submit=False)
@@ -136,17 +199,33 @@ class AttendanceMonthlyService:
             "updated_at": self._now(),
             "updated_by": operator_id,
         })
-        self.repo.replace_validation_results(header["id"], [])
         return self.get_monthly(user_id, target_year, target_month), 200
 
     def list_work_types(self):
         rows = self._active_work_types()
-        rows = sorted(rows, key=lambda row: str(row.get("work_type_code") or ""))
+        rows = sorted(rows, key=lambda row: (
+            int(row.get("sort_order") or 0),
+            str(_work_type_code(row) or ""),
+        ))
         return {"success": True, "workTypes": [self._work_type_for_response(row) for row in rows]}
 
     def list_holidays(self, target_year, target_month):
         target_year, target_month = self._validate_target_year_month_or_raise(target_year, target_month)
         return {"success": True, "holidays": self.holidays.days_for_month(target_year, target_month)}
+
+    def list_holiday_settings(self, target_year):
+        target_year = _parse_int(target_year)
+        if target_year is None or target_year < 1 or target_year > 3000:
+            return {"error": "targetYear is invalid"}, 400
+        return {"success": True, "holidays": self.holidays.holidays_for_year(target_year)}, 200
+
+    def save_holiday_setting(self, data):
+        body, status = self.holidays.save_holiday(data)
+        return body, status
+
+    def delete_holiday_setting(self, holiday_date):
+        body, status = self.holidays.delete_holiday(holiday_date)
+        return body, status
 
     def get_normal_work_time(self, user_id):
         return {"success": True, "normalWorkTime": [self._normal_for_response(item) for item in self._normal_work_time(user_id)]}
@@ -234,25 +313,47 @@ class AttendanceMonthlyService:
         target_year, target_month = self.holidays.validate_year_month(raw_target_year, raw_target_month)
 
         header = self.repo.find_header(user_id, target_year, target_month)
-        changed_rows = data.get("changedRows") if isinstance(data.get("changedRows"), list) else []
+        changed_rows = data.get("changedRows", [])
+        if not isinstance(changed_rows, list) or any(not isinstance(row, dict) for row in changed_rows):
+            return {"error": "changedRows is invalid"}, 400
         conflict = self._conflict_response(header, data.get("baseUpdatedAt"), changed_rows, user_id, target_year, target_month)
         if conflict:
             return conflict, 409
 
-        if not header:
-            header = self.repo.create_header(self._new_header(user_id, target_year, target_month, operator_id))
-
-        if submit and header.get("status") not in {"draft", "validated"}:
+        if submit and header and header.get("status") not in {"draft", "validated"}:
             return {"error": "この状態では提出できません。"}, 409
 
-        rows = self._rows_for_response(header, target_year, target_month)
         normal = self._normal_work_time(user_id)
+        if submit and changed_rows:
+            # Inspect uncommitted input for errors, but only saved rows can advance
+            # the workflow. Incomplete time strings never reach the repository.
+            pending = []
+            for raw in changed_rows:
+                day = normalize_input_row(raw)["attendance_day"]
+                row = dict(raw)
+                row["week_holiday_flag"] = None
+                if valid_attendance_date(raw, target_year, target_month, bound=True):
+                    row["holiday_flag"] = self._holiday_flag(target_year, target_month, day)
+                    row["day_of_week"] = self._day_of_week(target_year, target_month, day)
+                pending.append(row)
+            results, _ = self.validation.validate_submit(
+                target_year, target_month, pending, normal, self._active_work_type_codes(),
+                normal_field_errors=True, context_rows=self._rows_for_response(header, target_year, target_month),
+            )
+            if any(item["severity"] == "error" for item in results):
+                observed = [self._validation_for_response(item) for item in results]
+                return {"success": False, "validationResults": observed,
+                        "errors": [item for item in observed if item["severity"] == "error"]}, 400
+            return {"error": "変更内容を保存してから提出してください。"}, 409
+
+        rows = self._rows_for_response(header, target_year, target_month)
         validation_results, calculated_rows = self.validation.validate_submit(
             target_year,
             target_month,
             rows,
             normal,
             self._active_work_type_codes(),
+            normal_field_errors=submit,
         )
         summary = self.aggregation.aggregate(calculated_rows)
         errors = [item for item in validation_results if item["severity"] == "error"]
@@ -260,18 +361,33 @@ class AttendanceMonthlyService:
         completion_label = self._completion_label(errors, warnings, summary, calculated_rows)
         now = self._now()
 
+        if errors:
+            body = self.get_monthly(user_id, target_year, target_month)
+            body["header"]["completionLabel"] = completion_label
+            body["validationResults"] = [self._validation_for_response(item) for item in validation_results]
+            body["errors"] = [item for item in body["validationResults"] if item.get("severity") == "error"]
+            body["success"] = False
+            return body, 400
+
+        if submit and _has_submission_warnings(warnings) and data.get("confirmWarnings") is not True:
+            return {
+                "success": False,
+                "submissionConfirmationRequired": True,
+                "validationResults": [self._validation_for_response(item) for item in warnings],
+            }, 409
+
+        if not header:
+            header = self.repo.create_header(self._new_header(user_id, target_year, target_month, operator_id))
+
         for row in calculated_rows:
             if row.get("id"):
                 self.repo.update_daily_record(row["id"], self._record_for_storage(header["id"], row, now, operator_id, create=False))
 
         self.repo.replace_summary(header["id"], summary)
-        self.repo.replace_validation_results(header["id"], [self._validation_for_storage(item) for item in validation_results])
-
         header_update = {}
-        if len(errors) == 0:
-            header_update["updated_at"] = now
-            header_update["updated_by"] = operator_id
-        if mutate_status and len(errors) == 0:
+        header_update["updated_at"] = now
+        header_update["updated_by"] = operator_id
+        if mutate_status:
             header_update["status"] = "submitted" if submit else "validated"
 
         self.repo.update_header(header["id"], header_update)
@@ -279,8 +395,8 @@ class AttendanceMonthlyService:
         body["header"]["completionLabel"] = completion_label
         body["validationResults"] = [self._validation_for_response(item) for item in validation_results]
         body["errors"] = [item for item in body["validationResults"] if item.get("severity") == "error"]
-        body["success"] = len(errors) == 0
-        return body, 200 if len(errors) == 0 else 400
+        body["success"] = True
+        return body, 200
 
     def _payload_identity(self, data):
         user_id, target_year, target_month, operator_id = self._payload_identity_raw(data)
@@ -347,11 +463,6 @@ class AttendanceMonthlyService:
             if summary:
                 return self._summary_for_response(summary)
         return self._summary_for_response(self.aggregation.aggregate(rows))
-
-    def _validation_results(self, header):
-        if not header or not header.get("id"):
-            return []
-        return self.repo.find_validation_results(header["id"])
 
     def _normal_work_time(self, user_id):
         rows = self.repo.find_normal_work_time_settings(user_id)
@@ -465,19 +576,18 @@ class AttendanceMonthlyService:
 
     def _record_for_storage(self, header_id, row, now, operator_id, create=False):
         operator_id = _validate_audit_id(operator_id, "operator_id")
-        actual = self.work_time.actual_work_minutes(row.get("start_time"), row.get("end_time"), row.get("break_minutes"))
-        midnight = self.midnight.calculate_midnight_minutes(row.get("start_time"), row.get("end_time"), row.get("break_minutes")) if actual is not None else 0
         record = {
             "monthly_header_id": header_id,
             "attendance_day": int(row.get("attendance_day")),
             "start_time": row.get("start_time"),
             "end_time": row.get("end_time"),
             "break_minutes": int(row["break_minutes"]) if row.get("break_minutes") not in (None, "") else None,
-            "actual_work_minutes": actual,
+            "break_intervals": _break_intervals_for_storage(row.get("break_intervals")),
+            "actual_work_minutes": row.get("actual_work_minutes"),
             "work_type_code": row.get("work_type_code") or None,
             "work_description": row.get("work_description") or None,
             "late_early_minutes": float(row["late_early_minutes"]) if row.get("late_early_minutes") not in (None, "") else None,
-            "midnight_minutes": midnight,
+            "midnight_minutes": row.get("midnight_minutes"),
             "updated_at": now,
             "updated_by": operator_id,
         }
@@ -488,10 +598,11 @@ class AttendanceMonthlyService:
         return record
 
     def _is_delete_row(self, row):
-        return all(row.get(field) in (None, "") for field in (
+        return all(_is_empty_input(row.get(field)) for field in (
             "start_time",
             "end_time",
             "break_minutes",
+            "break_intervals",
             "work_type_code",
             "work_description",
             "late_early_minutes",
@@ -544,11 +655,12 @@ class AttendanceMonthlyService:
             "startTime": _time_text(row.get("start_time")),
             "endTime": _time_text(row.get("end_time")),
             "breakMinutes": _optional_text(row.get("break_minutes")),
+            "breakIntervals": _break_intervals_for_response(row.get("break_intervals")),
             "actualWorkMinutes": row.get("actual_work_minutes"),
             "workTypeCode": row.get("work_type_code") or "",
             "workDescription": row.get("work_description") or "",
             "lateEarlyMinutes": _optional_text(row.get("late_early_minutes")),
-            "midnightMinutes": row.get("midnight_minutes") or 0,
+            "midnightMinutes": row.get("midnight_minutes"),
             "warningFlag": bool(row.get("warning_flag")),
         }
 
@@ -577,17 +689,6 @@ class AttendanceMonthlyService:
             "message": result.get("message"),
         }
 
-    def _validation_for_storage(self, result):
-        field = result.get("field")
-        return {
-            "attendance_day": result.get("attendance_day"),
-            "field": FIELD_STORAGE_NAMES.get(field, field),
-            "code": result.get("code"),
-            "severity": result.get("severity"),
-            "message": result.get("message"),
-            "created_at": self._now(),
-        }
-
     def _normal_for_response(self, row):
         return {
             "id": row.get("id"),
@@ -602,8 +703,8 @@ class AttendanceMonthlyService:
 
     def _work_type_for_response(self, row):
         return {
-            "code": row.get("work_type_code"),
-            "displayName": row.get("work_type_name"),
+            "code": _work_type_code(row),
+            "displayName": _work_type_display_name(row),
         }
 
     def _active_work_types(self):
@@ -614,8 +715,8 @@ class AttendanceMonthlyService:
             value
             for row in self._active_work_types()
             for value in (
-                str(row.get("work_type_code") or "").strip(),
-                str(row.get("work_type_name") or "").strip(),
+                str(_work_type_code(row) or "").strip(),
+                str(_work_type_display_name(row) or "").strip(),
             )
             if value
         }
@@ -637,17 +738,26 @@ class AttendanceMonthlyService:
     def _completion_label(self, errors, warnings, summary, rows):
         if errors:
             return None
-        if any(item["code"] == "E014" for item in warnings):
+        if _has_submission_warnings(warnings):
             return "警告"
-        if summary.get("midnight_minutes", 0) > 0:
+        if any(row.get("midnight_minutes") is not None for row in rows) or summary.get("midnight_minutes", 0) != 0:
             return "完了*"
-        weekday_count = len([row for row in rows if int(row.get("holiday_flag") or 0) == 0])
-        if summary.get("total_actual_work_minutes", 0) > weekday_count * 480 + 45:
+        # VBA colors flags 1–3 red, then counts every non-red slot in A7:A37.
+        workday = 31 - sum(self.holidays.is_holiday(row) for row in rows)
+        if summary.get("total_actual_work_minutes", 0) > workday * 480 + 45 * 60:
             return "完了*"
         return "完了"
 
     def _now(self):
         return datetime.now(timezone.utc).isoformat()
+
+
+def _has_submission_warnings(warnings):
+    return any(
+        item["code"] == "E014"
+        or (item["code"] == "E017" and item["field"] == "break_minutes")
+        for item in warnings
+    )
 
 
 def _time_text(value):
@@ -695,6 +805,7 @@ def _conflict_cells(latest_rows, changed_rows):
         "start_time": "startTime",
         "end_time": "endTime",
         "break_minutes": "breakMinutes",
+        "break_intervals": "breakIntervals",
         "work_type_code": "workTypeCode",
         "work_description": "workDescription",
         "late_early_minutes": "lateEarlyMinutes",
@@ -723,11 +834,77 @@ def _conflict_value(value):
     return str(value)
 
 
+def _dedupe_validation_results(results):
+    seen = set()
+    deduped = []
+    for result in results:
+        key = (
+            result.get("code"),
+            result.get("severity", "error"),
+            result.get("attendanceDay"),
+            result.get("field"),
+            result.get("message"),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(result)
+    return deduped
+
+
+def _is_empty_input(value):
+    return value in (None, "") or value == []
+
+
+def _break_intervals_for_storage(value):
+    if not isinstance(value, list):
+        return []
+    intervals = []
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        start = item.get("start_time", item.get("startTime"))
+        end = item.get("end_time", item.get("endTime"))
+        if start in (None, "") or end in (None, ""):
+            continue
+        intervals.append({
+            "start_time": str(start).strip(),
+            "end_time": str(end).strip(),
+        })
+    return intervals
+
+
+def _break_intervals_for_response(value):
+    if not isinstance(value, list):
+        return []
+    intervals = []
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        start = item.get("start_time", item.get("startTime"))
+        end = item.get("end_time", item.get("endTime"))
+        if start in (None, "") or end in (None, ""):
+            continue
+        intervals.append({
+            "startTime": _time_text(start),
+            "endTime": _time_text(end),
+        })
+    return intervals
+
+
 def _is_active(row):
     value = row.get("is_active")
     if value is None:
         value = row.get("isActive")
     return value is not False
+
+
+def _work_type_code(row):
+    return row.get("code") or row.get("work_type_code")
+
+
+def _work_type_display_name(row):
+    return row.get("display_name") or row.get("work_type_name")
 
 
 def _parse_int(value):

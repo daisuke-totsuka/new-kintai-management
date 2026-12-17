@@ -91,7 +91,7 @@
 ## E001〜E020
 
 - 勤務実績の業務エラーはE001〜E020単位でテスト観点を作る。
-- `docs/attendance_error_codes.md` を正とし、未確定のE012は残課題として扱う。
+- `docs/attendance_error_codes.md` を正とし、Webで廃止済みのE012は仕様カバレッジの完了/一部不足/未テスト判定対象外として扱う。
 - Frontendは表示、セル強調、エラー一覧、スクロールを確認する。
 - Backendは検出条件、field、message、保存可否、提出可否を確認する。
 - エラーコード追加または仕様変更時はmetadataとExcel期待結果を更新する。

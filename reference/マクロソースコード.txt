@@ -1,0 +1,2247 @@
+'
+' ボタン土日設定_Click マクロ
+'
+Sub set_calendar()
+  Sheets(データ).Visible = True
+  Worksheets(データ).Unprotect (roumu20050101zyu)
+  Worksheets(データ).Select
+  d = 0                                                  '設定日
+  j = 0                                                  '設定月
+  K = 0                                                  '祝日サーチ用
+  M = 0                                                  '設定日が日曜の場合、翌日を設定
+  P = 0                                                  'ハッピーマンデー用カウンタ
+  Q = 0                                                  'ハッピーマンデー
+  'Add Start 2008.7.29 入力年チェック追加
+  '年のチェック
+  Dim entryYear As Integer
+  Dim entryMonth As Integer
+  
+  '入力年の数値チェック
+  If Not IsNumeric(Worksheets(データ).Cells(2, 3)) Then
+        Sheets(データ).Visible = False
+        Worksheets(入力説明書).Select
+        Y = MsgBox(MsgNoE019 & Chr(13) & Chr(10) _
+        & Wk_Day & 祝日表の入力年が不正です。 _
+        , vbOKOnly, 入力不正エラー)
+        GoTo Err_End
+  End If
+  entryYear = Worksheets(データ).Cells(2, 3)
+  '入力年の範囲チェック
+  If entryYear  1 _
+    Or entryYear  3000 Then
+        Sheets(データ).Visible = False
+        Worksheets(入力説明書).Select
+        Y = MsgBox(MsgNoE019 & Chr(13) & Chr(10) _
+        & Wk_Day & 祝日表の入力年が不正です。 _
+        , vbOKOnly, 入力不正エラー)
+        GoTo Err_End
+  End If
+  '入力月の数値チェック
+  If Not IsNumeric(Worksheets(データ).Cells(2, 4)) Then
+        Sheets(データ).Visible = False
+        Worksheets(入力説明書).Select
+        Y = MsgBox(MsgNoE020 & Chr(13) & Chr(10) _
+        & Wk_Day & 祝日表の入力月が不正です。 _
+        , vbOKOnly, 入力不正エラー)
+        GoTo Err_End
+  End If
+  entryMonth = Worksheets(データ).Cells(2, 4)
+  If entryMonth  1 _
+    Or entryMonth  12 Then
+        Sheets(データ).Visible = False
+        Worksheets(入力説明書).Select
+        Y = MsgBox(MsgNoE020 & Chr(13) & Chr(10) _
+        & Wk_Day & 祝日表の入力月が不正です。 _
+        , vbOKOnly, 入力不正エラー)
+        GoTo Err_End
+  End If
+  'Add End 2008.7.29 入力年チェック追加
+  'ハッピーマンデー用フラグ設定
+  Select Case Worksheets(データ).Cells(2, 4)
+    Case 1, 10
+        N = 2
+    Case 7, 9
+        N = 3
+    Case Else
+        N = 0
+  End Select
+  '土曜日、日曜日の判定
+  For i = 2 To 32
+    Cells(i, 7) = 0
+    If Worksheets(データ).Cells(i, 6) = 土曜 Then
+      Worksheets(データ).Cells(i, 7) = 1
+    End If
+    If Worksheets(データ).Cells(i, 6) = 日曜 Then
+      Worksheets(データ).Cells(i, 7) = 2
+    End If
+    'ハッピーマンデーの日付を取得
+    If N = 2 Or N = 3 Then
+        If Worksheets(データ).Cells(i, 6) = 月曜 Then
+            P = P + 1
+            If P = N Then
+                Q = i - 1
+            End If
+        End If
+    End If
+  Next
+  '祝日の判定
+  For i = 2 To 32
+    d = i - 1
+    L = 0
+    '各月固定の休日を判定し当日が固定休日の場合、L=1とする。
+    j = Worksheets(データ).Cells(2, 4) + 7
+    For K = 3 To 5
+      If Worksheets(データ).Cells(K, j) = d Then
+         L = 1
+      End If
+    Next
+    'ハッピーマンデーの判定
+    If L = 0 And d = Q Then
+        L = 1
+    End If
+    '変動する祝日の判定
+    If L = 0 Then
+       j = Worksheets(データ).Cells(2, 4)
+       For K = 5 To 26
+         If Worksheets(祝日表).Cells(K, j) = d Then
+            L = 1
+         End If
+       Next
+    End If
+    '祝日の設定を当日とするか振替休日とするかを判定する。
+    If L = 1 Then
+       If Worksheets(データ).Cells(i, 7) = 0 Then
+          Worksheets(データ).Cells(i, 7) = 3
+       End If
+       If Worksheets(データ).Cells(i, 7) = 2 Then
+          M = i + 1
+          If M = 31 Then
+             If Worksheets(データ).Cells(M, 5)   Then
+                Worksheets(データ).Cells(M, 7) = 3
+             End If
+          End If
+       End If
+    End If
+  Next
+  Worksheets(勤務実績（月間）).Unprotect (roumu20050101zyu)
+  Worksheets(勤務実績（月間）).Select
+  '入力エリアロックの解除
+  Cells(3, 17) = 
+  'START add 休日出勤欄、欠勤日数欄、有給日数欄の初期化
+  Worksheets(勤務実績（月間）).Cells(38, 12) = 0 ' 休日出勤欄
+  Worksheets(勤務実績（月間）).Cells(38, 16) = 0 ' 欠勤日数欄
+  Worksheets(勤務実績（月間）).Cells(39, 16) = 0 ' 有給日数欄
+  'END add 休日出勤欄、欠勤日数欄、有給日数欄の初期化
+
+  Worksheets(勤務実績（月間）).Cells(38, 4) = 0 ' 総勤務日数欄
+  Worksheets(勤務実績（月間）).Cells(38, 8) = 0 ' 通常出勤欄
+
+
+  'START add 2011.06.30 勤務区分のリスト設定
+  '※入力チェック後に勤務区分が変更可能になってしまう事象（office2000のみ）への対応
+  Call KinmuKubunListSet
+  'END add 2011.06.30 勤務区分のリスト設定
+
+  Range(Cells(7, 3), Cells(37, 7)).Select
+  Selection.Locked = False
+  Range(Cells(7, 10), Cells(37, 17)).Select
+  Selection.Locked = False
+  Range(Cells(43, 1), Cells(44, 7)).Select
+  Selection.Locked = False
+  Range(Cells(7, 1), Cells(37, 2)).Select
+  Selection.Font.ColorIndex = 1
+  '休日の平日化判定
+  For i = 2 To 32
+    d = i - 1
+    L = 0
+    j = Worksheets(データ).Cells(2, 4)
+    'For K = 35 To 38
+    For K = 35 To 56
+      If Worksheets(祝日表).Cells(K, j) = d Then
+         L = 1
+      End If
+    Next
+    If L = 1 Then
+       Worksheets(データ).Cells(i, 7) = 4
+    End If
+  Next
+  '休日の色設定
+  j = 0
+  For i = 2 To 32
+    j = i + 5
+    If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+        Worksheets(勤務実績（月間）).Select
+        Range(Cells(j, 1), Cells(j, 2)).Select
+        Selection.Font.ColorIndex = 3
+    End If
+  Next
+Err_End
+  Worksheets(データ).Protect Password=roumu20050101zyu
+  Worksheets(勤務実績（月間）).Protect Password=roumu20050101zyu
+  Sheets(データ).Visible = False
+End Sub
+
+'
+' 入力ロック解除
+'
+Sub set_unlock()
+  Worksheets(勤務実績（月間）).Unprotect (roumu20050101zyu)
+  Worksheets(勤務実績（月間）).Select
+  '入力エリアロックの解除
+  Cells(3, 17) = 
+  Range(Cells(7, 3), Cells(37, 7)).Select
+  Selection.Locked = False
+  Range(Cells(7, 10), Cells(37, 17)).Select
+  Selection.Locked = False
+  Range(Cells(43, 1), Cells(44, 7)).Select
+  Selection.Locked = False
+
+  'START add 2011.06.30 勤務区分のリスト設定
+  '※入力チェック後に勤務区分が変更可能になってしまう事象（office2000のみ）への対応
+  Call KinmuKubunListSet
+  'END add 2011.06.30 勤務区分のリスト設定
+
+  Worksheets(勤務実績（月間）).Cells(3, 20) = 
+  'START add 休日出勤欄、欠勤日数欄、有給日数欄の初期化
+  Worksheets(勤務実績（月間）).Cells(38, 12) = 0 ' 休日出勤欄
+  Worksheets(勤務実績（月間）).Cells(38, 16) = 0 ' 欠勤日数欄
+  Worksheets(勤務実績（月間）).Cells(39, 16) = 0 ' 有給日数欄
+  'END add 休日出勤欄、欠勤日数欄、有給日数欄の初期化
+  
+  Worksheets(勤務実績（月間）).Cells(38, 4) = 0 ' 総勤務日数欄
+  Worksheets(勤務実績（月間）).Cells(38, 8) = 0 ' 通常出勤欄
+  
+  
+  Worksheets(勤務実績（月間）).Protect Password=roumu20050101zyu
+  
+Worksheets(勤務実績（月間）).Select
+Range(Q3).Activate
+
+End Sub
+'
+' ボタン休日出勤設定_Click マクロ
+'
+Sub check_input()
+  On Error GoTo Err_End
+  Dim Wk_Kyujitu As Integer                         '休日出勤カウント
+  Dim Wk_Kekkin As Integer                          '欠勤日数カウント
+  Dim Wk_Yuukyuu As Double                          '有給日数カウント
+  Dim Wk_Tikoku_H As Integer                        '遅刻（時）
+  Dim Wk_Tikoku_M As Integer                        '遅刻（分）
+  Dim Wk_Day As Integer                             'チェック日付ワーク
+  Dim Wk_BSH As Integer                             '基準始業時間＿時
+  Dim Wk_BSM As Integer                             '基準始業時間＿分
+  Dim Wk_BEH As Integer                             '基準終業時間＿時
+  Dim Wk_BEM As Integer                             '基準終業時間＿分
+  Dim Wk_HH As Integer                              '半休時間＿時
+  Dim Wk_HM As Integer                              '半休時間＿分
+  Dim Wk_BR As Integer                              '基準時間＿休憩時間
+  Dim Wk_BR2 As Integer                             '基準時間＿休憩（８超）
+  Dim Wk_BR3 As Integer                             '基準時間＿休憩（１２超）
+  Dim Wk_BW0 As Integer                             '基準実働時間（分）
+  Dim Wk_BW1 As Integer                             '基準実働時間（分）１
+  Dim Wk_BW2 As Integer                             '基準実働時間（分）２
+  Dim Wk_Jikan As Integer                           '実働時間計算用ワーク
+  Dim Wk_A As Integer                               '遅刻計算用ワーク
+  Dim Wk_Dble As Double                             '遅刻計算用ワーク
+  Dim Wk_H As Integer                               '時間計算用ワーク
+  Dim Wk_M As Integer                               '時間計算用ワーク
+  Dim Wk_chk As Boolean
+  Dim Wk_Yasumi As Boolean                          '休日出勤チェック用
+  Dim Wk_Keikoku As Boolean                         '振休の警告有無確認用（過去の振休が清算された時点で削除する）
+  i = 0                                             'カウンターのリセット
+  j = 0                                             '月報シートの処理行
+  Wk_Day = 0
+  Wk_Kyujitu = 0
+  Wk_Kekkin = 0
+  Wk_Yuukyuu = 0
+  Wk_BSH = 0
+  Wk_BSM = 0
+  Wk_BEH = 0
+  Wk_BEM = 0
+  Wk_HSH = 0
+  Wk_HH = 0
+  Wk_HM = 0
+  Wk_BR = 0
+  Wk_BW0 = 360
+  Wk_BW1 = 480
+  Wk_BW2 = 720
+  Wk_Yasumi = True
+  Wk_Keikoku = False                                '振休仮対応
+  Worksheets(データ).Unprotect (roumu20050101zyu)
+  Worksheets(勤務実績（月間）).Unprotect (roumu20050101zyu)
+  Worksheets(勤務実績（月間）).Cells(3, 17) =       '入力完了のクリア
+  Worksheets(勤務実績（月間）).Cells(40, 1) = ★    'エラーフラグのセット
+  Worksheets(勤務実績（月間）).Cells(3, 20) = 
+  
+  
+  ThisWorkbook.Activate
+  
+  '★↓↓↓★
+  Dim str_MidNightFlg As String
+  
+  
+  '深夜勤務対応
+  Dim col_MidNight As Integer
+  Dim col_MidNight_2 As Integer
+  
+  col_MidNight = 18
+  col_MidNight_2 = 19
+  
+  'クリア
+  For i = 7 To 37
+    Worksheets(勤務実績（月間）).Cells(i, col_MidNight) = 
+    Worksheets(勤務実績（月間）).Cells(i, col_MidNight_2) = 
+  Next
+  
+    
+  '★↑↑↑★
+
+  
+  
+'基準時間入力のチェック
+  If Worksheets(勤務実績（月間）).Cells(43, 3) =  _
+  Or Worksheets(勤務実績（月間）).Cells(43, 4) =  _
+  Or Worksheets(勤務実績（月間）).Cells(43, 5) =  _
+  Or Worksheets(勤務実績（月間）).Cells(43, 6) =  _
+  Or Worksheets(勤務実績（月間）).Cells(43, 7) =  Then
+    Y = MsgBox(MsgNoE001 & Chr(13) & Chr(10) _
+    & 基本時間の入力がありません。 & Chr(13) & Chr(10) & 修正してください。 _
+    & Chr(13) & Chr(10) & 処理を中止します。, vbOKOnly, 初期設定エラー)
+    GoTo Err_End
+  Else
+    Wk_BSH = Worksheets(勤務実績（月間）).Cells(43, 3)
+    Wk_BSM = Worksheets(勤務実績（月間）).Cells(43, 4)
+    Wk_BEH = Worksheets(勤務実績（月間）).Cells(43, 5)
+    Wk_BEM = Worksheets(勤務実績（月間）).Cells(43, 6)
+    Wk_HH = Worksheets(勤務実績（月間）).Cells(43, 3) + 4
+    Wk_HM = Worksheets(勤務実績（月間）).Cells(43, 4)
+    If Wk_BSH  12 And Wk_HH  12 Then
+        Wk_HM = Wk_HM + Worksheets(勤務実績（月間）).Cells(43, 7)
+        If Wk_HM = 60 Then
+            Wk_HM = Wk_HM - 60
+            Wk_HH = Wk_HH + 1
+        End If
+    End If
+    Wk_BR = Worksheets(勤務実績（月間）).Cells(43, 7)
+    Wk_BR2 = Wk_BR + 30
+    Wk_BR3 = Wk_BR + 60
+  End If
+  If Worksheets(勤務実績（月間）).Cells(44, 1)   Then
+    If Worksheets(勤務実績（月間）).Cells(44, 3) =  _
+    Or Worksheets(勤務実績（月間）).Cells(44, 4) =  _
+    Or Worksheets(勤務実績（月間）).Cells(44, 5) =  _
+    Or Worksheets(勤務実績（月間）).Cells(44, 6) =  _
+    Or Worksheets(勤務実績（月間）).Cells(44, 7) =  Then
+        Y = MsgBox(MsgNoE001 & Chr(13) & Chr(10) _
+        & 基本時間の入力がありません。 & Chr(13) & Chr(10) & 修正してください。 _
+        & Chr(13) & Chr(10) & 処理を中止します。, vbOKOnly, 初期設定エラー)
+        GoTo Err_End
+    End If
+  End If
+  
+  
+  For i = 2 To 32
+    j = i + 5
+    Wk_Day = i - 1
+    If Worksheets(勤務実績（月間）).Cells(44, 1) = Wk_Day Then
+        Wk_BSH = Worksheets(勤務実績（月間）).Cells(44, 3)
+        Wk_BSM = Worksheets(勤務実績（月間）).Cells(44, 4)
+        Wk_BEH = Worksheets(勤務実績（月間）).Cells(44, 5)
+        Wk_BEM = Worksheets(勤務実績（月間）).Cells(44, 6)
+        Wk_HH = Worksheets(勤務実績（月間）).Cells(43, 3) + 4
+        Wk_HM = Worksheets(勤務実績（月間）).Cells(44, 4)
+        If Wk_BSH  12 And Wk_HH  12 Then
+            Wk_HM = Wk_HM + Worksheets(勤務実績（月間）).Cells(44, 7)
+            If Wk_HM = 60 Then
+                Wk_HM = Wk_HM - 60
+                Wk_HH = Wk_HH + 1
+            End If
+        End If
+        Wk_BR = Worksheets(勤務実績（月間）).Cells(44, 7)
+        Wk_BR2 = Wk_BR + 30
+        Wk_BR3 = Wk_BR + 60
+    End If
+    '範囲外入力のチェック
+    Wk_chk = IsDate(Worksheets(勤務実績（月間）).Cells(j, 1))
+    If Wk_chk = False Then
+        If Worksheets(勤務実績（月間）).Cells(j, 3)   _
+        Or Worksheets(勤務実績（月間）).Cells(j, 4)   _
+        Or Worksheets(勤務実績（月間）).Cells(j, 5)   _
+        Or Worksheets(勤務実績（月間）).Cells(j, 6)   _
+        Or Worksheets(勤務実績（月間）).Cells(j, 7)   _
+        Or Worksheets(勤務実績（月間）).Cells(j, 10)   _
+        Or Worksheets(勤務実績（月間）).Cells(j, 11)   _
+        Or Worksheets(勤務実績（月間）).Cells(j, 17)   Then
+            Y = MsgBox(MsgNoE002 & Chr(13) & Chr(10) _
+            & 範囲外の入力があります。 _
+            & Chr(13) & Chr(10) & 修正してください。 & Chr(13) & Chr(10) _
+            & 処理を中止します。, vbOKOnly, 初期設定エラー)
+            GoTo Err_End
+        End If
+        GoTo LooP_Next
+    End If
+    '5分単位の入力チェック
+    If Worksheets(勤務実績（月間）).Cells(j, 9)   Then
+        Z = Worksheets(勤務実績（月間）).Cells(j, 9) Mod 5
+        If Z  0 Then
+            Y = MsgBox(MsgNoE003 & Chr(13) & Chr(10) _
+            & Wk_Day & 日の実働時間が5分単位になっていません。 _
+            & Chr(13) & Chr(10) & 修正してください。 & Chr(13) & Chr(10) _
+            & 処理を中断します。, vbOKOnly, 時間入力エラー)
+            GoTo Err_End
+        End If
+        Z = Worksheets(勤務実績（月間）).Cells(j, 9) Mod 15
+        If Z  0 Then
+            Worksheets(勤務実績（月間）).Cells(3, 20) = ☆
+        End If
+    End If
+    '勤務区分別の入力チェック
+    Select Case Worksheets(勤務実績（月間）).Cells(j, 10)
+        Case 　　,          '空白の場合
+            If Worksheets(勤務実績（月間）).Cells(j, 3)   Then
+                '休日の判定
+                Select Case Worksheets(データ).Cells(i, 7)
+                    Case 0          '平日の場合
+                        '作業内容の未入力チェック
+                        If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                            Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                            & Wk_Day & 日の作業内容が未入力です。 _
+                            , vbOKOnly, 入力不正エラー)
+                            GoTo Err_End
+                        End If
+                        '始業時間のチェック
+                        If Worksheets(勤務実績（月間）).Cells(j, 3)  Wk_BSH _
+                        Or Worksheets(勤務実績（月間）).Cells(j, 4)  Wk_BSM Then
+                            Y = MsgBox(MsgNoE004 & Chr(13) & Chr(10) _
+                            & Wk_Day & 日の始業時間が一致しません。 _
+                            , vbOKOnly, 入力不正エラー)
+                            GoTo Err_End
+                        End If
+                        '終業時間のチェック
+                        If Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+                        Or (Worksheets(勤務実績（月間）).Cells(j, 5) = Wk_BEH _
+                        And Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM) Then
+                            '深夜勤務チェック
+                            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) _
+                            Or (Worksheets(勤務実績（月間）).Cells(j, 3) = Worksheets(勤務実績（月間）).Cells(j, 5) _
+                            And Worksheets(勤務実績（月間）).Cells(j, 4)  Worksheets(勤務実績（月間）).Cells(j, 6)) Then
+                                Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+                                & Wk_Day & 日の終業時間が一致しません。 _
+                                , vbOKOnly, 入力不正エラー)
+                                GoTo Err_End
+                            End If
+                        End If
+                    Case 1, 3       '土曜、祝日の場合
+                        '作業内容の未入力チェック
+                        If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                            Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                            & Wk_Day & 日の作業内容が未入力です。 _
+                            , vbOKOnly, 入力不正エラー)
+                            GoTo Err_End
+                        End If
+                        '勤務時間が6時間未満の場合、休日出勤フラグをOFFにする。
+                        If Worksheets(勤務実績（月間）).Cells(j, 8)  6 Then
+                            Wk_Yasumi = False
+                        End If
+                    Case 2          '日曜の場合
+                        '作業内容の未入力チェック
+                        If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                            Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                            & Wk_Day & 日の作業内容が未入力です。 _
+                            , vbOKOnly, 入力不正エラー)
+                            GoTo Err_End
+                        End If
+                        '休日出勤のチェック
+                        If Worksheets(勤務実績（月間）).Cells(j, 8) = 6 _
+                        And Wk_Yasumi = True Then
+                            Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                            & Wk_Day & 日は休日です。 _
+                            , vbOKOnly, 入力不正エラー)
+                            GoTo Err_End
+                        End If
+                End Select
+                '休憩時間のチェック
+                Wk_Jikan = 0
+                If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                    Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+                Else            '日付またがりの場合
+                    Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+                End If
+                If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                    Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+                Else
+                    Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+                End If
+                If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                    If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                        Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                        & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                        , vbOKOnly, 入力不正エラー)
+                        GoTo Err_End
+                    End If
+                End If
+                Wk_Jikan = Wk_Jikan - Wk_BR
+                If Wk_BW1  Wk_Jikan _
+                And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                    If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                        Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                        & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                        , vbOKOnly, 入力不正エラー)
+                        GoTo Err_End
+                    End If
+                ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                    If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                        Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                        & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                        , vbOKOnly, 入力不正エラー)
+                        GoTo Err_End
+                    End If
+                End If
+'Mod Start 2008.7.29 終業時刻未入力不可対応
+            If Worksheets(勤務実績（月間）).Cells(j, 5) =  Then
+                If Worksheets(データ).Cells(i, 7) = 0 Then
+                    Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の勤務時間が未入力です。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+'Mod End 2008.7.29 終業時刻未入力不可対応
+            Else        '出勤していない場合
+                If Worksheets(データ).Cells(i, 7) = 0 Then
+                    Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の勤務時間が未入力です。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                ElseIf Worksheets(データ).Cells(i, 7) = 1 Or Worksheets(データ).Cells(i, 7) = 3 Then
+                    Wk_Yasumi = False
+                End If
+            End If
+        Case 休出             '休日出勤の場合
+            '休日のチェック
+            If Worksheets(データ).Cells(i, 7)  2 Or Wk_Yasumi = False Then
+                Y = MsgBox(MsgNoE011 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日出勤の条件を満たしていません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3) =  Then
+                Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の勤務時間が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業内容入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '休日出勤のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 8)  6 Then
+                Y = MsgBox(MsgNoE011 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日出勤の条件を満たしていません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '休憩時間のチェック
+            Wk_Jikan = 0
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+            Else            '日付またがりの場合
+                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+            End If
+            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+            Else
+                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+            End If
+            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            Wk_Jikan = Wk_Jikan - Wk_BR
+            If Wk_BW1  Wk_Jikan _
+            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            Wk_Kyujitu = Wk_Kyujitu + 1
+        Case 有休              '有休の場合
+            '平日のチェック
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            'START mod 有休運用変更対応
+            '出勤時間の入力チェック
+            'If Worksheets(勤務実績（月間）).Cells(J, 3)   Then
+            '    Y = MsgBox(MsgNoE009 & Chr(13) & Chr(10) _
+            '    & Wk_Day & 日の有休・特休で作業時間が入力されています _
+            '    , vbOKOnly, 入力不正エラー)
+            '    GoTo Err_End
+            'End If
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3) =  Then
+                Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の勤務時間が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '始業時間のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Wk_BSH _
+            Or Worksheets(勤務実績（月間）).Cells(j, 4)  Wk_BSM Then
+                Y = MsgBox(MsgNoE004 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の始業時間が一致しません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '終業時間のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+            Or Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+            Or (Worksheets(勤務実績（月間）).Cells(j, 5) = Wk_BEH _
+            And (Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM) _
+                    Or (Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM)) Then
+                Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の終業時間が一致しません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '休憩時間のチェック
+            Wk_Jikan = 0
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+            Else            '日付またがりの場合
+                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+            End If
+            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+            Else
+                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+            End If
+            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            Wk_Jikan = Wk_Jikan - Wk_BR
+            If Wk_BW1  Wk_Jikan _
+            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            'END mod 有休運用変更対応
+            Wk_Yuukyuu = Wk_Yuukyuu + 1
+        Case 前休             '午前半休の場合
+            '平日のチェック
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            'START mod 午前半休運用変更対応
+            '始業時間のチェック
+            'If Worksheets(勤務実績（月間）).Cells(J, 3)  Wk_HH _
+            'Or Worksheets(勤務実績（月間）).Cells(J, 4)  Wk_HM Then
+            '    Y = MsgBox(MsgNoE004 & Chr(13) & Chr(10) _
+            '    & Wk_Day & 日の始業時間が一致しません。 _
+            '    , vbOKOnly, 入力不正エラー)
+            '    GoTo Err_End
+            'End If
+            '作業内容の未入力チェック
+            'If Worksheets(勤務実績（月間）).Cells(J, 11) =  Then
+            '    Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+            '    & Wk_Day & 日の作業内容が未入力です。 _
+            '    , vbOKOnly, 入力不正エラー)
+            '    GoTo Err_End
+            'End If
+            '終業時間のチェック
+            'If Worksheets(勤務実績（月間）).Cells(J, 5)  Wk_BEH _
+            'Or (Worksheets(勤務実績（月間）).Cells(J, 5) = Wk_BEH _
+            'And Worksheets(勤務実績（月間）).Cells(J, 6)  Wk_BEM) Then
+                '深夜勤務チェック
+            '    If Worksheets(勤務実績（月間）).Cells(J, 3)  Worksheets(勤務実績（月間）).Cells(J, 5) _
+            '    Or (Worksheets(勤務実績（月間）).Cells(J, 3) = Worksheets(勤務実績（月間）).Cells(J, 5) _
+            '    And Worksheets(勤務実績（月間）).Cells(J, 4)  Worksheets(勤務実績（月間）).Cells(J, 6)) Then
+            '        Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+            '        & Wk_Day & 日の終業時間が一致しません。 _
+            '        , vbOKOnly, 入力不正エラー)
+            '        GoTo Err_End
+            '    End If
+            'End If
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3) =  Then
+                Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の勤務時間が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '始業時間のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Wk_BSH _
+            Or Worksheets(勤務実績（月間）).Cells(j, 4)  Wk_BSM Then
+                Y = MsgBox(MsgNoE004 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の始業時間が一致しません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '終業時間のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+            Or (Worksheets(勤務実績（月間）).Cells(j, 5) = Wk_BEH _
+            And Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM) Then
+               '深夜勤務チェック
+                If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) _
+                Or (Worksheets(勤務実績（月間）).Cells(j, 3) = Worksheets(勤務実績（月間）).Cells(j, 5) _
+                And Worksheets(勤務実績（月間）).Cells(j, 4)  Worksheets(勤務実績（月間）).Cells(j, 6)) Then
+                    Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の終業時間が一致しません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            '作業内容の未入力チェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '休憩時間のチェック
+            Wk_Jikan = 0
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+            Else            '日付またがりの場合
+                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+            End If
+            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+            Else
+                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+            End If
+            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            Wk_Jikan = Wk_Jikan - Wk_BR
+            If Wk_BW1  Wk_Jikan _
+            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            'END mod 午前半休運用変更対応
+            Wk_Yuukyuu = Wk_Yuukyuu + 0.5
+        Case 後休             '午後半休の場合
+            '平日のチェック
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            'START mod by 午後半休運用変更対応
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3) =  Then
+                Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の勤務時間が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '始業時間のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Wk_BSH _
+            Or Worksheets(勤務実績（月間）).Cells(j, 4)  Wk_BSM Then
+                Y = MsgBox(MsgNoE004 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の始業時間が一致しません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業内容の未入力チェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '終業時間のチェック
+            'If Worksheets(勤務実績（月間）).Cells(J, 5)  Wk_HH _
+            'Or Worksheets(勤務実績（月間）).Cells(J, 6)  Wk_HM Then
+            '    Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+            '    & Wk_Day & 日の終業時間が一致しません。 _
+            '    , vbOKOnly, 入力不正エラー)
+            '    GoTo Err_End
+            'End If
+            '終業時間のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+            Or Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+            Or (Worksheets(勤務実績（月間）).Cells(j, 5) = Wk_BEH _
+            And (Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM) _
+                    Or (Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM)) Then
+                Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の終業時間が一致しません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業内容の未入力チェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '休憩時間のチェック
+            Wk_Jikan = 0
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+            Else            '日付またがりの場合
+                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+            End If
+            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+            Else
+                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+            End If
+            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            Wk_Jikan = Wk_Jikan - Wk_BR
+            If Wk_BW1  Wk_Jikan _
+            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            'END mod 午後半休運用変更対応
+            Wk_Yuukyuu = Wk_Yuukyuu + 0.5
+        Case 特休              '特休の場合
+            '平日のチェック
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            'START mod 特休運用変更対応
+            '出勤時間の入力チェック
+            'If Worksheets(勤務実績（月間）).Cells(J, 3)   Then
+            '    Y = MsgBox(MsgNoE009 & Chr(13) & Chr(10) _
+            '    & Wk_Day & 日の有休・特休で作業時間が入力されています _
+            '    , vbOKOnly, 入力不正エラー)
+            '    GoTo Err_End
+            'End If
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3) =  Then
+                Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の勤務時間が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '始業時間のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Wk_BSH _
+            Or Worksheets(勤務実績（月間）).Cells(j, 4)  Wk_BSM Then
+                Y = MsgBox(MsgNoE004 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の始業時間が一致しません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '終業時間のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+            Or Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+            Or (Worksheets(勤務実績（月間）).Cells(j, 5) = Wk_BEH _
+            And (Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM) _
+                    Or (Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM)) Then
+                Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の終業時間が一致しません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '休憩時間のチェック
+            Wk_Jikan = 0
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+            Else            '日付またがりの場合
+                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+            End If
+            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+            Else
+                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+            End If
+            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            Wk_Jikan = Wk_Jikan - Wk_BR
+            If Wk_BW1  Wk_Jikan _
+            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            'END mod 特休運用変更対応
+        Case 振休             '振休の場合
+            '平日のチェック
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業内容入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3) =  Then
+                Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の勤務時間が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '過去の振休清算後8時間未満は全てエラーに変更する。
+            If Worksheets(勤務実績（月間）).Cells(j, 8)  6 Then
+                Y = MsgBox(MsgNoE013 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の勤務時間が6時間未満です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            ElseIf Worksheets(勤務実績（月間）).Cells(j, 8)  8 Then
+                Y = MsgBox(MsgNoE014 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の勤務時間が8時間未満です。 _
+                , vbOKOnly, 入力不正エラー)
+'                GoTo Err_End
+                Wk_Keikoku = True
+            End If
+            '休憩時間のチェック  (過去の振休を清算した時点で警告をエラーに変更する）
+            Wk_Jikan = 0
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+            Else            '午後出勤の場合
+                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+            End If
+            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+            Else
+                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+            End If
+            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                    Y = MsgBox(MsgNoE017 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+'                    GoTo Err_End
+                    Wk_Keikoku = True
+                End If
+            End If
+            Wk_Jikan = Wk_Jikan - Wk_BR
+            If Wk_BW1  Wk_Jikan _
+            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                    Y = MsgBox(MsgNoE017 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+'                    GoTo Err_End
+                    Wk_Keikoku = True
+                End If
+            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                    Y = MsgBox(MsgNoE017 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+'                    GoTo Err_End
+                    Wk_Keikoku = True
+                End If
+            End If
+        Case 振予             '振休予定の場合
+            '休日のチェック
+            If Worksheets(データ).Cells(i, 7)  1 Or Worksheets(データ).Cells(i, 7)  3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日ではありません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業内容入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3)   Then
+                Y = MsgBox(MsgNoE008 & Chr(13) & Chr(10) _
+                & Wk_Day & 日に勤務時間が入力されてます。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '土曜日、祝日の場合、休日出勤フラグを更新する。
+            If Worksheets(データ).Cells(i, 7) = 1 Or Worksheets(データ).Cells(i, 7) = 3 Then
+                Wk_Yasumi = False
+            End If
+        Case 欠勤             '欠勤の場合
+            '平日のチェック
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE009 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3)   Then
+                Y = MsgBox(MsgNoE008 & Chr(13) & Chr(10) _
+                & Wk_Day & 日に勤務時間が入力されてます。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            Wk_Kekkin = Wk_Kekkin + 1
+        Case 遅刻, 早退     '遅刻・早退の場合
+            Wk_A = 0
+            Wk_H = 0
+            Wk_M = 0
+            Wk_Dble = 0
+            Wk_Tikoku_H = 0
+            Wk_Tikoku_M = 0
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業内容の未入力チェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3) =  Then
+                Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の勤務時間が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '遅刻早退時間の入力チェック
+            If Worksheets(勤務実績（月間）).Cells(j, 17) =  Then
+                Y = MsgBox(MsgNoE016 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の遅刻早退時間が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            Wk_A = Int(Worksheets(勤務実績（月間）).Cells(j, 17)  10)
+            Wk_H = Wk_A Mod 5
+            Wk_Dble = Wk_A  10
+            If Wk_H  0 _
+            Or Wk_Dble  Worksheets(勤務実績（月間）).Cells(j, 17) Then
+                Y = MsgBox(MsgNoE017 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の遅刻早退時間が30分単位になっていません。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            Wk_H = 0
+            '遅刻早退時間の分離
+            Wk_H = Int(Worksheets(勤務実績（月間）).Cells(j, 17))
+            If Wk_H = Worksheets(勤務実績（月間）).Cells(j, 17) Then
+                Wk_M = 0
+            Else
+                Wk_M = 30
+            End If
+            '遅刻早退個別のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 10) = 遅刻 Then
+                '遅刻を考慮した始業時間の算出
+                Wk_Tikoku_H = Worksheets(勤務実績（月間）).Cells(j, 3) - Wk_H
+                If Wk_M = 0 Then
+                    Wk_Tikoku_M = Worksheets(勤務実績（月間）).Cells(j, 4)
+                Else
+                    If Worksheets(勤務実績（月間）).Cells(j, 4) = Wk_M Then
+                        Wk_Tikoku_M = Worksheets(勤務実績（月間）).Cells(j, 4) - Wk_M
+                    Else
+                        Wk_Tikoku_M = Worksheets(勤務実績（月間）).Cells(j, 4) - Wk_M + 60
+                        Wk_Tikoku_H = Wk_Tikoku_H - 1
+                    End If
+                End If
+                '始業時間のチェック
+                If Wk_Tikoku_H  Wk_BSH _
+                Or (Wk_Tikoku_H = Wk_BSH _
+                And Wk_Tikoku_M  Wk_BSM) Then
+                    Y = MsgBox(MsgNoE004 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の始業時間が一致しません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+                '終業時間のチェック
+                If Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+                Or (Worksheets(勤務実績（月間）).Cells(j, 5) = Wk_BEH _
+                And Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM) Then
+                    '深夜勤務チェック
+                    If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) _
+                    Or (Worksheets(勤務実績（月間）).Cells(j, 3) = Worksheets(勤務実績（月間）).Cells(j, 5) _
+                    And Worksheets(勤務実績（月間）).Cells(j, 4)  Worksheets(勤務実績（月間）).Cells(j, 6)) Then
+                        Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+                        & Wk_Day & 日の終業時間が一致しません。 _
+                        , vbOKOnly, 入力不正エラー)
+                        GoTo Err_End
+                    End If
+                End If
+            Else
+                '早退を考慮した終業時間の算出
+                Wk_Tikoku_H = Worksheets(勤務実績（月間）).Cells(j, 5) + Wk_H
+                Wk_Tikoku_M = Worksheets(勤務実績（月間）).Cells(j, 6) + Wk_M
+                If Worksheets(勤務実績（月間）).Cells(j, 7) =  _
+                Or Worksheets(勤務実績（月間）).Cells(j, 7) = 0 Then
+                    Wk_Tikoku_H = Wk_Tikoku_H + 1
+                End If
+                If Wk_Tikoku_M = 60 Then
+                    Wk_Tikoku_H = Wk_Tikoku_H + 1
+                    Wk_Tikoku_M = Wk_Tikoku_M - 60
+                End If
+                '始業時間のチェック
+                If Worksheets(勤務実績（月間）).Cells(j, 3)  Wk_BSH _
+                Or Worksheets(勤務実績（月間）).Cells(j, 4)  Wk_BSM Then
+                    Y = MsgBox(MsgNoE004 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の始業時間が一致しません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+                '終業時間のチェック
+                If Wk_Tikoku_H  Wk_BEH _
+                Or (Wk_Tikoku_H = Wk_BEH _
+                And Wk_Tikoku_M  Wk_BEM) Then
+                    Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の終業時間が一致しません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            '休憩時間のチェック
+            Wk_Jikan = 0
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+            Else            '日付またがりの場合
+                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+            End If
+            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+            Else
+                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+            End If
+            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            Wk_Jikan = Wk_Jikan - Wk_BR
+            If Wk_BW1  Wk_Jikan _
+            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+        Case 遅延             '交通機関遅延の場合
+            '作業内容の未入力チェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '平日のチェック
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '終業時間のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+            Or (Worksheets(勤務実績（月間）).Cells(j, 5) = Wk_BEH _
+            And Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM) Then
+                '深夜勤務チェック
+                If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) _
+                Or (Worksheets(勤務実績（月間）).Cells(j, 3) = Worksheets(勤務実績（月間）).Cells(j, 5) _
+                And Worksheets(勤務実績（月間）).Cells(j, 4)  Worksheets(勤務実績（月間）).Cells(j, 6)) Then
+                    Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の終業時間が一致しません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            '休憩時間のチェック
+            Wk_Jikan = 0
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+            Else            '日付またがりの場合
+                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+            End If
+            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+            Else
+                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+            End If
+            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            Wk_Jikan = Wk_Jikan - Wk_BR
+            If Wk_BW1  Wk_Jikan _
+            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+        Case ｼﾌﾄ              'シフト勤務の場合
+            '作業内容の未入力チェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '平日のチェック
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            '休憩時間のチェック
+            Wk_Jikan = 0
+            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+            Else            '日付またがりの場合
+                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+            End If
+            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+            Else
+                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+            End If
+            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+            Wk_Jikan = Wk_Jikan - Wk_BR
+            If Wk_BW1  Wk_Jikan _
+            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+                    , vbOKOnly, 入力不正エラー)
+                    GoTo Err_End
+                End If
+            End If
+
+'★
+        Case 休業              '休業の場合
+            
+            '作業内容の未入力チェック
+            If Worksheets(勤務実績（月間）).Cells(j, 11) =  Then
+                Y = MsgBox(MsgNoE006 & Chr(13) & Chr(10) _
+                & Wk_Day & 日の作業内容が未入力です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+        
+            '平日のチェック
+            If Worksheets(データ).Cells(i, 7) = 1 And Worksheets(データ).Cells(i, 7) = 3 Then
+                Y = MsgBox(MsgNoE010 & Chr(13) & Chr(10) _
+                & Wk_Day & 日は休日です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            
+            '作業時間入力のチェック
+            If Worksheets(勤務実績（月間）).Cells(j, 3)   Then
+                Y = MsgBox(MsgNoE008 & Chr(13) & Chr(10) _
+                & Wk_Day & 日に勤務時間が入力されてます。休業の場合は勤務時間は不要です。 _
+                , vbOKOnly, 入力不正エラー)
+                GoTo Err_End
+            End If
+            
+            
+            
+            '出勤時間の入力チェック
+            'If Worksheets(勤務実績（月間）).Cells(J, 3)   Then
+            '    Y = MsgBox(MsgNoE009 & Chr(13) & Chr(10) _
+            '    & Wk_Day & 日の有休・特休で作業時間が入力されています _
+            '    , vbOKOnly, 入力不正エラー)
+            '    GoTo Err_End
+            'End If
+            
+            
+            
+'            '作業時間入力のチェック
+'            If Worksheets(勤務実績（月間）).Cells(j, 3) =  Then
+'                Y = MsgBox(MsgNoE007 & Chr(13) & Chr(10) _
+'                & Wk_Day & 日の勤務時間が未入力です。 _
+'                , vbOKOnly, 入力不正エラー)
+'                GoTo Err_End
+'            End If
+'            '始業時間のチェック
+'            If Worksheets(勤務実績（月間）).Cells(j, 3)  Wk_BSH _
+'            Or Worksheets(勤務実績（月間）).Cells(j, 4)  Wk_BSM Then
+'                Y = MsgBox(MsgNoE004 & Chr(13) & Chr(10) _
+'                & Wk_Day & 日の始業時間が一致しません。 _
+'                , vbOKOnly, 入力不正エラー)
+'                GoTo Err_End
+'            End If
+'            '終業時間のチェック
+'            If Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+'            Or Worksheets(勤務実績（月間）).Cells(j, 5)  Wk_BEH _
+'            Or (Worksheets(勤務実績（月間）).Cells(j, 5) = Wk_BEH _
+'            And (Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM) _
+'                    Or (Worksheets(勤務実績（月間）).Cells(j, 6)  Wk_BEM)) Then
+'                Y = MsgBox(MsgNoE005 & Chr(13) & Chr(10) _
+'                & Wk_Day & 日の終業時間が一致しません。 _
+'                , vbOKOnly, 入力不正エラー)
+'                GoTo Err_End
+'            End If
+'            '休憩時間のチェック
+'            Wk_Jikan = 0
+'            If Worksheets(勤務実績（月間）).Cells(j, 3)  Worksheets(勤務実績（月間）).Cells(j, 5) Then
+'                Wk_Jikan = (Worksheets(勤務実績（月間）).Cells(j, 5) - Worksheets(勤務実績（月間）).Cells(j, 3))  60
+'            Else            '日付またがりの場合
+'                Wk_Jikan = (24 - Worksheets(勤務実績（月間）).Cells(j, 3) + Worksheets(勤務実績（月間）).Cells(j, 5))  60
+'            End If
+'            If Worksheets(勤務実績（月間）).Cells(j, 4) = Worksheets(勤務実績（月間）).Cells(j, 6) Then
+'                Wk_Jikan = Wk_Jikan + Worksheets(勤務実績（月間）).Cells(j, 6) - Worksheets(勤務実績（月間）).Cells(j, 4)
+'            Else
+'                Wk_Jikan = Wk_Jikan - Worksheets(勤務実績（月間）).Cells(j, 4) + Worksheets(勤務実績（月間）).Cells(j, 6)
+'            End If
+'            If Wk_BW0  Wk_Jikan Then                   '基準実働時間（6時間）を超えた場合
+'                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR Then
+'                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+'                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+'                    , vbOKOnly, 入力不正エラー)
+'                    GoTo Err_End
+'                End If
+'            End If
+'            Wk_Jikan = Wk_Jikan - Wk_BR
+'            If Wk_BW1  Wk_Jikan _
+'            And Wk_Jikan = Wk_BW2 Then                 '8時間超12時間以下の場合
+'                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR2 Then
+'                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+'                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+'                    , vbOKOnly, 入力不正エラー)
+'                    GoTo Err_End
+'                End If
+'            ElseIf Wk_BW2  Wk_Jikan Then               '12時間超の場合
+'                If Worksheets(勤務実績（月間）).Cells(j, 7)  Wk_BR3 Then
+'                    Y = MsgBox(MsgNoE015 & Chr(13) & Chr(10) _
+'                    & Wk_Day & 日の休憩時間が基準時間に達していません。 _
+'                    , vbOKOnly, 入力不正エラー)
+'                    GoTo Err_End
+'                End If
+'            End If
+'            'END mod 有休運用変更対応
+'            Wk_Yuukyuu = Wk_Yuukyuu + 1
+
+
+'★
+
+        Case Else               'その他の入力の場合
+            Y = MsgBox(MsgNoE018 & Chr(13) & Chr(10) _
+            & Wk_Day & 日の勤務区分がリストにありません。 _
+            , vbOKOnly, 入力不正エラー)
+            GoTo Err_End
+    End Select
+    
+    '★↓↓↓★
+    '深夜勤務対応
+    With Worksheets(勤務実績（月間）)
+        Dim str_Res As String
+        str_Res = check_midnight_shift(.Cells(j, 3), .Cells(j, 4), .Cells(j, 5), .Cells(j, 6), .Cells(j, 7), _
+                            .Cells(43, 3), .Cells(43, 4), .Cells(43, 5), .Cells(43, 6), .Cells(43, 7), .Cells(43, 1), _
+                            .Cells(44, 3), .Cells(44, 4), .Cells(44, 5), .Cells(44, 6), .Cells(44, 7), .Cells(44, 1), _
+                            .Cells(j, 1), .Cells(j, 8), .Cells(j, 9))
+                            
+        
+        If str_Res   Then
+            '深夜残業判定（あれば〇をつける）
+            Worksheets(勤務実績（月間）).Cells(j, col_MidNight) = ○
+            Worksheets(勤務実績（月間）).Cells(j, col_MidNight_2) = str_Res
+        
+            str_MidNightFlg = 1
+        
+        
+        End If
+
+    
+    End With
+
+'    '★↑↑↑★
+    
+    
+    
+    '日曜の処理終了後、休日出勤フラグをリセットする。
+    If Worksheets(データ).Cells(i, 7) = 2 Then
+        Wk_Yasumi = True
+    End If
+LooP_Next
+  Next
+  
+  '集計結果のセット
+  '休日出勤
+  Worksheets(勤務実績（月間）).Cells(38, 12) = Wk_Kyujitu
+  '欠勤日数
+  Worksheets(勤務実績（月間）).Cells(38, 16) = Wk_Kekkin
+  '有休日数
+  Worksheets(勤務実績（月間）).Cells(39, 16) = Wk_Yuukyuu
+  
+  
+  Dim intTotalCnt As Integer
+  Dim intLoop As Integer
+  
+  '総勤務日数
+  intTotalCnt = 0
+  For intLoop = 7 To 37
+    If Worksheets(勤務実績（月間）).Cells(intLoop, 3)   Or Worksheets(勤務実績（月間）).Cells(intLoop, 10) = 休業 Then
+        intTotalCnt = intTotalCnt + 1
+    End If
+  Next intLoop
+
+  Worksheets(勤務実績（月間）).Cells(38, 4) = intTotalCnt
+  
+  '通常出勤
+  intTotalCnt = 0
+  For intLoop = 7 To 37
+    If Worksheets(勤務実績（月間）).Cells(intLoop, 3)   Then
+        intTotalCnt = intTotalCnt + 1
+    End If
+  Next intLoop
+ 
+  Worksheets(勤務実績（月間）).Cells(38, 8) = intTotalCnt - Wk_Kyujitu
+  
+    
+        
+  '★↓↓↓★
+  If Wk_Keikoku = False Then                    '振休対応後、完了のみにする
+      'Worksheets(勤務実績（月間）).Cells(3, 17) = 完了          '入力完了の設定
+      
+      Dim TotalTime As Double
+      TotalTime = CLng(Worksheets(勤務実績（月間）).Cells(39, 4)) + (CLng(Worksheets(勤務実績（月間）).Cells(39, 6))  60)
+      
+      
+      '平日のカウント(フォントの色で判定)
+      Dim Workday As Integer
+      'Workday = CLng(Worksheets(勤務実績（月間）).Cells(38, 4))
+      
+      Dim intCnt As Integer
+      For intCnt = 7 To 37
+        'Worksheets(勤務実績（月間）).Cells(intCnt, 1).Select
+        'Worksheets(勤務実績（月間）).Cells(intCnt, 1).Font.ColorIndex
+        
+'        If Selection.Font.ColorIndex  3 Then
+        
+        If Worksheets(勤務実績（月間）).Range(A & CStr(intCnt)).Font.ColorIndex  3 Then
+            Workday = Workday + 1
+        End If
+      Next intCnt
+      
+      If str_MidNightFlg   Or TotalTime  (Workday  8) + 45 Then
+      
+         Worksheets(勤務実績（月間）).Cells(3, 17) = 完了 &          '入力完了の設定
+      Else
+         Worksheets(勤務実績（月間）).Cells(3, 17) = 完了 '入力完了の設定
+      End If
+      
+  
+  Else
+      Worksheets(勤務実績（月間）).Cells(3, 17) = 警告
+  End If
+  
+  
+  
+  '★↑↑↑★
+
+
+
+  Worksheets(勤務実績（月間）).Cells(40, 1) =               'エラーフラグの解除
+  '入力エリアのロック
+  Worksheets(勤務実績（月間）).Select
+  Range(Cells(7, 3), Cells(37, 7)).Select
+  Selection.Locked = True
+  Range(Cells(7, 10), Cells(37, 17)).Select
+  Selection.Locked = True
+  Range(Cells(43, 1), Cells(44, 7)).Select
+  Selection.Locked = True
+  
+Err_End
+
+  
+  Worksheets(データ).Protect Password=roumu20050101zyu
+  Worksheets(勤務実績（月間）).Protect Password=roumu20050101zyu
+  
+Worksheets(勤務実績（月間）).Select
+Range(Q3).Activate
+  
+  
+End Sub
+
+'
+' 月報印刷 マクロ
+'
+'
+Sub print_monthly()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Sheets(勤務実績（月間）).Select
+        Range(A1Q44).Select
+        Selection.PrintOut Copies=1
+        Range(A1).Select
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+
+'
+' 月報合計のみ印刷 マクロ
+'
+'
+Sub print_total_only()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Worksheets(勤務実績（月間）).Unprotect (roumu20050101zyu)
+        Sheets(勤務実績（月間）).Select
+        Range(A2Q3).Copy Destination=Range(A46)
+        Range(A38Q39).Copy Destination=Range(A49)
+        Range(A46Q50).Select
+        Selection.PrintOut Copies=1
+        Range(A46Q50).Clear
+        Range(A1).Select
+        Worksheets(勤務実績（月間）).Protect Password=roumu20050101zyu
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+
+'
+' 週報印刷１ マクロ
+'
+'
+Sub print_weekly1()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Sheets(勤務実績（週間）).Select
+        Range(A1Q49).Select
+        Selection.PrintOut Copies=1
+        Range(A1).Select
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+
+'
+' 週報印刷２ マクロ
+'
+'
+Sub print_weekly2()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Sheets(勤務実績（週間）).Select
+        Range(A58Q106).Select
+        Selection.PrintOut Copies=1
+        Range(A58).Select
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+
+'
+' 週報印刷３ マクロ
+'
+'
+Sub print_weekly3()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Sheets(勤務実績（週間）).Select
+        Range(A115Q163).Select
+        Selection.PrintOut Copies=1
+        Range(A115).Select
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+
+'
+' 週報印刷４ マクロ
+'
+'
+Sub print_weekly4()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Sheets(勤務実績（週間）).Select
+        Range(A172Q220).Select
+        Selection.PrintOut Copies=1
+        Range(A172).Select
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+
+'
+' 週報印刷５ マクロ
+'
+'
+Sub print_weekly5()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Sheets(勤務実績（週間）).Select
+        Range(A229Q277).Select
+        Selection.PrintOut Copies=1
+        Range(A229).Select
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+
+'
+' 週報印刷６ マクロ
+'
+'
+Sub print_weekly6()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Sheets(勤務実績（週間）).Select
+        Range(A286Q334).Select
+        Selection.PrintOut Copies=1
+        Range(A286).Select
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+'
+' 交通費印刷 マクロ
+'
+'
+Sub print_carfare()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Sheets(交通費支給明細).Select
+        Range(A1P41).Select
+        Selection.PrintOut Copies=1
+        Range(A1).Select
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+'
+' 交通費合計のみ印刷 マクロ
+'
+'
+Sub print_carfare_only()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        Worksheets(交通費支給明細).Unprotect (roumu20050101zyu)
+        Worksheets(交通費支給明細).Copy After=ActiveWorkbook.Sheets(ActiveSheet.Name)
+        Sheets(ActiveSheet.Name).Name = 印刷用
+        Worksheets(印刷用).Unprotect (roumu20050101zyu)
+        Range(A2P3).Copy Destination=Range(A43)
+        Range(A39P39).Copy Destination=Range(A46)
+        Range(A43P46).Select
+        Selection.PrintOut Copies=1
+        Application.DisplayAlerts = False    '---警告メッセージ非表示
+        Sheets(印刷用).Delete
+        Application.DisplayAlerts = True     '---警告メッセージ表示
+        Sheets(交通費支給明細).Select
+        Range(A1).Select
+        Worksheets(交通費支給明細).Protect Password=roumu20050101zyu
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+End Sub
+'
+' 交通費内訳 マクロ
+'
+'
+Sub set_pass()
+    If ActiveCell.FormulaR1C1 = －－・往復・－－ _
+    Or ActiveCell.FormulaR1C1 = －－・－－・片道 Then
+        ActiveSheet.Unprotect (roumu20050101zyu)
+        ActiveCell.FormulaR1C1 = 定期・－－・－－
+        ActiveSheet.Protect Password=roumu20050101zyu, DrawingObjects=True, Contents=True, Scenarios=True
+    End If
+End Sub
+Sub set_round_trip()
+    If ActiveCell.FormulaR1C1 = 定期・－－・－－ _
+    Or ActiveCell.FormulaR1C1 = －－・－－・片道 Then
+        ActiveSheet.Unprotect (roumu20050101zyu)
+        ActiveCell.FormulaR1C1 = －－・往復・－－
+        ActiveSheet.Protect Password=roumu20050101zyu, DrawingObjects=True, Contents=True, Scenarios=True
+    End If
+End Sub
+Sub set_oneway()
+    If ActiveCell.FormulaR1C1 = 定期・－－・－－ _
+    Or ActiveCell.FormulaR1C1 = －－・往復・－－ Then
+        ActiveSheet.Unprotect (roumu20050101zyu)
+        ActiveCell.FormulaR1C1 = －－・－－・片道
+        ActiveSheet.Protect Password=roumu20050101zyu, DrawingObjects=True, Contents=True, Scenarios=True
+    End If
+End Sub
+Sub print_all()
+    If Worksheets(勤務実績（月間）).Cells(40, 1) =  Then
+        GoSub Print_M
+        If Worksheets(業務請求分明細（1社目）).Cells(30, 10)  0 Then
+            GoSub Print_gyoumu1
+        End If
+        If Worksheets(業務請求分明細（2社目）).Cells(30, 10)  0 Then
+            GoSub Print_gyoumu2
+        End If
+        If Worksheets(業務請求分明細（3社目）).Cells(30, 10)  0 Then
+            GoSub Print_gyoumu3
+        End If
+        If Worksheets(業務請求分明細（4社目）).Cells(30, 10)  0 Then
+            GoSub Print_gyoumu4
+        End If
+        GoSub Print_keihi
+    Else
+        Y = MsgBox(入力エラーがあるため印刷出来ません。, vbOKOnly, 印刷中止)
+    End If
+    GoTo End_Printall
+Print_M
+    Sheets(勤務実績（月間）).Select
+    Range(A1Q44).Select
+    Selection.PrintOut Copies=1
+    Return
+Print_keihi
+    Sheets(交通費支給明細).Select
+    Range(A1P41).Select
+    Selection.PrintOut Copies=1
+    Range(A1).Select
+    Return
+Print_gyoumu1
+    Sheets(業務請求分明細（1社目）).Select
+    Range(A1L41).Select
+    Selection.PrintOut Copies=1
+    Range(A1).Select
+    Return
+Print_gyoumu2
+    Sheets(業務請求分明細（2社目）).Select
+    Range(A1L41).Select
+    Selection.PrintOut Copies=1
+    Range(A1).Select
+    Return
+Print_gyoumu3
+    Sheets(業務請求分明細（3社目）).Select
+    Range(A1L41).Select
+    Selection.PrintOut Copies=1
+    Range(A1).Select
+    Return
+Print_gyoumu4
+    Sheets(業務請求分明細（4社目）).Select
+    Range(A1L41).Select
+    Selection.PrintOut Copies=1
+    Range(A1).Select
+End_Printall
+End Sub
+
+'START add 2011.06.30 勤務区分のリスト設定
+'※入力チェック後に勤務区分が変更可能になってしまう事象（office2000のみ）への対応
+Sub KinmuKubunListSet()
+
+  Worksheets(勤務実績（月間）).Range($J$7$J$37).Validation.Delete
+  Worksheets(勤務実績（月間）).Range($J$7$J$37).Select
+  Worksheets(勤務実績（月間）).Range($J$7$J$37).Validation.Add Type=xlValidateList, AlertStyle=xlValidAlertStop, Operator=xlBetween, Formula1==$X$44$X$56
+
+End Sub
+'END add 2011.06.30 勤務区分のリスト設定
+
+Private Function check_midnight_shift(str_STA_TimeH As String, _
+                                  str_STA_TimeM As String, _
+                                  str_END_TimeH As String, _
+                                  str_END_TimeM As String, _
+                                  str_BRE_Time As String, _
+                                  str_Base1_STA_TimeH As String, _
+                                  str_Base1_STA_TimeM As String, _
+                                  str_Base1_END_TimeH As String, _
+                                  str_Base1_END_TimeM As String, _
+                                  str_Base1_BRE_Time As String, _
+                                  str_Base1_DAY As String, _
+                                  str_Base2_STA_TimeH As String, _
+                                  str_Base2_STA_TimeM As String, _
+                                  str_Base2_END_TimeH As String, _
+                                  str_Base2_END_TimeM As String, _
+                                  str_Base2_BRE_Time As String, _
+                                  str_Base2_DAY As String, _
+                                  str_TODAY As String, _
+                                  str_ACT_TimeH As String, _
+                                  str_ACT_TimeM As String _
+                                  ) As String
+
+
+    '深夜残業対応
+    If str_STA_TimeH   Then
+
+
+        '始業時間
+        Dim lngStartTime As Long
+        lngStartTime = (Val(str_STA_TimeH)  60) + Val(str_STA_TimeM)
+
+        '終業時間
+        Dim lngEndTime As Long
+        lngEndTime = (Val(str_END_TimeH)  60) + Val(str_END_TimeM)
+
+
+        '始業、終業の逆転確認
+        '逆転していない
+        If lngStartTime  lngEndTime Then
+            '開始が0時の場合は24時換算
+            If lngStartTime = 0 Then
+                lngStartTime = (24  60)
+                lngEndTime = lngEndTime + (24  60)
+            End If
+        
+        '逆転している
+        Else
+           '22時から5時勤務などと入力された場合の、終業時間を24時換算する
+    '        If (0  60) = lngEndTime And lngEndTime = (12  60) Then
+    '            lngEndTime = lngEndTime + (24  60)
+    '        End If
+            If (0  60) = lngEndTime And lngEndTime = (9  60) Then
+                lngEndTime = lngEndTime + (24  60)
+            End If
+        End If
+        
+        
+
+        '休憩時間
+        Dim lngBreTime As Long
+        lngBreTime = Val(str_BRE_Time)
+
+
+        '開始と終了で終了が小さい場合は変換する（2200～500⇒2200～2900）
+        Dim time5_29 As Long
+        time5_29 = 29
+
+
+        '実働時間
+        Dim lngActTime As Long
+        lngActTime = (Val(str_ACT_TimeH)  60) + Val(str_ACT_TimeM)
+
+
+        '通常出勤時間①
+        '始業時間
+        If str_Base1_STA_TimeH   And str_Base1_STA_TimeM   Then
+            Dim lngBase1_StartTime As Long
+            lngBase1_StartTime = (Val(str_Base1_STA_TimeH)  60) + Val(str_Base1_STA_TimeM)
+    
+            If lngBase1_StartTime = 0 Then
+                lngBase1_StartTime = (24  60)
+            End If
+        End If
+
+        '終業時間
+        If str_Base1_END_TimeH   And str_Base1_END_TimeM   Then
+            Dim lngBase1_EndTime As Long
+            lngBase1_EndTime = (Val(str_Base1_END_TimeH)  60) + Val(str_Base1_END_TimeM)
+    
+            If (0  60) = lngBase1_EndTime And lngBase1_EndTime = (12  60) Then
+                lngBase1_EndTime = lngBase1_EndTime + (24  60)
+            End If
+        End If
+
+        '休憩時間
+        Dim lngBase1_BreTime As Long
+        lngBase1_BreTime = Val(str_Base1_BRE_Time)
+
+
+        '通常出勤時間②
+        '始業時間
+        If str_Base2_STA_TimeH   And str_Base2_STA_TimeM   Then
+            Dim lngBase2_StartTime As Long
+            lngBase2_StartTime = (Val(str_Base2_STA_TimeH)  60) + Val(str_Base2_STA_TimeM)
+    
+            If lngBase2_StartTime = 0 Then
+                lngBase2_StartTime = (24  60)
+            End If
+        End If
+
+        '終業時間
+        If str_Base2_END_TimeH   And str_Base2_END_TimeM   Then
+            Dim lngBase2_EndTime As Long
+            lngBase2_EndTime = (Val(str_Base2_END_TimeH)  60) + Val(str_Base2_END_TimeM)
+    
+            If (0  60) = lngBase2_EndTime And lngBase2_EndTime = (12  60) Then
+                lngBase2_EndTime = lngBase2_EndTime + (24  60)
+            End If
+        End If
+
+        
+        '休憩時間の設定
+        '休憩時間
+        Dim lngBase2_BreTime As Long
+        lngBase2_BreTime = Val(str_Base2_BRE_Time)
+
+        Dim lngBreTimeStart_1 As Long
+        Dim lngBreTimeStart_2 As Long
+        Dim lngBreTimeStart_3 As Long
+        
+        Dim lngBreStaTime_1 As Long
+        Dim lngBreEndTime_1 As Long
+        Dim lngBreStaTime_2 As Long
+        Dim lngBreEndTime_2 As Long
+        Dim lngBreStaTime_3 As Long
+        Dim lngBreEndTime_3 As Long
+
+        Dim lngBreTimePattern_1 As Long
+        Dim lngBreTimePattern_2 As Long
+        Dim lngBreTimePattern_3 As Long
+        
+
+        '通常出勤時間 （両方の日付が入っていない場合）
+        If str_Base1_DAY =  And str_Base2_DAY =  Then
+        
+            '通常出勤時間と開始が同じ場合
+            If lngStartTime = lngBase1_StartTime Then
+                lngBreStaTime_1 = lngStartTime + (3  60)
+                lngBreStaTime_2 = lngBase1_EndTime
+                lngBreStaTime_3 = lngBase1_EndTime + (4  60)
+
+            '通常出勤時間と開始が違う場合（シフト）
+            Else
+                lngBreStaTime_1 = lngStartTime + (3  60)
+                'lngBreStaTime_2 = lngStartTime + (9  60)
+                'lngBreStaTime_3 = lngStartTime + (13  60)
+                lngBreStaTime_2 = lngStartTime + lngBase1_BreTime + (8  60)
+                lngBreStaTime_3 = lngStartTime + lngBase1_BreTime + (12  60)
+                    
+            End If
+                
+            lngBreTimePattern_1 = (lngBase1_BreTime)
+            lngBreTimePattern_2 = (30)
+            lngBreTimePattern_3 = (30)
+
+        
+        
+        ElseIf Val(Day(CDate(str_TODAY))) = Val(str_Base1_DAY) Then
+        '①
+
+            '通常出勤時間と開始が同じ場合
+            If lngStartTime = lngBase1_StartTime Then
+                lngBreStaTime_1 = lngStartTime + (3  60)
+                lngBreStaTime_2 = lngBase1_EndTime
+                lngBreStaTime_3 = lngBase1_EndTime + (4  60)
+
+            '通常出勤時間と開始が違う場合（シフト）
+            Else
+                lngBreStaTime_1 = lngStartTime + (3  60)
+                'lngBreStaTime_2 = lngStartTime + (9  60)
+                'lngBreStaTime_3 = lngStartTime + (13  60)
+                lngBreStaTime_2 = lngStartTime + lngBase1_BreTime + (8  60)
+                lngBreStaTime_3 = lngStartTime + lngBase1_BreTime + (12  60)
+                    
+            End If
+            
+            lngBreTimePattern_1 = (lngBase1_BreTime)
+            lngBreTimePattern_2 = (30)
+            lngBreTimePattern_3 = (30)
+
+        
+
+        ElseIf Val(Day(CDate(str_TODAY))) = Val(str_Base2_DAY) Then
+        '②
+            '通常出勤時間と開始が同じ場合
+            If lngStartTime = lngBase2_StartTime Then
+                lngBreStaTime_1 = lngStartTime + (3  60)
+                lngBreStaTime_2 = lngBase2_EndTime
+                lngBreStaTime_3 = lngBase2_EndTime + (4  60)
+
+            '通常出勤時間と開始が違う場合（シフト）
+            Else
+                lngBreStaTime_1 = lngStartTime + (3  60)
+'                lngBreStaTime_2 = lngStartTime + (9  60)
+'                lngBreStaTime_3 = lngStartTime + (13  60)
+                lngBreStaTime_2 = lngStartTime + lngBase1_BreTime + (8  60)
+                lngBreStaTime_3 = lngStartTime + lngBase1_BreTime + (12  60)
+                    
+                    
+            End If
+        
+            lngBreTimePattern_1 = (lngBase2_BreTime)
+            lngBreTimePattern_2 = (30)
+            lngBreTimePattern_3 = (30)
+        
+        Else
+            lngBreStaTime_1 = lngStartTime + (3  60)
+'            lngBreStaTime_2 = lngStartTime + (9  60)
+'            lngBreStaTime_3 = lngStartTime + (13  60)
+            lngBreStaTime_2 = lngStartTime + lngBase1_BreTime + (8  60)
+            lngBreStaTime_3 = lngStartTime + lngBase1_BreTime + (12  60)
+
+            lngBreTimePattern_1 = (60)
+            lngBreTimePattern_2 = (30)
+            lngBreTimePattern_3 = (30)
+
+        End If
+
+        Dim timeMidNight1 As Double
+        Dim timeMidNight2 As Double
+        Dim timeMidNight3 As Double
+        Dim timeMidNight As Double
+
+        timeMidNight1 = 0
+        timeMidNight2 = 0
+        timeMidNight3 = 0
+        timeMidNight = 0
+
+        Dim timeBre_1 As Long
+        Dim timeBre_2 As Long
+        Dim timeBre_3 As Long
+        
+        Dim lngStaTimeFix As Long
+        Dim lngEndTimeFix As Long
+
+       '①
+        '開始：２２時以前
+        '終了：５時（２９時）以降
+        If lngStartTime = (22  60) And (time5_29  60) = lngEndTime Then
+            
+            lngStaTimeFix = (22  60)
+            lngEndTimeFix = (time5_29  60)
+            
+        '②
+        '開始：２２時以前
+        '終了：２２時以降
+        ElseIf lngStartTime = (22  60) And (22  60) = lngEndTime Then
+            
+            lngStaTimeFix = (22  60)
+            lngEndTimeFix = lngEndTime
+        
+        '③
+        '開始：５時（２９時）以前
+        '終了：５時（２９時）以降
+        ElseIf lngStartTime = (time5_29  60) And (time5_29  60) = lngEndTime Then
+
+            lngStaTimeFix = lngStartTime
+            lngEndTimeFix = (time5_29  60)
+
+        '④
+        '開始：２２時以降
+        '終了：５時（２９時）以前
+        ElseIf lngStartTime = (22  60) And (time5_29  60) = lngEndTime Then
+
+            lngStaTimeFix = lngStartTime
+            lngEndTimeFix = lngEndTime
+
+        Else
+            lngStaTimeFix = 0
+            lngEndTimeFix = 0
+
+        End If
+
+
+        '休憩時間の設定
+        Dim lngBreTimeTmp As Long
+        lngBreTimeTmp = lngBreTime
+
+'        lngBreStaTime_1 = lngStartTime + lngBreTimeStart_1
+
+        If lngBreTimeTmp - lngBreTimePattern_1 = 0 Then
+            lngBreEndTime_1 = lngBreStaTime_1 + lngBreTimePattern_1
+            lngBreTimeTmp = lngBreTimeTmp - lngBreTimePattern_1
+        Else
+            lngBreEndTime_1 = lngBreStaTime_1 + lngBreTimeTmp
+            lngBreTimeTmp = lngBreTimeTmp - lngBreTimeTmp
+        End If
+
+
+'        lngBreStaTime_2 = lngStartTime + lngBreTimeStart_2
+
+        If lngBreTimeTmp - lngBreTimePattern_2 = 0 Then
+            lngBreEndTime_2 = lngBreStaTime_2 + lngBreTimePattern_2
+            lngBreTimeTmp = lngBreTimeTmp - lngBreTimePattern_2
+        Else
+            lngBreEndTime_2 = lngBreStaTime_2 + lngBreTimeTmp
+            lngBreTimeTmp = lngBreTimeTmp - lngBreTimeTmp
+        End If
+
+
+'        lngBreStaTime_3 = lngStartTime + lngBreTimeStart_3
+
+        If lngBreTimeTmp - lngBreTimePattern_3 = 0 Then
+            lngBreEndTime_3 = lngBreStaTime_3 + lngBreTimePattern_3
+            lngBreTimeTmp = lngBreTimeTmp - lngBreTimePattern_3
+        Else
+            lngBreEndTime_3 = lngBreStaTime_3 + lngBreTimeTmp
+            lngBreTimeTmp = lngBreTimeTmp - lngBreTimeTmp
+        End If
+
+        timeBre_1 = calc_midnight_rest(lngStaTimeFix, lngEndTimeFix, lngBreStaTime_1, lngBreEndTime_1)
+        timeBre_2 = calc_midnight_rest(lngStaTimeFix, lngEndTimeFix, lngBreStaTime_2, lngBreEndTime_2)
+        timeBre_3 = calc_midnight_rest(lngStaTimeFix, lngEndTimeFix, lngBreStaTime_3, lngBreEndTime_3)
+                                                            
+                                                            
+        If lngStaTimeFix  0 And lngStaTimeFix  0 Then
+            timeMidNight = (lngEndTimeFix - lngStaTimeFix - (timeBre_1 + timeBre_2 + timeBre_3))
+        End If
+
+        '深夜残業時間を返す
+        If timeMidNight  0 Then
+            
+            If timeMidNight  lngActTime Then
+                check_midnight_shift = CStr(timeMidNight  60)
+            Else
+                '算出した深夜勤務時間より実働時間の方が大きければ実働時間を返す
+                check_midnight_shift = CStr(lngActTime  60)
+            End If
+            
+            
+        End If
+
+    End If
+
+End Function
+
+
+Private Function calc_midnight_rest(lngStartTime As Long, _
+                                  lngEndTime As Long, _
+                                  lngBreStaTime As Long, _
+                                  lngBreEndTime As Long) As Long
+                                  
+            
+    '深夜勤務時間に対し、休憩時間を算出します
+    
+    If lngStartTime = lngEndTime Then
+    
+        calc_midnight_rest = 0
+    
+    '①
+    ElseIf lngStartTime = lngBreStaTime And lngBreEndTime = lngEndTime Then
+    
+        calc_midnight_rest = lngBreEndTime - lngBreStaTime
+    
+    
+    '②
+    ElseIf lngBreStaTime = lngStartTime And lngStartTime = lngBreEndTime Then
+    
+        calc_midnight_rest = lngBreEndTime - lngStartTime
+    
+    
+    '③
+    ElseIf lngBreStaTime = lngEndTime And lngEndTime = lngBreEndTime Then
+    
+        calc_midnight_rest = lngEndTime - lngBreStaTime
+    
+    '④
+    ElseIf lngStartTime = lngBreStaTime And lngBreEndTime = lngEndTime Then
+    
+        calc_midnight_rest = lngBreEndTime - lngBreStaTime
+    
+    '⑤
+    Else
+    
+        calc_midnight_rest = 0
+    
+    End If
+
+
+End Function
+
+
+

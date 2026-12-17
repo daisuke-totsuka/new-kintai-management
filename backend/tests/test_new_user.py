@@ -71,3 +71,30 @@ def test_create_new_user_success(monkeypatch):
         "temporary-password".encode("utf-8"),
         created_user["password_hash"].encode("utf-8"),
     )
+
+
+def test_create_new_user_requires_authentication(monkeypatch):
+    repo = FakeUserRepository()
+
+    monkeypatch.setattr(new_user, "UserRepository", lambda: repo)
+    monkeypatch.setattr(new_user, "get_current_user", lambda: None)
+
+    app.config["TESTING"] = True
+    client = app.test_client()
+
+    response = client.post(
+        "/new_users",
+        json={
+            "name": "Test User",
+            "email": "test.user@example.com",
+            "password": "temporary-password",
+            "employee_id": "0000000002",
+            "role_id": "USER",
+            "is_active": True,
+            "branch_code": "001",
+        },
+    )
+
+    assert response.status_code == 401
+    assert response.get_json()["error"] == "Unauthorized"
+    assert repo.created == []

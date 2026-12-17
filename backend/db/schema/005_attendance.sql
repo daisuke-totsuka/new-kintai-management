@@ -25,6 +25,7 @@ create table if not exists attendance_daily_records (
   start_time time,
   end_time time,
   break_minutes integer,
+  break_intervals jsonb not null default '[]'::jsonb,
   work_type_code character varying(20),
   work_description text,
   late_early_minutes numeric(4, 1),
@@ -40,6 +41,9 @@ create table if not exists attendance_daily_records (
 
 create index if not exists idx_daily_header
   on attendance_daily_records using btree (monthly_header_id);
+
+alter table attendance_daily_records
+  add column if not exists break_intervals jsonb not null default '[]'::jsonb;
 
 create table if not exists attendance_summaries (
   monthly_header_id character varying(20) primary key references attendance_monthly_headers(id) on delete cascade,
@@ -94,13 +98,64 @@ on conflict (code) do update set
   updated_at = now();
 
 create table if not exists holiday_masters (
-  id uuid primary key default gen_random_uuid(),
-  holiday_date date not null unique,
-  holiday_name text not null,
+  id character varying(20) not null,
+  holiday_date date not null,
+  holiday_name character varying(100) not null,
   holiday_flag integer not null default 2,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  is_holiday boolean not null default true,
+  is_active boolean not null default true,
+  created_at timestamp with time zone not null default now(),
+  created_by character varying(20) not null default 'SYSTEM'::character varying,
+  updated_at timestamp with time zone not null default now(),
+  updated_by character varying(20) not null default 'SYSTEM'::character varying,
+  constraint holiday_masters_pkey primary key (id),
+  constraint uq_holiday_masters_date unique (holiday_date)
 );
+
+alter table holiday_masters
+  add column if not exists holiday_flag integer;
+
+alter table holiday_masters
+  add column if not exists is_holiday boolean not null default true;
+
+alter table holiday_masters
+  add column if not exists is_active boolean not null default true;
+
+alter table holiday_masters
+  add column if not exists created_by character varying(20) not null default 'SYSTEM'::character varying;
+
+alter table holiday_masters
+  add column if not exists updated_by character varying(20) not null default 'SYSTEM'::character varying;
+
+do $$
+begin
+  if exists (
+    select 1
+    from information_schema.columns
+    where table_name = 'holiday_masters'
+      and column_name = 'is_holiday'
+  ) then
+    update holiday_masters
+    set holiday_flag = case
+      when is_holiday is false then 0
+      else 2
+    end
+    where holiday_flag is null;
+  else
+    update holiday_masters
+    set holiday_flag = 2
+    where holiday_flag is null;
+  end if;
+end $$;
+
+alter table holiday_masters
+  alter column holiday_flag set default 2;
+
+alter table holiday_masters
+  alter column holiday_flag set not null;
+
+create index if not exists idx_holiday_date
+  on holiday_masters using btree (holiday_date);
 
 create table if not exists workday_override_masters (
   id uuid primary key default gen_random_uuid(),

@@ -1,0 +1,2439 @@
+{
+  "E001-BE-S-001": {
+    "spec": "E001",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": ":00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": ":00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-P-001": {
+    "spec": "E001",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": ":00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": ":00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-S-002": {
+    "spec": "E001",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-P-002": {
+    "spec": "E001",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-S-003": {
+    "spec": "E001",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": ":00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": ":00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-P-003": {
+    "spec": "E001",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": ":00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": ":00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-S-004": {
+    "spec": "E001",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-P-004": {
+    "spec": "E001",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-S-011": {
+    "spec": "E001",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": ":00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-P-011": {
+    "spec": "E001",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": ":00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-S-012": {
+    "spec": "E001",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-P-012": {
+    "spec": "E001",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:",
+        "end_time": "18:00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-S-013": {
+    "spec": "E001",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": ":00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-P-013": {
+    "spec": "E001",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": ":00",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-S-014": {
+    "spec": "E001",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E001-BE-P-014": {
+    "spec": "E001",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": 480,
+    "expected": [
+      [
+        "E001",
+        "error",
+        "normal_work_time"
+      ]
+    ],
+    "settings": [
+      {
+        "effective_from_day": 1,
+        "effective_to_day": 15,
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "break_minutes": 60
+      },
+      {
+        "effective_from_day": 16,
+        "effective_to_day": 31,
+        "start_time": "09:00",
+        "end_time": "18:",
+        "break_minutes": 60
+      }
+    ]
+  },
+  "E002-BE-S-001": {
+    "spec": "E002",
+    "mode": "save_date",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-02-30",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "",
+      "start_time": "09:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E002",
+        "error",
+        "attendance_day"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E002-BE-P-001": {
+    "spec": "E002",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-02-30",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "",
+      "start_time": "09:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E002",
+        "error",
+        "attendance_day"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E002-BE-S-002": {
+    "spec": "E002",
+    "mode": "save_date",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-02-30",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "",
+      "start_time": ":00",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E002",
+        "error",
+        "attendance_day"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": ":00"
+    }
+  },
+  "E002-BE-P-002": {
+    "spec": "E002",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-02-30",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "",
+      "start_time": ":00",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E002",
+        "error",
+        "attendance_day"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": ":00"
+    }
+  },
+  "E002-BE-S-003": {
+    "spec": "E002",
+    "mode": "save_date",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-02-30",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "",
+      "start_time": null,
+      "end_time": "18:",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E002",
+        "error",
+        "attendance_day"
+      ]
+    ],
+    "partial_fields": {
+      "end_time": "18:"
+    }
+  },
+  "E002-BE-P-003": {
+    "spec": "E002",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-02-30",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "",
+      "start_time": null,
+      "end_time": "18:",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E002",
+        "error",
+        "attendance_day"
+      ]
+    ],
+    "partial_fields": {
+      "end_time": "18:"
+    }
+  },
+  "E002-BE-S-004": {
+    "spec": "E002",
+    "mode": "save_date",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-02-30",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "",
+      "start_time": null,
+      "end_time": ":00",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E002",
+        "error",
+        "attendance_day"
+      ]
+    ],
+    "partial_fields": {
+      "end_time": ":00"
+    }
+  },
+  "E002-BE-P-004": {
+    "spec": "E002",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-02-30",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "",
+      "start_time": null,
+      "end_time": ":00",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E002",
+        "error",
+        "attendance_day"
+      ]
+    ],
+    "partial_fields": {
+      "end_time": ":00"
+    }
+  },
+  "E004-BE-S-006": {
+    "spec": "E004",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-P-006": {
+    "spec": "E004",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-S-012": {
+    "spec": "E004",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "有休",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-P-012": {
+    "spec": "E004",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "有休",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-S-018": {
+    "spec": "E004",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "前休",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-P-018": {
+    "spec": "E004",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "前休",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-S-024": {
+    "spec": "E004",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "後休",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-P-024": {
+    "spec": "E004",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "後休",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-S-030": {
+    "spec": "E004",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "特休",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-P-030": {
+    "spec": "E004",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "特休",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-S-036": {
+    "spec": "E004",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "早退",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E004-BE-P-036": {
+    "spec": "E004",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "早退",
+      "work_description": "開発",
+      "start_time": "10:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E004",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "10:"
+    }
+  },
+  "E007-BE-S-003": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E007-BE-S-006": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "",
+      "work_description": "開発",
+      "start_time": "09:00",
+      "end_time": "18:",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "end_time": "18:"
+    }
+  },
+  "E007-BE-S-009": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 2,
+      "week_holiday_flag": true,
+      "work_type_code": "休出",
+      "work_description": "開発",
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E007-BE-S-012": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "有休",
+      "work_description": "開発",
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E007-BE-S-015": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "前休",
+      "work_description": "開発",
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E007-BE-S-018": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "後休",
+      "work_description": "開発",
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E007-BE-S-021": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "特休",
+      "work_description": "開発",
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E007-BE-S-024": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "振休",
+      "work_description": "開発",
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E007-BE-S-027": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "遅刻",
+      "work_description": "開発",
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": "30"
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E007-BE-S-030": {
+    "spec": "E007",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "早退",
+      "work_description": "開発",
+      "start_time": "09:",
+      "end_time": "18:00",
+      "break_minutes": "60",
+      "late_early_minutes": "30"
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E008-BE-S-001": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 1,
+      "week_holiday_flag": true,
+      "work_type_code": "振予",
+      "work_description": "振替予定",
+      "start_time": "09:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E008-BE-P-001": {
+    "spec": "E008",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 1,
+      "week_holiday_flag": true,
+      "work_type_code": "振予",
+      "work_description": "振替予定",
+      "start_time": "09:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E008-BE-S-002": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 1,
+      "week_holiday_flag": true,
+      "work_type_code": "振予",
+      "work_description": "振替予定",
+      "start_time": "00:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "00:"
+    }
+  },
+  "E008-BE-P-002": {
+    "spec": "E008",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 1,
+      "week_holiday_flag": true,
+      "work_type_code": "振予",
+      "work_description": "振替予定",
+      "start_time": "00:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "00:"
+    }
+  },
+  "E008-BE-S-004": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 1,
+      "week_holiday_flag": true,
+      "work_type_code": "振予",
+      "work_description": "振替予定",
+      "start_time": ":30",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": ":30"
+    }
+  },
+  "E008-BE-S-005": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 1,
+      "week_holiday_flag": true,
+      "work_type_code": "振予",
+      "work_description": "振替予定",
+      "start_time": null,
+      "end_time": "18:",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "end_time": "18:"
+    }
+  },
+  "E008-BE-S-006": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 1,
+      "week_holiday_flag": true,
+      "work_type_code": "振予",
+      "work_description": "振替予定",
+      "start_time": null,
+      "end_time": ":30",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "end_time": ":30"
+    }
+  },
+  "E008-BE-S-009": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "欠勤",
+      "work_description": "振替予定",
+      "start_time": "09:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E008-BE-P-009": {
+    "spec": "E008",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "欠勤",
+      "work_description": "振替予定",
+      "start_time": "09:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E008-BE-S-010": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "欠勤",
+      "work_description": "振替予定",
+      "start_time": "00:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "00:"
+    }
+  },
+  "E008-BE-P-010": {
+    "spec": "E008",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "欠勤",
+      "work_description": "振替予定",
+      "start_time": "00:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "00:"
+    }
+  },
+  "E008-BE-S-012": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "欠勤",
+      "work_description": "振替予定",
+      "start_time": ":30",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": ":30"
+    }
+  },
+  "E008-BE-S-013": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "欠勤",
+      "work_description": "振替予定",
+      "start_time": null,
+      "end_time": "18:",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "end_time": "18:"
+    }
+  },
+  "E008-BE-S-014": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "欠勤",
+      "work_description": "振替予定",
+      "start_time": null,
+      "end_time": ":30",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "end_time": ":30"
+    }
+  },
+  "E008-BE-S-017": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "休業",
+      "work_description": "休業理由",
+      "start_time": "09:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E008-BE-P-017": {
+    "spec": "E008",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "休業",
+      "work_description": "休業理由",
+      "start_time": "09:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "09:"
+    }
+  },
+  "E008-BE-S-018": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "休業",
+      "work_description": "休業理由",
+      "start_time": "00:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "00:"
+    }
+  },
+  "E008-BE-P-018": {
+    "spec": "E008",
+    "mode": "submit",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "休業",
+      "work_description": "休業理由",
+      "start_time": "00:",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [
+      [
+        "E008",
+        "error",
+        "start_time"
+      ]
+    ],
+    "partial_fields": {
+      "start_time": "00:"
+    }
+  },
+  "E008-BE-S-020": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "休業",
+      "work_description": "休業理由",
+      "start_time": ":30",
+      "end_time": null,
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "start_time": ":30"
+    }
+  },
+  "E008-BE-S-021": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "休業",
+      "work_description": "休業理由",
+      "start_time": null,
+      "end_time": "18:",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "end_time": "18:"
+    }
+  },
+  "E008-BE-S-022": {
+    "spec": "E008",
+    "mode": "save",
+    "year": 2026,
+    "month": 10,
+    "row": {
+      "attendance_day": "2026-10-01",
+      "holiday_flag": 0,
+      "week_holiday_flag": true,
+      "work_type_code": "休業",
+      "work_description": "休業理由",
+      "start_time": null,
+      "end_time": ":30",
+      "break_minutes": null,
+      "late_early_minutes": null
+    },
+    "normal": {
+      "effective_from_day": 1,
+      "effective_to_day": 31,
+      "start_time": "09:00",
+      "end_time": "18:00",
+      "break_minutes": 60
+    },
+    "actual": null,
+    "expected": [],
+    "partial_fields": {
+      "end_time": ":30"
+    }
+  },
+  "WSV-BE-S-004": {
+    "spec": "E007/E006/E014",
+    "mode": "collect",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": "09:00",
+        "endTime": "",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      },
+      {
+        "attendanceDay": 2,
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "",
+        "lateEarlyMinutes": ""
+      },
+      {
+        "attendanceDay": 3,
+        "startTime": "09:00",
+        "endTime": "17:30",
+        "breakMinutes": "60",
+        "workTypeCode": "振休",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ]
+  },
+  "WSV-BE-S-007": {
+    "spec": "共通/技術エラー",
+    "mode": "bad_type",
+    "rows": [
+      {
+        "attendanceDay": 1,
+        "startTime": {
+          "hour": 9
+        },
+        "endTime": "18:00",
+        "breakMinutes": "60",
+        "workTypeCode": "",
+        "workDescription": "開発",
+        "lateEarlyMinutes": ""
+      }
+    ]
+  },
+  "WSV-BE-S-010": {
+    "spec": "共通/DB",
+    "mode": "recheck"
+  }
+}

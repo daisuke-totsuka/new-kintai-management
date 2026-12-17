@@ -156,6 +156,25 @@ describe("サイドナビ権限メニュー", () => {
     expect(await screen.findByText("経費請求")).toBeTruthy();
     expect(screen.getByText("ユーザ権限")).toBeTruthy();
   });
+  it("USERロールでは管理メニューを表示しない", async () => {
+    const userMenus = apiMenus.filter((menu) => menu.menu_category === "USER");
+    const fetchMock = mockMenuApi("USER", userMenus);
+
+    render(<SideNav />);
+
+    expect(await screen.findByText(String(apiMenus[1].menu_name))).toBeTruthy();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/roles/USER/menus",
+      expect.objectContaining({
+        credentials: "include",
+        cache: "no-store",
+      }),
+    );
+    await waitFor(() => {
+      expect(screen.queryByText(String(apiMenus[2].menu_name))).toBeNull();
+      expect(screen.queryByText(String(apiMenus[3].menu_name))).toBeNull();
+    });
+  });
 });
 
 function renderWithMenus(menus: Record<string, unknown>[]) {

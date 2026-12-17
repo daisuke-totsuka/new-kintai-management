@@ -3,9 +3,12 @@ const fs = require("fs");
 const path = require("path");
 
 const rootDir = path.resolve(__dirname, "..");
-const resultPath = path.join(rootDir, "test-results", "result.json");
+const projectRoot = path.resolve(rootDir, "..");
+const resultPath = path.join(projectRoot, "test-results", "frontend", "unit", "result.json");
+const outputFile = path.relative(rootDir, resultPath).replace(/\\/g, "/");
 const vitestBin = path.join(rootDir, "node_modules", "vitest", "vitest.mjs");
 
+fs.mkdirSync(path.dirname(resultPath), { recursive: true });
 fs.rmSync(resultPath, { force: true });
 
 const testResult = spawnSync(
@@ -14,7 +17,7 @@ const testResult = spawnSync(
     vitestBin,
     "run",
     "--reporter=json",
-    "--outputFile=test-results/result.json",
+    `--outputFile=${outputFile}`,
     "--no-file-parallelism",
     "--maxWorkers=1",
     "--maxConcurrency=1",

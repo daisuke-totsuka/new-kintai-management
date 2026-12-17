@@ -2,6 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import {
+  hasBreakShortageByVbaRule,
+  validateE003WorkTimeUnit,
+} from "@/lib/attendanceValidation";
 
 type Header = {
   id: string | null;
@@ -24,6 +28,7 @@ type Header = {
 type AttendanceRow = {
   id?: string | null;
   attendanceDay: number;
+  workDate?: string;
   dayOfWeek: string;
   holidayFlag: number;
   startTime: string;
@@ -82,6 +87,27 @@ type ApiRequestError = Error & {
   status?: number;
   body?: unknown;
   url?: string;
+};
+
+type SaveAction = "save" | "submit" | "monthChange";
+
+type SaveRequestPayload = {
+  userId: string;
+  targetYear: number;
+  targetMonth: number;
+  baseUpdatedAt: string | null;
+  changedRows: ReturnType<typeof toChangedRow>[];
+};
+
+type PendingSaveConfirmation = {
+  action: SaveAction;
+  payload: SaveRequestPayload | null;
+  results: ValidationResult[];
+};
+
+type PendingSubmitConfirmation = {
+  monthly: MonthlyResponse;
+  results: ValidationResult[];
 };
 
 type NormalWorkTime = {
@@ -159,6 +185,80 @@ const FIELD_ALIASES: Record<string, string> = {
 };
 
 const MAX_LATE_EARLY_MINUTES = 999.5;
+const E004_START_TIME_MISMATCH_MESSAGE = "通常勤務開始時刻と一致しません。";
+const E005_END_TIME_MISMATCH_MESSAGE = "通常勤務終了時刻と一致しません。";
+const E006_WORK_DESCRIPTION_REQUIRED_MESSAGE = "必須です。";
+const E008_START_TIME_PROHIBITED_MESSAGE = "勤務時間は入力できません。";
+const E008_WORK_TYPES = new Set([
+  "COMP_PLAN",
+  "ABSENCE",
+  "SUSPENSION",
+  "振予",
+  "欠勤",
+  "休業",
+]);
+const WORK_DESCRIPTION_REQUIRED_WORK_TYPES = new Set([
+  "HOLIDAY_WORK",
+  "AM_LEAVE",
+  "PM_LEAVE",
+  "COMP_LEAVE",
+  "COMP_PLAN",
+  "LATE",
+  "EARLY",
+  "DELAY",
+  "SHIFT",
+  "SUSPENSION",
+  "休出",
+  "前休",
+  "後休",
+  "振休",
+  "振予",
+  "遅刻",
+  "早退",
+  "遅延",
+  "ｼﾌﾄ",
+  "休業",
+]);
+const E015_BREAK_SHORTAGE_MESSAGE = "基準の休憩時間に達していません。";
+const COMP_LEAVE_WORK_TYPES = new Set(["COMP_LEAVE", "振休"]);
+const START_EQUALS_NORMAL_WORK_TYPES = new Set([
+  "PAID_LEAVE",
+  "AM_LEAVE",
+  "PM_LEAVE",
+  "SPECIAL_LEAVE",
+  "EARLY",
+  "有休",
+  "前休",
+  "後休",
+  "特休",
+  "早退",
+]);
+const END_EQUALS_NORMAL_WORK_TYPES = new Set([
+  "PAID_LEAVE",
+  "PM_LEAVE",
+  "SPECIAL_LEAVE",
+  "有休",
+  "後休",
+  "特休",
+]);
+const END_NOT_BEFORE_NORMAL_WORK_TYPES = new Set([
+  "AM_LEAVE",
+  "LATE",
+  "DELAY",
+  "前休",
+  "遅刻",
+  "遅延",
+]);
+const LATE_WORK_TYPES = new Set(["LATE", "遅刻"]);
+const EARLY_WORK_TYPES = new Set(["EARLY", "早退"]);
+const BREAK_SHORTAGE_EXCLUDED_WORK_TYPES = new Set([
+  "COMP_PLAN",
+  "ABSENCE",
+  "SUSPENSION",
+  "振予",
+  "欠勤",
+  "休業",
+]);
 const SAVE_NETWORK_ERROR_MESSAGE =
   "サーバーへ接続できませんでした。\nネットワーク接続を確認して、再度お試しください。";
 const SAVE_SERVER_ERROR_MESSAGE =
@@ -182,11 +282,16 @@ export default function ClientPage() {
     ValidationResult[]
   >([]);
   const [dirtyRows, setDirtyRows] = useState<Set<number>>(() => new Set());
+  const [directInput, setDirectInput] = useState(false);
   const [conflictCells, setConflictCells] = useState<ConflictCell[]>([]);
   const [pendingMonth, setPendingMonth] = useState<{
     targetYear: number;
     targetMonth: number;
   } | null>(null);
+  const [pendingSaveConfirmation, setPendingSaveConfirmation] =
+    useState<PendingSaveConfirmation | null>(null);
+  const [pendingSubmitConfirmation, setPendingSubmitConfirmation] =
+    useState<PendingSubmitConfirmation | null>(null);
   const [message, setMessage] = useState("");
   const [errorScrollRequestId, setErrorScrollRequestId] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -219,7 +324,7 @@ export default function ClientPage() {
         ]);
         if (!mounted) return;
 
-        applyMonthly(monthly);
+        applyMonthly(monthly, false);
         setWorkTypes(workTypeBody.workTypes ?? []);
       } catch {
         routerRef.current.push("/");
@@ -282,7 +387,7 @@ export default function ClientPage() {
       const monthly = await fetchMonthly(currentUserId, nextTargetYear, nextTargetMonth);
       setTargetYear(nextTargetYear);
       setTargetMonth(nextTargetMonth);
-      applyMonthly(monthly);
+      applyMonthly(monthly, false);
     } catch (error) {
       setMessage(
         error instanceof Error
@@ -306,28 +411,51 @@ export default function ClientPage() {
 
   function updateRow(
     index: number,
-    field: (typeof INPUT_FIELDS)[number],
-    value: string,
+    field: (typeof INPUT_FIELDS)[number] | "workDate",
+    value: string | undefined,
   ) {
-    setRows((current) => {
-      const next = [...current];
-      const row = { ...next[index], [field]: value };
-      next[index] = row;
-      return next;
-    });
-    setDirtyRows((current) => new Set(current).add(rows[index].attendanceDay));
-    setValidationResults((current) =>
-      current.filter(
-        (result) =>
-          result.attendanceDay !== rows[index].attendanceDay || result.field !== field,
-      ),
+    const attendanceDay = rows[index]?.attendanceDay;
+    if (attendanceDay === undefined) return;
+    const nextRows = rows.map((row, rowIndex) =>
+      rowIndex === index ? { ...row, [field]: value } : row,
     );
+    const nextDirtyRows = new Set(dirtyRows).add(attendanceDay);
+    setRows(nextRows);
+    setDirtyRows(nextDirtyRows);
+    setValidationResults((current) => {
+      const withoutEditedField = current.filter(
+        (result) =>
+            result.attendanceDay !== attendanceDay ||
+            result.field !== (field === "workDate" ? "attendanceDay" : field),
+      );
+      return withoutEditedField;
+    });
     setConflictCells((current) =>
       current.filter(
-        (cell) => cell.attendanceDay !== rows[index].attendanceDay || cell.field !== field,
+        (cell) => cell.attendanceDay !== attendanceDay || cell.field !== field,
       ),
     );
     setMessage("");
+  }
+
+  function validateFieldFormat(
+    index: number,
+    field: (typeof INPUT_FIELDS)[number],
+  ) {
+    const row = rows[index];
+    if (!row) return;
+    const nextResults = collectDetailedFormatErrors([row]).filter(
+      (result) => result.field === field,
+    );
+    setValidationResults((current) =>
+      dedupeValidationResults([
+        ...current.filter(
+          (result) =>
+            result.attendanceDay !== row.attendanceDay || result.field !== field,
+        ),
+        ...nextResults,
+      ]),
+    );
   }
 
   function showValidationResults(results: ValidationResult[]) {
@@ -349,20 +477,52 @@ export default function ClientPage() {
     target?.focus?.();
   }
 
-  async function saveCurrentRows() {
+  async function saveCurrentRows(action: SaveAction = "save") {
     if (!header || !userId) return null;
     if (!dirty) {
       setMessage("変更はありません。");
-      return currentMonthlyResponse();
+      const current = currentMonthlyResponse();
+      if (current && action === "submit") await submitMonthly(current);
+      return current;
     }
 
-    const changedRows = rows.filter((row) => dirtyRows.has(row.attendanceDay));
-    const formatErrors = collectDetailedFormatErrors(changedRows, workTypes);
-    if (formatErrors.length > 0) {
-      showValidationResults(formatErrors);
+    const dateMismatch = (row: AttendanceRow) =>
+      row.workDate !== undefined && row.workDate !== attendanceDayLabel(targetYear, targetMonth, row.attendanceDay);
+    const changedRows = rows.filter((row) => dirtyRows.has(row.attendanceDay) &&
+      (!dateMismatch(row) || !isBlankInputRow(row)));
+    const dateErrors = changedRows.filter(dateMismatch).map((row) =>
+      formatResult(row, "attendanceDay", "この行の有効な出勤日を入力してください。", "E002"));
+    const payload: SaveRequestPayload = {
+      userId,
+      targetYear,
+      targetMonth,
+      baseUpdatedAt: header.updatedAt ?? null,
+      changedRows: changedRows.map(toChangedRow),
+    };
+    const formatErrors = collectDetailedFormatErrors(changedRows);
+    if (dateErrors.length || formatErrors.length) {
+      const e008 = collectE008Errors(changedRows, workTypes);
+      if (action === "submit" && !dateErrors.length && e008.some((result) =>
+        changedRows.some((row) => row.attendanceDay === result.attendanceDay && /^\d{2}:$/.test(row.startTime)))) {
+        const current = currentMonthlyResponse();
+        if (current) await submitMonthly(current, payload.changedRows);
+        return null;
+      }
+      const results = [...dateErrors, ...e008, ...formatErrors];
+      showValidationResults(results);
+      if (dateErrors.length && action !== "submit") {
+        setPendingSaveConfirmation({ action, payload: null, results });
+      }
       return null;
     }
+    return performSave(payload, action, false);
+  }
 
+  async function performSave(
+    payload: SaveRequestPayload,
+    action: SaveAction,
+    confirmBusinessErrors: boolean,
+  ) {
     setSaving(true);
     setMessage("");
     try {
@@ -371,18 +531,37 @@ export default function ClientPage() {
         {
           method: "POST",
           body: JSON.stringify({
-            userId,
-            targetYear,
-            targetMonth,
-            baseUpdatedAt: header.updatedAt ?? null,
-            changedRows: changedRows.map(toChangedRow),
+            ...payload,
+            confirmBusinessErrors,
           }),
         },
       );
+      setPendingSaveConfirmation(null);
       applyMonthly(body);
       setMessage("保存しました。");
+      if (action === "submit") {
+        await submitMonthly(body);
+      } else if (action === "monthChange" && pendingMonth) {
+        const next = pendingMonth;
+        setPendingMonth(null);
+        await loadMonth(next.targetYear, next.targetMonth);
+      }
       return body;
     } catch (error: any) {
+      const confirmationResults = readValidationResults(error?.body);
+      if (
+        error?.status === 409 &&
+        error?.body?.confirmationRequired === true &&
+        confirmationResults.length > 0
+      ) {
+        showValidationResults(confirmationResults);
+        setPendingSaveConfirmation({
+          action,
+          payload,
+          results: confirmationResults,
+        });
+        return null;
+      }
       logAttendanceSaveApiError(error);
       if (error?.body?.conflictCells) {
         applyConflict(error.body);
@@ -399,14 +578,30 @@ export default function ClientPage() {
     }
   }
 
+  async function approvePendingSave() {
+    const pending = pendingSaveConfirmation;
+    if (!pending?.payload) return;
+    await performSave(pending.payload, pending.action, true);
+  }
+
   async function submit() {
-    let monthly = currentMonthlyResponse();
+    if (pendingSubmitConfirmation) return;
     if (dirty) {
-      monthly = await saveCurrentRows();
-      if (!monthly) return;
+      await saveCurrentRows("submit");
+      return;
     }
+    const monthly = currentMonthlyResponse();
     if (!monthly?.header || !userId) return;
 
+    await submitMonthly(monthly);
+  }
+
+  async function submitMonthly(
+    monthly: MonthlyResponse,
+    changedRows?: SaveRequestPayload["changedRows"],
+    confirmWarnings = false,
+  ) {
+    if (!userId) return;
     setSaving(true);
     setMessage("");
     try {
@@ -416,9 +611,11 @@ export default function ClientPage() {
           method: "POST",
           body: JSON.stringify({
             userId,
-            targetYear,
-            targetMonth,
+            targetYear: monthly.header.targetYear,
+            targetMonth: monthly.header.targetMonth,
             baseUpdatedAt: monthly.header.updatedAt ?? null,
+            ...(changedRows ? { changedRows } : {}),
+            ...(confirmWarnings ? { confirmWarnings } : {}),
           }),
         },
       );
@@ -427,11 +624,23 @@ export default function ClientPage() {
         body.success ? "提出しました。" : "提出できない入力があります。",
       );
     } catch (error: any) {
-      if (readValidationResults(error?.body).length > 0) {
-        if (error.body.header && error.body.rows && error.body.summary) {
+      const results = readValidationResults(error?.body);
+      if (
+        error?.status === 409 &&
+        error?.body?.submissionConfirmationRequired === true &&
+        !changedRows &&
+        results.length > 0
+      ) {
+        showValidationResults(results);
+        const warnings = (error.body.validationResults as ValidationResult[]).map(normalizeValidationResult);
+        setPendingSubmitConfirmation({ monthly, results: warnings });
+        return;
+      }
+      if (results.length > 0) {
+        if (!changedRows && error.body.header && error.body.rows && error.body.summary) {
           applyMonthly(error.body);
         }
-        showValidationResults(readValidationResults(error.body));
+        showValidationResults(results);
         return;
       } else if (error?.body?.conflictCells) {
         applyConflict(error.body);
@@ -445,6 +654,13 @@ export default function ClientPage() {
     } finally {
       setSaving(false);
     }
+  }
+
+  async function approvePendingSubmit() {
+    const pending = pendingSubmitConfirmation;
+    if (!pending || saving) return;
+    setPendingSubmitConfirmation(null);
+    await submitMonthly(pending.monthly, undefined, true);
   }
 
   async function unlock() {
@@ -477,19 +693,15 @@ export default function ClientPage() {
 
   async function saveAndChangeMonth() {
     if (!pendingMonth) return;
-    const saved = await saveCurrentRows();
-    if (!saved) return;
-    const next = pendingMonth;
-    setPendingMonth(null);
-    await loadMonth(next.targetYear, next.targetMonth);
+    await saveCurrentRows("monthChange");
   }
 
-  function applyMonthly(body: MonthlyResponse) {
+  function applyMonthly(body: MonthlyResponse, includeValidationResults = true) {
     setHeader(body.header);
     setRows(body.rows ?? []);
     setSummary(body.summary ?? emptySummary());
     setNormalWorkTime(body.normalWorkTime ?? []);
-    setValidationResults(readValidationResults(body));
+    setValidationResults(includeValidationResults ? readValidationResults(body) : []);
     setDirtyRows(new Set());
     setConflictCells([]);
   }
@@ -551,14 +763,21 @@ export default function ClientPage() {
               aria-label="対象年月"
               className="cell-input attendance-month-input"
               type="month"
+              disabled={Boolean(pendingSubmitConfirmation)}
               value={`${targetYear}-${String(targetMonth).padStart(2, "0")}`}
               onChange={(event) => requestMonthChange(event.target.value)}
             />
           </label>
           {editable && (
+            <button type="button" className="btn" aria-pressed={directInput}
+              onClick={() => setDirectInput((enabled) => !enabled)}>
+              日付・勤務区分を直接入力
+            </button>
+          )}
+          {editable && (
             <button
               className="btn btn-accent"
-              disabled={!dirty || saving}
+              disabled={!dirty || saving || Boolean(pendingSubmitConfirmation)}
               onClick={() => void saveCurrentRows()}
             >
               保存
@@ -567,7 +786,7 @@ export default function ClientPage() {
           {(header?.status === "draft" || header?.status === "validated") && (
             <button
               className="btn"
-              disabled={saving}
+              disabled={saving || Boolean(pendingSubmitConfirmation)}
               onClick={() => void submit()}
             >
               提出
@@ -577,7 +796,7 @@ export default function ClientPage() {
             header?.status === "submitted") && (
             <button
               className="btn"
-              disabled={saving}
+              disabled={saving || Boolean(pendingSubmitConfirmation)}
               onClick={() => void unlock()}
             >
               編集再開
@@ -638,6 +857,7 @@ export default function ClientPage() {
             <ul className="error-list attendance-error-list">
               {inputWarnings.map((result, index) => (
                 <li className="attendance-result-warning" key={validationKey(result, index)}>
+                  {result.code === "WARNING_15_MINUTES" && <span aria-hidden="true">☆ </span>}
                   <button
                     className="attendance-error-link"
                     data-attendance-day={result.attendanceDay ?? ""}
@@ -709,7 +929,15 @@ export default function ClientPage() {
                 const dayLabel = attendanceDayLabel(targetYear, targetMonth, row.attendanceDay);
                 return (
                 <tr key={row.attendanceDay} className={rowClass(row)}>
-                  <td>{dayLabel}</td>
+                  <td>
+                    {editable && (directInput || row.workDate !== undefined) ? (
+                      <input type="text" className={cellClass(row, "attendanceDay", resultMap, conflictMap, dirtyRows, editable)}
+                        aria-label={dayLabel + " 出勤日"} id={attendanceCellId(row.attendanceDay, "attendanceDay")}
+                        data-attendance-day={row.attendanceDay} data-field="attendanceDay"
+                        value={row.workDate ?? dayLabel} onChange={(event) =>
+                          updateRow(index, "workDate", event.target.value === dayLabel ? undefined : event.target.value)} />
+                    ) : dayLabel}
+                  </td>
                   <td>{row.dayOfWeek}</td>
                   <td>{row.holidayFlag}</td>
                   <td>
@@ -731,6 +959,7 @@ export default function ClientPage() {
                       onChange={(event) =>
                         updateRow(index, "startTime", event.target.value)
                       }
+                      onBlur={() => validateFieldFormat(index, "startTime")}
                       title={cellTitle(
                         row,
                         "startTime",
@@ -758,6 +987,7 @@ export default function ClientPage() {
                       onChange={(event) =>
                         updateRow(index, "endTime", event.target.value)
                       }
+                      onBlur={() => validateFieldFormat(index, "endTime")}
                       title={cellTitle(row, "endTime", resultMap, conflictMap)}
                     />
                   </td>
@@ -780,6 +1010,7 @@ export default function ClientPage() {
                       onChange={(event) =>
                         updateRow(index, "breakMinutes", event.target.value)
                       }
+                      onBlur={() => validateFieldFormat(index, "breakMinutes")}
                       title={cellTitle(
                         row,
                         "breakMinutes",
@@ -790,6 +1021,13 @@ export default function ClientPage() {
                   </td>
                   <td>{formatMinutes(row.actualWorkMinutes)}</td>
                   <td>
+                    {editable && directInput ? (
+                      <input type="text" maxLength={20} aria-label={dayLabel + " 勤務区分"}
+                        id={attendanceCellId(row.attendanceDay, "workTypeCode")}
+                        data-attendance-day={row.attendanceDay} data-field="workTypeCode"
+                        className={cellClass(row, "workTypeCode", resultMap, conflictMap, dirtyRows, editable)}
+                        value={row.workTypeCode} onChange={(event) => updateRow(index, "workTypeCode", event.target.value)} />
+                    ) : (
                     <select
                       aria-label={`${dayLabel} 勤務区分`}
                       id={attendanceCellId(row.attendanceDay, "workTypeCode")}
@@ -816,12 +1054,16 @@ export default function ClientPage() {
                       )}
                     >
                       <option value=""></option>
+                      {row.workTypeCode && !workTypes.some((item) => item.code === row.workTypeCode) && (
+                        <option value={row.workTypeCode}>{row.workTypeCode}</option>
+                      )}
                       {workTypes.map((workType) => (
                         <option key={workType.code} value={workType.code}>
                           {workType.displayName}
                         </option>
                       ))}
                     </select>
+                    )}
                   </td>
                   <td>
                     <input
@@ -866,13 +1108,14 @@ export default function ClientPage() {
                       )}
                       value={row.lateEarlyMinutes}
                       type="number"
-                      min="0"
+                      min={-MAX_LATE_EARLY_MINUTES}
                       max={MAX_LATE_EARLY_MINUTES}
                       step="30"
                       disabled={!editable}
                       onChange={(event) =>
                         updateRow(index, "lateEarlyMinutes", event.target.value)
                       }
+                      onBlur={() => validateFieldFormat(index, "lateEarlyMinutes")}
                       title={cellTitle(
                         row,
                         "lateEarlyMinutes",
@@ -881,7 +1124,10 @@ export default function ClientPage() {
                       )}
                     />
                   </td>
-                  <td>{formatMinutes(row.midnightMinutes)}</td>
+                  <td>
+                    {Boolean(row.midnightMinutes) && <span role="img" aria-label="深夜勤務あり">○</span>}
+                    <span>{formatMinutes(row.midnightMinutes)}</span>
+                  </td>
                 </tr>
                 );
               })}
@@ -908,7 +1154,75 @@ export default function ClientPage() {
 
       </main>
 
-      {pendingMonth && (
+      {pendingSaveConfirmation && (
+        <div className="modal-backdrop">
+          <div className="modal attendance-save-confirmation" role="dialog" aria-modal="true">
+            <h2>入力内容の確認</h2>
+            <p>
+              業務エラー・警告が{pendingSaveConfirmation.results.length}件あります。
+              {pendingSaveConfirmation.payload
+                ? "内容を確認して下書き保存するか、キャンセルしてください。"
+                : "保存するには入力内容を修正してください。"}
+            </p>
+            <p>1行すべて未入力の日は、保存時の日別チェック対象外です。</p>
+            <ul className="error-list attendance-error-list">
+              {pendingSaveConfirmation.results.map((result, index) => (
+                <li
+                  className={
+                    result.severity === "warning"
+                      ? "attendance-result-warning"
+                      : "attendance-result-error"
+                  }
+                  key={validationKey(result, index)}
+                >
+                  {validationLine(result, targetMonth, true)}
+                </li>
+              ))}
+            </ul>
+            <div className="attendance-dialog-actions">
+              {pendingSaveConfirmation.payload && <button
+                className="btn btn-accent"
+                disabled={saving}
+                onClick={() => void approvePendingSave()}
+              >
+                内容を承認して下書き保存
+              </button>}
+              <button
+                className="btn"
+                disabled={saving}
+                onClick={() => setPendingSaveConfirmation(null)}
+              >
+                キャンセル
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {pendingSubmitConfirmation && (
+        <div className="modal-backdrop">
+          <div className="modal attendance-save-confirmation" role="dialog" aria-modal="true" aria-labelledby="attendance-submit-title">
+            <h2 id="attendance-submit-title">提出前の警告確認</h2>
+            <ul className="error-list attendance-error-list">
+              {pendingSubmitConfirmation.results.map((result, index) => (
+                <li className="attendance-result-warning" key={validationKey(result, index)}>
+                  {validationLine(result, pendingSubmitConfirmation.monthly.header.targetMonth, true)}
+                </li>
+              ))}
+            </ul>
+            <div className="attendance-dialog-actions">
+              <button className="btn btn-accent" disabled={saving} onClick={() => void approvePendingSubmit()}>
+                提出する
+              </button>
+              <button className="btn" disabled={saving} onClick={() => setPendingSubmitConfirmation(null)}>
+                キャンセルする
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {pendingMonth && !pendingSaveConfirmation && !pendingSubmitConfirmation && (
         <div className="modal-backdrop">
           <div className="modal" role="dialog" aria-modal="true">
             <h2>対象月変更</h2>
@@ -1063,10 +1377,11 @@ function validationKey(result: ValidationResult, index: number) {
   return `${result.code ?? "validation"}-${result.attendanceDay ?? "global"}-${result.field ?? "field"}-${index}`;
 }
 
-function validationLine(result: ValidationResult, targetMonth: number) {
+function validationLine(result: ValidationResult, targetMonth: number, showCode = false) {
   const day = result.attendanceDay ? `${targetMonth}月${result.attendanceDay}日 ` : "";
   const field = result.field ? `${fieldLabel(result.field)}\uFF1A` : "";
-  return `${day}${field}${result.message}`;
+  const code = showCode && result.code ? `${result.code} ` : "";
+  return `${day}${field}${code}${result.message}`;
 }
 
 function dedupeValidationResults(results: ValidationResult[]) {
@@ -1157,38 +1472,420 @@ function logAttendanceSaveApiError(error: unknown) {
   });
 }
 
+function collectWorkDescriptionRequiredErrors(
+  rows: AttendanceRow[],
+  workTypes: WorkType[],
+): ValidationResult[] {
+  const workTypeDisplayNameByCode = new Map(
+    workTypes.map((workType) => [workType.code, workType.displayName]),
+  );
+  const results: ValidationResult[] = [];
+
+  for (const row of rows) {
+    if (isBlankInputRow(row)) continue;
+    if (!shouldRequireWorkDescription(row, workTypeDisplayNameByCode)) continue;
+    if (row.workDescription !== "") continue;
+
+    results.push({
+      code: "E006",
+      severity: "error",
+      attendanceDay: row.attendanceDay,
+      field: "workDescription",
+      message: E006_WORK_DESCRIPTION_REQUIRED_MESSAGE,
+    });
+  }
+
+  return results;
+}
+
+function collectE008Errors(
+  rows: AttendanceRow[],
+  workTypes: WorkType[],
+): ValidationResult[] {
+  const workTypeDisplayNameByCode = new Map(
+    workTypes.map((workType) => [workType.code, workType.displayName]),
+  );
+
+  return rows
+    .filter(
+      (row) =>
+        /^(?:[01]\d|2[0-3]):(?:[0-5]\d)?$/.test(row.startTime.trim()) &&
+        hasWorkType(row, workTypeDisplayNameByCode, E008_WORK_TYPES),
+    )
+    .map((row) => ({
+      code: "E008",
+      severity: "error",
+      attendanceDay: row.attendanceDay,
+      field: "startTime",
+      message: E008_START_TIME_PROHIBITED_MESSAGE,
+    }));
+}
+
+function collectE003WorkTimeResults(rows: AttendanceRow[]): ValidationResult[] {
+  const results: ValidationResult[] = [];
+  for (const row of rows) {
+    const result = validateE003WorkTimeUnit(
+      row.startTime,
+      row.endTime,
+      row.breakMinutes,
+    );
+    if (!result) continue;
+    results.push({
+      ...result,
+      attendanceDay: row.attendanceDay,
+      field: "actualWorkMinutes",
+    });
+  }
+  return results;
+}
+
+function shouldRequireWorkDescription(
+  row: AttendanceRow,
+  workTypeDisplayNameByCode: Map<string, string>,
+) {
+  const code = row.workTypeCode.trim();
+  if (code === "") return row.startTime.trim() !== "";
+
+  const displayName = workTypeDisplayNameByCode.get(code)?.trim() ?? "";
+  return [code, displayName].some((value) =>
+    WORK_DESCRIPTION_REQUIRED_WORK_TYPES.has(value),
+  );
+}
+
+function isHolidayRow(row: AttendanceRow) {
+  return [1, 2, 3].includes(Number(row.holidayFlag));
+}
+
+function isBlankInputRow(row: AttendanceRow) {
+  return row.workDescription === "" && INPUT_FIELDS.every(
+    (field) => field === "workDescription" || String(row[field] ?? "").trim() === "",
+  );
+}
+
+function collectBreakShortageErrors(
+  rows: AttendanceRow[],
+  normalWorkTime: NormalWorkTime[],
+  workTypes: WorkType[],
+): ValidationResult[] {
+  const workTypeDisplayNameByCode = new Map(
+    workTypes.map((workType) => [workType.code, workType.displayName]),
+  );
+  const results: ValidationResult[] = [];
+
+  for (const row of rows) {
+    if (!shouldValidateBreakShortage(row, workTypeDisplayNameByCode)) continue;
+    const normal = normalWorkTimeForDay(row.attendanceDay, normalWorkTime);
+    if (!normal || normal.breakMinutes === null) continue;
+    if (isSameDayNormalWorkTimeOrderError(row)) continue;
+
+    if (
+      hasBreakShortageByVbaRule(
+        row.startTime,
+        row.endTime,
+        row.breakMinutes,
+        normal.breakMinutes,
+      )
+    ) {
+      const isCompLeave = hasWorkType(row, workTypeDisplayNameByCode, COMP_LEAVE_WORK_TYPES);
+      results.push({
+        code: isCompLeave ? "E017" : "E015",
+        severity: isCompLeave ? "warning" : "error",
+        attendanceDay: row.attendanceDay,
+        field: "breakMinutes",
+        message: E015_BREAK_SHORTAGE_MESSAGE,
+      });
+    }
+  }
+
+  return results;
+}
+
+function collectVbaTimeConsistencyErrors(
+  rows: AttendanceRow[],
+  normalWorkTime: NormalWorkTime[],
+  workTypes: WorkType[],
+): ValidationResult[] {
+  const workTypeDisplayNameByCode = new Map(
+    workTypes.map((workType) => [workType.code, workType.displayName]),
+  );
+  const results: ValidationResult[] = [];
+
+  for (const row of rows) {
+    const normal = normalWorkTimeForDay(row.attendanceDay, normalWorkTime);
+    if (!normal) continue;
+
+    const normalStart = timeToMinutes(normal.startTime);
+    const normalEnd = timeToMinutes(normal.endTime);
+    if (normalStart === null || normalEnd === null) continue;
+
+    const start = timeToMinutes(row.startTime);
+    const end = timeToMinutes(row.endTime);
+    const lateEarly = lateEarlyMinutesToNumber(row.lateEarlyMinutes);
+    const isBlankWorkType = row.workTypeCode.trim() === "";
+    const isWeekdayBlankWorkType = isBlankWorkType && !isHolidayRow(row);
+
+    if (
+      (isWeekdayBlankWorkType ||
+        hasWorkType(row, workTypeDisplayNameByCode, START_EQUALS_NORMAL_WORK_TYPES)) &&
+      start !== null &&
+      start !== normalStart
+    ) {
+      results.push(
+        vbaTimeResult(row, "E004", "startTime", E004_START_TIME_MISMATCH_MESSAGE),
+      );
+    }
+
+    if (
+      hasWorkType(row, workTypeDisplayNameByCode, LATE_WORK_TYPES) &&
+      start !== null &&
+      lateEarly !== null &&
+      start - lateEarly > normalStart
+    ) {
+      results.push(
+        vbaTimeResult(row, "E004", "startTime", E004_START_TIME_MISMATCH_MESSAGE),
+      );
+    }
+
+    if (
+      hasWorkType(row, workTypeDisplayNameByCode, END_EQUALS_NORMAL_WORK_TYPES) &&
+      end !== null &&
+      end !== normalEnd
+    ) {
+      results.push(
+        vbaTimeResult(row, "E005", "endTime", E005_END_TIME_MISMATCH_MESSAGE),
+      );
+    }
+
+    if (
+      (isWeekdayBlankWorkType ||
+        hasWorkType(row, workTypeDisplayNameByCode, END_NOT_BEFORE_NORMAL_WORK_TYPES)) &&
+      isSameDayWork(row) &&
+      end !== null &&
+      end < normalEnd
+    ) {
+      results.push(
+        vbaTimeResult(row, "E005", "endTime", E005_END_TIME_MISMATCH_MESSAGE),
+      );
+    }
+
+    if (
+      hasWorkType(row, workTypeDisplayNameByCode, EARLY_WORK_TYPES) &&
+      end !== null &&
+      lateEarly !== null &&
+      end + lateEarly + earlyLeaveBreakAdjustment(row) < normalEnd
+    ) {
+      results.push(
+        vbaTimeResult(row, "E005", "endTime", E005_END_TIME_MISMATCH_MESSAGE),
+      );
+    }
+  }
+
+  return dedupeValidationResults(results);
+}
+
+function shouldValidateBreakShortage(
+  row: AttendanceRow,
+  workTypeDisplayNameByCode: Map<string, string>,
+) {
+  const code = row.workTypeCode.trim();
+  const displayName = workTypeDisplayNameByCode.get(code)?.trim() ?? "";
+  return ![code, displayName].some((value) =>
+    BREAK_SHORTAGE_EXCLUDED_WORK_TYPES.has(value),
+  );
+}
+
+function hasWorkType(
+  row: AttendanceRow,
+  workTypeDisplayNameByCode: Map<string, string>,
+  candidates: Set<string>,
+) {
+  const code = row.workTypeCode.trim();
+  const displayName = workTypeDisplayNameByCode.get(code)?.trim() ?? "";
+  return [code, displayName].some((value) => candidates.has(value));
+}
+
+function normalWorkTimeForDay(
+  attendanceDay: number,
+  settings: NormalWorkTime[],
+) {
+  const candidates = settings.filter(
+    (item) =>
+      item.effectiveFromDay <= attendanceDay &&
+      attendanceDay <= item.effectiveToDay,
+  );
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
+function isSameDayNormalWorkTimeOrderError(row: AttendanceRow) {
+  if (row.workTypeCode.trim() !== "") return false;
+  return isSameDayWork(row) === false &&
+    timeToMinutes(row.startTime) !== null &&
+    timeToMinutes(row.endTime) !== null;
+}
+
+function isSameDayWork(row: AttendanceRow) {
+  const start = timeToMinutes(row.startTime);
+  const end = timeToMinutes(row.endTime);
+  if (start === null || end === null) return false;
+  return end >= start;
+}
+
+function lateEarlyMinutesToNumber(value: string) {
+  const text = value.trim();
+  if (text === "") return null;
+  const minutes = Number(text);
+  if (
+    Number.isNaN(minutes) ||
+    Math.abs(minutes) > MAX_LATE_EARLY_MINUTES ||
+    minutes % 30 !== 0
+  ) {
+    return null;
+  }
+  return minutes;
+}
+
+function earlyLeaveBreakAdjustment(row: AttendanceRow) {
+  const text = row.breakMinutes.trim();
+  if (text === "") return 60;
+  const breakMinutes = Number(text);
+  if (Number.isNaN(breakMinutes)) return 0;
+  return breakMinutes === 0 ? 60 : 0;
+}
+
+function vbaTimeResult(
+  row: AttendanceRow,
+  code: "E004" | "E005",
+  field: "startTime" | "endTime",
+  message: string,
+): ValidationResult {
+  return {
+    code,
+    severity: "error",
+    attendanceDay: row.attendanceDay,
+    field,
+    message,
+  };
+}
+
+function replaceClientWorkDescriptionResults(
+  current: ValidationResult[],
+  nextWorkDescriptionResults: ValidationResult[],
+  targetDays: Set<number>,
+) {
+  return dedupeValidationResults([
+    ...current.filter((result) => {
+      if (result.code !== "E006" || result.field !== "workDescription") {
+        return true;
+      }
+      return (
+        typeof result.attendanceDay !== "number" ||
+        !targetDays.has(result.attendanceDay)
+      );
+    }),
+    ...nextWorkDescriptionResults,
+  ]);
+}
+
+function replaceClientE008Results(
+  current: ValidationResult[],
+  nextE008Results: ValidationResult[],
+  targetDays: Set<number>,
+) {
+  return dedupeValidationResults([
+    ...current.filter((result) => {
+      if (result.code !== "E008" || result.field !== "startTime") {
+        return true;
+      }
+      return (
+        typeof result.attendanceDay !== "number" ||
+        !targetDays.has(result.attendanceDay)
+      );
+    }),
+    ...nextE008Results,
+  ]);
+}
+
+function replaceClientE003Results(
+  current: ValidationResult[],
+  nextE003Results: ValidationResult[],
+  targetDays: Set<number>,
+) {
+  return dedupeValidationResults([
+    ...current.filter((result) => {
+      if (
+        !["E003", "WARNING_15_MINUTES"].includes(result.code ?? "") ||
+        result.field !== "actualWorkMinutes"
+      ) {
+        return true;
+      }
+      return (
+        typeof result.attendanceDay !== "number" ||
+        !targetDays.has(result.attendanceDay)
+      );
+    }),
+    ...nextE003Results,
+  ]);
+}
+
+function replaceClientBreakShortageResults(
+  current: ValidationResult[],
+  nextBreakShortageResults: ValidationResult[],
+  targetDays: Set<number>,
+) {
+  return dedupeValidationResults([
+    ...current.filter((result) => {
+      if (
+        !["E015", "E017"].includes(result.code ?? "") ||
+        result.field !== "breakMinutes"
+      ) {
+        return true;
+      }
+      return (
+        typeof result.attendanceDay !== "number" ||
+        !targetDays.has(result.attendanceDay)
+      );
+    }),
+    ...nextBreakShortageResults,
+  ]);
+}
+
+function replaceClientVbaTimeConsistencyResults(
+  current: ValidationResult[],
+  nextVbaTimeResults: ValidationResult[],
+  targetDays: Set<number>,
+) {
+  return dedupeValidationResults([
+    ...current.filter((result) => {
+      if (!["E004", "E005"].includes(result.code ?? "")) {
+        return true;
+      }
+      if (!["startTime", "endTime"].includes(result.field ?? "")) {
+        return true;
+      }
+      return (
+        typeof result.attendanceDay !== "number" ||
+        !targetDays.has(result.attendanceDay)
+      );
+    }),
+    ...nextVbaTimeResults,
+  ]);
+}
+
 function attendanceCellId(attendanceDay: number, field: string) {
   return `attendance-cell-${attendanceDay}-${field}`;
 }
 
 function collectDetailedFormatErrors(
   rows: AttendanceRow[],
-  workTypes: WorkType[],
 ): ValidationResult[] {
-  const allowedWorkTypes = new Set(workTypes.map((workType) => workType.code));
   const results: ValidationResult[] = [];
 
   for (const row of rows) {
-    const invalidTimeFields = new Set<string>();
     for (const field of ["startTime", "endTime"] as const) {
       const value = row[field].trim();
       if (value && !isValidTimeText(value)) {
-        invalidTimeFields.add(field);
         results.push(formatResult(row, field, "HH:mm形式で入力してください。"));
       }
-    }
-
-    const startMinutes = timeToMinutes(row.startTime);
-    const endMinutes = timeToMinutes(row.endTime);
-    if (
-      !invalidTimeFields.has("startTime")
-      && !invalidTimeFields.has("endTime")
-      && startMinutes !== null
-      && endMinutes !== null
-      && endMinutes < startMinutes
-      && !row.workTypeCode
-    ) {
-      results.push(formatResult(row, "endTime", "出勤時刻より前です。"));
     }
 
     if (row.breakMinutes.trim()) {
@@ -1202,22 +1899,16 @@ function collectDetailedFormatErrors(
       const value = Number(row.lateEarlyMinutes);
       if (
         Number.isNaN(value)
-        || value < 0
-        || value > MAX_LATE_EARLY_MINUTES
-        || value % 30 !== 0
+        || Math.abs(value) > MAX_LATE_EARLY_MINUTES
       ) {
         results.push(
           formatResult(
             row,
             "lateEarlyMinutes",
-            `0以上${MAX_LATE_EARLY_MINUTES}以下、30分単位で入力してください。`,
+            `-${MAX_LATE_EARLY_MINUTES}以上${MAX_LATE_EARLY_MINUTES}以下の数値で入力してください。`,
           ),
         );
       }
-    }
-
-    if (row.workTypeCode && !allowedWorkTypes.has(row.workTypeCode)) {
-      results.push(formatResult(row, "workTypeCode", "登録済みの勤務区分を選択してください。"));
     }
   }
 
@@ -1248,9 +1939,10 @@ function formatResult(
   row: AttendanceRow,
   field: keyof AttendanceRow,
   message: string,
+  code?: string,
 ): ValidationResult {
   return {
-    code: `FORMAT_${String(field).toUpperCase()}`,
+    code: code ?? `FORMAT_${String(field).toUpperCase()}`,
     severity: "error",
     attendanceDay: row.attendanceDay,
     field: String(field),
@@ -1262,6 +1954,7 @@ function toChangedRow(row: AttendanceRow) {
   return {
     id: row.id,
     attendanceDay: row.attendanceDay,
+    ...(row.workDate !== undefined ? { workDate: row.workDate } : {}),
     startTime: row.startTime,
     endTime: row.endTime,
     breakMinutes: row.breakMinutes,

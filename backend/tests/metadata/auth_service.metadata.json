@@ -1,0 +1,52 @@
+[
+  {
+    "testId": "AUTH_SVC001",
+    "type": "Backend",
+    "screenName": "ログイン",
+    "testName": "メールまたはパスワード未入力ならリポジトリ検索せず認証失敗にする",
+    "nodeid": "backend/tests/test_auth_service.py::test_login_rejects_missing_email_or_password_without_repository_lookup",
+    "input": "email空、password空",
+    "expected": "未入力時はNoneを返し、DB検索を行わない",
+    "actual": "未入力時はNoneを返し、DB検索を行わない"
+  },
+  {
+    "testId": "AUTH_SVC002",
+    "type": "Backend",
+    "screenName": "ログイン",
+    "testName": "存在しないユーザーなら認証失敗にする",
+    "nodeid": "backend/tests/test_auth_service.py::test_login_rejects_unknown_user",
+    "input": "missing@example.com",
+    "expected": "ユーザーが存在しない場合はNoneを返す",
+    "actual": "ユーザーが存在しない場合はNoneを返す"
+  },
+  {
+    "testId": "AUTH_SVC003",
+    "type": "Backend",
+    "screenName": "ログイン",
+    "testName": "パスワードハッシュがないユーザーは認証失敗にする",
+    "nodeid": "backend/tests/test_auth_service.py::test_login_rejects_user_without_password_hash",
+    "input": "password_hash空",
+    "expected": "パスワードハッシュ未登録ユーザーはNoneを返す",
+    "actual": "パスワードハッシュ未登録ユーザーはNoneを返す"
+  },
+  {
+    "testId": "AUTH_SVC004",
+    "type": "Backend",
+    "screenName": "ログイン",
+    "testName": "パスワード不一致なら認証失敗にする",
+    "nodeid": "backend/tests/test_auth_service.py::test_login_rejects_invalid_password",
+    "input": "wrong-password",
+    "expected": "bcrypt照合が失敗した場合はNoneを返す",
+    "actual": "bcrypt照合が失敗した場合はNoneを返す"
+  },
+  {
+    "testId": "AUTH_SVC005",
+    "type": "Backend",
+    "screenName": "ログイン",
+    "testName": "パスワード一致ならユーザーを返す",
+    "nodeid": "backend/tests/test_auth_service.py::test_login_returns_user_when_password_matches",
+    "input": "correct-password",
+    "expected": "bcrypt照合が成功した場合はユーザーを返す",
+    "actual": "bcrypt照合が成功した場合はユーザーを返す"
+  }
+]

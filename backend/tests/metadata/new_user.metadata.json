@@ -9,4 +9,15 @@
     "expected": "201 Createdでユーザ登録に成功し、password_hashにbcryptハッシュが保存される",
     "actual": "201 Createdでユーザ登録に成功し、password_hashにbcryptハッシュが保存される"
   }
+,
+  {
+    "testId": "USER_API002",
+    "type": "Backend",
+    "screenName": "ユーザ登録",
+    "testName": "未認証のユーザ登録を拒否する",
+    "nodeid": "backend/tests/test_new_user.py::test_create_new_user_requires_authentication",
+    "input": "認証済みユーザなしでPOST /new_usersを実行",
+    "expected": "HTTP 401 Unauthorizedを返しRepository createを呼ばない",
+    "actual": "HTTP 401 Unauthorizedを返しRepository createを呼ばない"
+  }
 ]
